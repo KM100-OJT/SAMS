@@ -701,7 +701,9 @@ export async function createStudent(
     throw new Error(error.message);
   }
 
-  await supabase.from('batches').upsert({ name: batchSection }, { onConflict: 'name' });
+  await supabase
+    .from('batches')
+    .upsert({ name: batchSection }, { onConflict: 'name', ignoreDuplicates: true });
   return data as Student;
 }
 
@@ -746,7 +748,10 @@ export async function updateStudent(
   if (typeof body.batch_section === 'string' && body.batch_section) {
     await supabase
       .from('batches')
-      .upsert({ name: body.batch_section }, { onConflict: 'name' });
+      .upsert(
+        { name: body.batch_section },
+        { onConflict: 'name', ignoreDuplicates: true }
+      );
   }
 
   return data as Student;
@@ -793,7 +798,7 @@ export async function addBatchSection(
   if (clean) {
     const { error } = await supabase
       .from('batches')
-      .upsert({ name: clean }, { onConflict: 'name' });
+      .upsert({ name: clean }, { onConflict: 'name', ignoreDuplicates: true });
     if (error) throw new Error(error.message);
   }
   const { data, error } = await supabase
@@ -863,6 +868,13 @@ export async function createClassSession(
         );
 
   const batchSection = payload.batch_section.trim();
+  let instructorId = payload.instructor_id ?? null;
+  if (!instructorId) {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    instructorId = user?.id ?? null;
+  }
   const { data, error } = await supabase
     .from('class_sessions')
     .insert({
@@ -876,7 +888,7 @@ export async function createClassSession(
       end_time: payload.end_time || null,
       grace_minutes: Math.max(0, Number(payload.grace_minutes ?? 15)),
       duration_minutes: durationMinutes,
-      instructor_id: payload.instructor_id ?? null,
+      instructor_id: instructorId,
       instructor_name: payload.instructor_name.trim(),
       status: 'open',
     })
@@ -886,7 +898,9 @@ export async function createClassSession(
   if (error) throw new Error(error.message);
 
   if (batchSection) {
-    await supabase.from('batches').upsert({ name: batchSection }, { onConflict: 'name' });
+    await supabase
+      .from('batches')
+      .upsert({ name: batchSection }, { onConflict: 'name', ignoreDuplicates: true });
   }
 
   return normalizeSession(data as Record<string, unknown>);
