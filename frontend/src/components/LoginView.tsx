@@ -131,7 +131,7 @@ export function LoginView() {
           type="button"
           onClick={toggleTheme}
           aria-label="Toggle light or dark mode"
-          className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-2 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) transition-colors cursor-pointer"
+          className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-2 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) transition-colors cursor-pointer"
         >
           {theme === 'dark' ? (
             <Sun className="w-4 h-4 text-amber-400" />
@@ -211,7 +211,7 @@ export function LoginView() {
                 <button
                   type="button"
                   onClick={() => switchMode('signin')}
-                  className={`min-h-[36px] rounded-md py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`min-h-9 rounded-md py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                     mode === 'signin'
                       ? 'bg-(--km-surface) text-(--km-text) border border-(--km-border) shadow-xs'
                       : 'text-(--km-text-muted) hover:text-(--km-text) border border-transparent'
@@ -222,7 +222,7 @@ export function LoginView() {
                 <button
                   type="button"
                   onClick={() => switchMode('request')}
-                  className={`min-h-[36px] inline-flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`min-h-9 inline-flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                     mode === 'request'
                       ? 'bg-(--km-surface) text-(--km-text) border border-(--km-border) shadow-xs'
                       : 'text-(--km-text-muted) hover:text-(--km-text) border border-transparent'
@@ -389,7 +389,7 @@ export function LoginView() {
                         type="button"
                         onClick={() => toggleCourse(prog.code)}
                         title={prog.name}
-                        className={`min-h-[38px] rounded-md border px-2.5 py-2 text-left font-mono-tabular text-xs font-semibold transition-colors cursor-pointer ${
+                        className={`min-h-9.5 rounded-md border px-2.5 py-2 text-left font-mono-tabular text-xs font-semibold transition-colors cursor-pointer ${
                           selected
                             ? 'border-(--km-primary) bg-(--km-primary) text-white'
                             : 'border-(--km-border-strong) bg-(--km-surface-muted) text-(--km-text) hover:border-(--km-primary)'
@@ -409,7 +409,7 @@ export function LoginView() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full min-h-[44px] rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-60 px-4 py-2.5 text-sm font-semibold text-white transition-colors cursor-pointer"
+              className="w-full min-h-11 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-60 px-4 py-2.5 text-sm font-semibold text-white transition-colors cursor-pointer"
             >
               {submitting
                 ? mode === 'signin'

@@ -54,7 +54,7 @@ export function ResetPasswordView() {
           type="button"
           onClick={toggleTheme}
           aria-label="Toggle light or dark mode"
-          className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-2 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) transition-colors cursor-pointer"
+          className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-2 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) transition-colors cursor-pointer"
         >
           {theme === 'dark' ? (
             <Sun className="w-4 h-4 text-amber-400" />
@@ -174,7 +174,7 @@ export function ResetPasswordView() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full min-h-[44px] rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-60 px-4 py-2.5 text-sm font-semibold text-white transition-colors cursor-pointer"
+              className="w-full min-h-11 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-60 px-4 py-2.5 text-sm font-semibold text-white transition-colors cursor-pointer"
             >
               {submitting ? 'Updating Password…' : 'Update Password'}
             </button>

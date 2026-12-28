@@ -266,7 +266,7 @@ export function StudentDirectoryView({
                     <button
                       type="button"
                       onClick={() => setPassStudent(student)}
-                      className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
+                      className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
                     >
                       <CreditCard className="h-3.5 w-3.5 text-(--km-primary)" />
                       <span>CR80 Pass</span>
@@ -274,7 +274,7 @@ export function StudentDirectoryView({
                     <button
                       type="button"
                       onClick={() => void downloadBrandedQrPng(student)}
-                      className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
+                      className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
                     >
                       <Download className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                       <span>QR PNG</span>
@@ -289,7 +289,7 @@ export function StudentDirectoryView({
                               ? `Mark ${student.full_name} inactive`
                               : `Mark ${student.full_name} active`
                           }
-                          className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-(--km-border-strong) text-(--km-text-muted) hover:bg-(--km-surface-muted) cursor-pointer"
+                          className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-(--km-border-strong) text-(--km-text-muted) hover:bg-(--km-surface-muted) cursor-pointer"
                         >
                           {student.status === 'Active' ? (
                             <UserX className="h-4 w-4 text-amber-600 dark:text-amber-400" />
@@ -304,7 +304,7 @@ export function StudentDirectoryView({
                             setFormOpen(true);
                           }}
                           aria-label={`Edit ${student.full_name}`}
-                          className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-(--km-border-strong) text-(--km-text-muted) hover:bg-(--km-surface-muted) cursor-pointer"
+                          className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-(--km-border-strong) text-(--km-text-muted) hover:bg-(--km-surface-muted) cursor-pointer"
                         >
                           <Edit3 className="h-4 w-4" />
                         </button>
@@ -312,7 +312,7 @@ export function StudentDirectoryView({
                           type="button"
                           onClick={() => setDeleteTarget(student)}
                           aria-label={`Delete ${student.full_name}`}
-                          className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-rose-200 dark:border-rose-900/60 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer"
+                          className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-rose-200 dark:border-rose-900/60 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -345,7 +345,7 @@ export function StudentDirectoryView({
                       className="hover:bg-(--km-surface-muted)/60 transition-colors"
                     >
                       <td className="px-4 py-2.5">
-                        <div className="flex items-center gap-2.5 min-w-[180px]">
+                        <div className="flex items-center gap-2.5 min-w-45">
                           <div className="h-8 w-8 rounded-full border border-(--km-border) bg-(--km-surface-muted) overflow-hidden shrink-0 flex items-center justify-center">
                             {student.photo_url ? (
                               <img
@@ -416,7 +416,7 @@ export function StudentDirectoryView({
                             onClick={() => setPassStudent(student)}
                             aria-label={`View or print CR80 ID pass for ${student.full_name}`}
                             title="View / Print CR80 ID Pass"
-                            className="inline-flex min-h-[44px] sm:min-h-0 sm:h-8 items-center gap-1 rounded-md border border-(--km-border-strong) bg-(--km-surface) px-2 text-[11px] font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
+                            className="inline-flex min-h-11 sm:min-h-0 sm:h-8 items-center gap-1 rounded-md border border-(--km-border-strong) bg-(--km-surface) px-2 text-[11px] font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
                           >
                             <CreditCard className="h-3.5 w-3.5 text-(--km-primary)" />
                             <span className="hidden sm:inline">CR80 Pass</span>
@@ -427,7 +427,7 @@ export function StudentDirectoryView({
                             onClick={() => void downloadBrandedQrPng(student)}
                             aria-label={`Download QR PNG for ${student.full_name}`}
                             title="Download 1000x1000 QR PNG"
-                            className="inline-flex min-h-[44px] sm:min-h-0 sm:h-8 items-center gap-1 rounded-md border border-(--km-border-strong) bg-(--km-surface) px-2 text-[11px] font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
+                            className="inline-flex min-h-11 sm:min-h-0 sm:h-8 items-center gap-1 rounded-md border border-(--km-border-strong) bg-(--km-surface) px-2 text-[11px] font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
                           >
                             <Download className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                             <span className="hidden md:inline">QR PNG</span>
@@ -444,7 +444,7 @@ export function StudentDirectoryView({
                                     : `Mark ${student.full_name} active`
                                 }
                                 title={student.status === 'Active' ? 'Mark Inactive' : 'Mark Active'}
-                                className="inline-flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-8 sm:w-8 items-center justify-center rounded-md text-(--km-text-muted) hover:bg-(--km-surface-muted) cursor-pointer"
+                                className="inline-flex min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 sm:h-8 sm:w-8 items-center justify-center rounded-md text-(--km-text-muted) hover:bg-(--km-surface-muted) cursor-pointer"
                               >
                                 {student.status === 'Active' ? (
                                   <UserX className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />

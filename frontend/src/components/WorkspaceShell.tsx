@@ -533,7 +533,7 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
                   key={item.key}
                   type="button"
                   onClick={() => setActiveTab(item.key)}
-                  className={`w-full min-h-[42px] flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`w-full min-h-10.5 flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                     active
                       ? 'bg-(--km-primary) text-white'
                       : 'text-(--km-text-muted) hover:bg-(--km-surface-muted) hover:text-(--km-text)'

@@ -515,7 +515,7 @@ export function QrScannerPanel({
               type="button"
               onClick={() => setScanMode('qr')}
               aria-pressed={scanMode === 'qr'}
-              className={`inline-flex min-h-[44px] sm:min-h-0 sm:h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex min-h-11 sm:min-h-0 sm:h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                 scanMode === 'qr'
                   ? 'bg-(--km-surface) text-(--km-text) shadow-xs'
                   : 'text-(--km-text-muted) hover:text-(--km-text)'
@@ -528,7 +528,7 @@ export function QrScannerPanel({
               type="button"
               onClick={() => setScanMode('nfc')}
               aria-pressed={scanMode === 'nfc'}
-              className={`inline-flex min-h-[44px] sm:min-h-0 sm:h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex min-h-11 sm:min-h-0 sm:h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                 scanMode === 'nfc'
                   ? 'bg-(--km-surface) text-(--km-text) shadow-xs'
                   : 'text-(--km-text-muted) hover:text-(--km-text)'
@@ -556,7 +556,7 @@ export function QrScannerPanel({
             onClick={onToggleSound}
             aria-label={soundEnabled ? 'Mute scan sounds' : 'Enable scan sounds'}
             title={soundEnabled ? 'Mute scan sounds' : 'Enable scan sounds'}
-            className="inline-flex min-h-[44px] sm:min-h-0 sm:h-8 items-center gap-1 rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted) px-2.5 text-xs font-medium text-(--km-text) hover:bg-(--km-surface) cursor-pointer"
+            className="inline-flex min-h-11 sm:min-h-0 sm:h-8 items-center gap-1 rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted) px-2.5 text-xs font-medium text-(--km-text) hover:bg-(--km-surface) cursor-pointer"
           >
             {soundEnabled ? (
               <Volume2 className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
@@ -570,7 +570,7 @@ export function QrScannerPanel({
             <button
               type="button"
               onClick={() => void handleToggleTorch()}
-              className={`inline-flex min-h-[44px] sm:min-h-0 sm:h-8 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold cursor-pointer ${
+              className={`inline-flex min-h-11 sm:min-h-0 sm:h-8 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold cursor-pointer ${
                 torchOn
                   ? 'border-amber-500 bg-amber-500 text-white'
                   : 'border-(--km-border-strong) bg-(--km-surface-muted) text-(--km-text)'
@@ -588,7 +588,7 @@ export function QrScannerPanel({
               onClick={handleSwitchFacing}
               aria-label="Switch Front or Rear Camera"
               title="Switch Front / Rear Camera"
-              className="inline-flex min-h-[44px] sm:min-h-0 sm:h-8 items-center gap-1 rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted) px-2.5 text-xs font-medium text-(--km-text) hover:bg-(--km-surface) disabled:opacity-50 cursor-pointer"
+              className="inline-flex min-h-11 sm:min-h-0 sm:h-8 items-center gap-1 rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted) px-2.5 text-xs font-medium text-(--km-text) hover:bg-(--km-surface) disabled:opacity-50 cursor-pointer"
             >
               <SwitchCamera className="h-3.5 w-3.5" />
               <span>{facingMode === 'environment' ? 'Rear' : 'Front'}</span>
@@ -660,7 +660,7 @@ export function QrScannerPanel({
       ) : (
         <>
           {/* Video Viewport */}
-          <div className="relative aspect-[4/3] sm:aspect-video w-full overflow-hidden rounded-xl border border-(--km-border) bg-[#0a0e17] flex items-center justify-center">
+          <div className="relative aspect-4/3 sm:aspect-video w-full overflow-hidden rounded-xl border border-(--km-border) bg-[#0a0e17] flex items-center justify-center">
         <video
           ref={videoRef}
           muted

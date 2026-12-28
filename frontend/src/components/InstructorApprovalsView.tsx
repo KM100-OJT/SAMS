@@ -301,7 +301,7 @@ export function InstructorApprovalsView({
               key={key}
               type="button"
               onClick={() => setStatusFilter(key)}
-              className={`min-h-[44px] sm:min-h-0 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`min-h-11 sm:min-h-0 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 statusFilter === key
                   ? 'bg-(--km-surface) text-(--km-text) border border-(--km-border) shadow-xs'
                   : 'text-(--km-text-muted) hover:text-(--km-text) border border-transparent'
@@ -407,7 +407,7 @@ export function InstructorApprovalsView({
                           type="button"
                           disabled={isBusy}
                           onClick={() => void handleStatusChange(account.id, 'approved')}
-                          className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 px-3 text-xs font-semibold text-white cursor-pointer"
+                          className="inline-flex min-h-10 flex-1 items-center justify-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 px-3 text-xs font-semibold text-white cursor-pointer"
                         >
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           <span>Approve</span>
@@ -418,7 +418,7 @@ export function InstructorApprovalsView({
                           type="button"
                           disabled={isBusy}
                           onClick={() => void handleToggleActive(account)}
-                          className={`inline-flex min-h-[40px] flex-1 items-center justify-center gap-1 rounded-lg border px-3 text-xs font-semibold cursor-pointer ${
+                          className={`inline-flex min-h-10 flex-1 items-center justify-center gap-1 rounded-lg border px-3 text-xs font-semibold cursor-pointer ${
                             account.is_active === false
                               ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                               : 'border-amber-200 bg-amber-50 text-amber-800'
@@ -433,7 +433,7 @@ export function InstructorApprovalsView({
                         onClick={() =>
                           setEditingCoursesId(isEditingCourses ? null : account.id)
                         }
-                        className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 text-xs font-semibold text-(--km-text) cursor-pointer"
+                        className="inline-flex min-h-10 flex-1 items-center justify-center gap-1 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 text-xs font-semibold text-(--km-text) cursor-pointer"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                         <span>{isEditingCourses ? 'Done' : 'Courses'}</span>
@@ -448,7 +448,7 @@ export function InstructorApprovalsView({
                           setShowResetPassword(false);
                         }}
                         aria-label={`Reset password for ${account.full_name}`}
-                        className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-(--km-border-strong) bg-(--km-surface) text-(--km-text) cursor-pointer"
+                        className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-(--km-border-strong) bg-(--km-surface) text-(--km-text) cursor-pointer"
                       >
                         <KeyRound className="h-4 w-4" />
                       </button>
@@ -457,7 +457,7 @@ export function InstructorApprovalsView({
                         disabled={isBusy}
                         onClick={() => setDeleteTarget(account)}
                         aria-label={`Delete ${account.full_name}`}
-                        className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-700 cursor-pointer"
+                        className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-700 cursor-pointer"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -477,7 +477,7 @@ export function InstructorApprovalsView({
                             type="button"
                             disabled={isBusy}
                             onClick={() => void handleToggleCourse(account, prog.code)}
-                            className={`min-h-[36px] rounded-md border px-2.5 py-1 font-mono-tabular text-[11px] font-bold cursor-pointer ${
+                            className={`min-h-9 rounded-md border px-2.5 py-1 font-mono-tabular text-[11px] font-bold cursor-pointer ${
                               assigned
                                 ? 'border-(--km-primary) bg-(--km-primary) text-white'
                                 : 'border-(--km-border-strong) bg-(--km-surface) text-(--km-text-muted)'

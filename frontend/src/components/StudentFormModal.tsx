@@ -267,7 +267,7 @@ export function StudentFormModal({
                       type="button"
                       aria-pressed={status === st}
                       onClick={() => setStatus(st)}
-                      className={`min-h-[34px] rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`min-h-8.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                         status === st
                           ? st === 'Active'
                             ? 'bg-(--km-surface) text-emerald-700 dark:text-emerald-400 border border-(--km-border) shadow-xs'

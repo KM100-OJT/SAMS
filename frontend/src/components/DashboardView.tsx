@@ -107,7 +107,7 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => onNavigate('attendance')}
-            className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-3.5 py-2 text-xs font-semibold text-white cursor-pointer transition-colors shrink-0 self-start sm:self-auto"
+            className="inline-flex min-h-9.5 items-center gap-2 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-3.5 py-2 text-xs font-semibold text-white cursor-pointer transition-colors shrink-0 self-start sm:self-auto"
           >
             <QrCode className="h-4 w-4" aria-hidden="true" />
             <span>Start Session</span>
@@ -140,7 +140,7 @@ export function DashboardView({
                   setSessionProgramFilter('ALL');
                   setShowAllSessions(false);
                 }}
-                className={`min-h-[36px] sm:min-h-0 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                className={`min-h-9 sm:min-h-0 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
                   sessionProgramFilter === 'ALL'
                     ? 'bg-(--km-primary) text-white'
                     : 'bg-(--km-surface) text-(--km-text-muted) border border-(--km-border) hover:text-(--km-text)'
@@ -156,7 +156,7 @@ export function DashboardView({
                     setSessionProgramFilter(code);
                     setShowAllSessions(false);
                   }}
-                  className={`min-h-[36px] sm:min-h-0 rounded-md px-2.5 py-1 font-mono-tabular text-[11px] font-semibold transition-colors cursor-pointer ${
+                  className={`min-h-9 sm:min-h-0 rounded-md px-2.5 py-1 font-mono-tabular text-[11px] font-semibold transition-colors cursor-pointer ${
                     sessionProgramFilter === code
                       ? 'bg-(--km-primary) text-white'
                       : 'bg-(--km-surface) text-(--km-text-muted) border border-(--km-border) hover:text-(--km-text)'
@@ -226,7 +226,7 @@ export function DashboardView({
                         <button
                           type="button"
                           onClick={() => onOpenSession(sess.id)}
-                          className="inline-flex min-h-[40px] sm:min-h-0 items-center justify-center gap-1.5 rounded-lg bg-[#2e2e30] dark:bg-(--km-primary) hover:bg-[#3b3b3d] dark:hover:bg-(--km-primary-hover) px-3 py-1.5 text-xs font-semibold text-white cursor-pointer"
+                          className="inline-flex min-h-10 sm:min-h-0 items-center justify-center gap-1.5 rounded-lg bg-[#2e2e30] dark:bg-(--km-primary) hover:bg-[#3b3b3d] dark:hover:bg-(--km-primary-hover) px-3 py-1.5 text-xs font-semibold text-white cursor-pointer"
                         >
                           <QrCode className="h-3.5 w-3.5" />
                           <span>{sess.status === 'open' ? 'Open Scanner' : 'View Roll Call'}</span>
@@ -235,7 +235,7 @@ export function DashboardView({
                         <button
                           type="button"
                           onClick={() => onNavigate('logs')}
-                          className="inline-flex min-h-[40px] sm:min-h-0 items-center justify-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface) hover:bg-(--km-surface-muted) px-3 py-1.5 text-xs font-semibold text-(--km-text) cursor-pointer"
+                          className="inline-flex min-h-10 sm:min-h-0 items-center justify-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface) hover:bg-(--km-surface-muted) px-3 py-1.5 text-xs font-semibold text-(--km-text) cursor-pointer"
                         >
                           <span>View Logs</span>
                         </button>
@@ -250,7 +250,7 @@ export function DashboardView({
                   <button
                     type="button"
                     onClick={() => setShowAllSessions((v) => !v)}
-                    className="inline-flex min-h-[40px] sm:min-h-0 items-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface) hover:bg-(--km-surface-muted) px-4 py-1.5 text-xs font-semibold text-(--km-text) cursor-pointer"
+                    className="inline-flex min-h-10 sm:min-h-0 items-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface) hover:bg-(--km-surface-muted) px-4 py-1.5 text-xs font-semibold text-(--km-text) cursor-pointer"
                   >
                     {showAllSessions
                       ? 'Show fewer sessions'

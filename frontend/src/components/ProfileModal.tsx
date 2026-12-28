@@ -302,7 +302,7 @@ export function ProfileModal({ user, onClose, onProfileUpdated }: ProfileModalPr
             <button
               type="submit"
               disabled={busy || !nameChanged}
-              className="min-h-[44px] sm:min-h-0 sm:h-9 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-4 text-xs font-semibold text-white transition-colors cursor-pointer disabled:bg-(--km-surface-muted) disabled:text-(--km-text-muted) disabled:border disabled:border-(--km-border) disabled:cursor-not-allowed"
+              className="min-h-11 sm:min-h-0 sm:h-9 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-4 text-xs font-semibold text-white transition-colors cursor-pointer disabled:bg-(--km-surface-muted) disabled:text-(--km-text-muted) disabled:border disabled:border-(--km-border) disabled:cursor-not-allowed"
             >
               {savingName ? 'Saving…' : 'Save Changes'}
             </button>
@@ -402,7 +402,7 @@ export function ProfileModal({ user, onClose, onProfileUpdated }: ProfileModalPr
             <button
               type="submit"
               disabled={busy || !passwordReady}
-              className="min-h-[44px] sm:min-h-0 sm:h-9 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-4 text-xs font-semibold text-white transition-colors cursor-pointer disabled:bg-(--km-surface-muted) disabled:text-(--km-text-muted) disabled:border disabled:border-(--km-border) disabled:cursor-not-allowed"
+              className="min-h-11 sm:min-h-0 sm:h-9 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-4 text-xs font-semibold text-white transition-colors cursor-pointer disabled:bg-(--km-surface-muted) disabled:text-(--km-text-muted) disabled:border disabled:border-(--km-border) disabled:cursor-not-allowed"
             >
               {savingPassword ? 'Updating…' : 'Update Password'}
             </button>

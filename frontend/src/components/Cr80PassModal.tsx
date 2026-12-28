@@ -84,7 +84,7 @@ export function Cr80PassModal({
         <div className="p-5 flex flex-col items-center bg-(--km-surface-muted)">
           {/* CR80 Landscape Card: 85.6mm x 53.98mm aspect ratio (~1.586:1) */}
           <div
-            className="cr80-print-area relative w-full max-w-[360px] rounded-lg bg-white text-slate-900 border border-slate-300 overflow-hidden"
+            className="cr80-print-area relative w-full max-w-90 rounded-lg bg-white text-slate-900 border border-slate-300 overflow-hidden"
             style={{ aspectRatio: '85.6 / 53.98' }}
           >
             {/* Authentic Printed School ID Header Strip */}

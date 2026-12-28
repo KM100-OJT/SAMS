@@ -657,7 +657,7 @@ export function AttendanceWorkflowView({
                       type="button"
                       aria-pressed={selected}
                       onClick={() => toggleScheduleDay(day)}
-                      className={`min-h-[44px] sm:min-h-0 rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`min-h-11 sm:min-h-0 rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                         selected
                           ? 'border-(--km-primary) bg-(--km-primary) text-white'
                           : 'border-(--km-border-strong) bg-(--km-surface) text-(--km-text-muted) hover:border-(--km-primary) hover:text-(--km-text)'
@@ -781,7 +781,7 @@ export function AttendanceWorkflowView({
                       setViewDate(today);
                       setSessionDate(today);
                     }}
-                    className="inline-flex h-9 sm:h-[34px] items-center gap-1 rounded-lg border border-(--km-primary) bg-orange-50 dark:bg-orange-950/40 px-2.5 text-[11px] font-semibold text-(--km-primary) dark:text-orange-300 hover:bg-orange-100 cursor-pointer shrink-0"
+                    className="inline-flex h-9 sm:h-8.5 items-center gap-1 rounded-lg border border-(--km-primary) bg-orange-50 dark:bg-orange-950/40 px-2.5 text-[11px] font-semibold text-(--km-primary) dark:text-orange-300 hover:bg-orange-100 cursor-pointer shrink-0"
                   >
                     Today
                   </button>
@@ -821,7 +821,7 @@ export function AttendanceWorkflowView({
 
           {selectedClass && (
             <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <label className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted) px-2.5 py-1.5 text-xs font-medium text-(--km-text) cursor-pointer">
+              <label className="inline-flex min-h-11 sm:min-h-0 items-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted) px-2.5 py-1.5 text-xs font-medium text-(--km-text) cursor-pointer">
                 <input
                   type="checkbox"
                   checked={allowCrossCohort}
@@ -848,7 +848,7 @@ export function AttendanceWorkflowView({
                     setEditGraceMinutes(target.grace_minutes ?? DEFAULT_GRACE_MINUTES);
                   }}
                   title="Edit Subject / Schedule"
-                  className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 py-1.5 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
+                  className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 py-1.5 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
                 >
                   <Pencil className="h-3.5 w-3.5" />
                   <span>Edit</span>
@@ -860,7 +860,7 @@ export function AttendanceWorkflowView({
                   type="button"
                   onClick={() => setDeleteTargetSession(activeSession ?? selectedClass)}
                   title="Delete Session & Subject"
-                  className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/30 px-2.5 py-1.5 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-100 cursor-pointer"
+                  className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/30 px-2.5 py-1.5 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-100 cursor-pointer"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   <span>Delete</span>
@@ -936,7 +936,7 @@ export function AttendanceWorkflowView({
             <button
               type="button"
               onClick={() => setMobilePane('scanner')}
-              className={`min-h-[40px] rounded-md py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`min-h-10 rounded-md py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 mobilePane === 'scanner'
                   ? 'bg-(--km-surface) text-(--km-text) border border-(--km-border)'
                   : 'text-(--km-text-muted) border border-transparent'
@@ -947,7 +947,7 @@ export function AttendanceWorkflowView({
             <button
               type="button"
               onClick={() => setMobilePane('rollcall')}
-              className={`min-h-[40px] rounded-md py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`min-h-10 rounded-md py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 mobilePane === 'rollcall'
                   ? 'bg-(--km-surface) text-(--km-text) border border-(--km-border)'
                   : 'text-(--km-text-muted) border border-transparent'
@@ -1035,7 +1035,7 @@ export function AttendanceWorkflowView({
                       type="button"
                       disabled={finalizing}
                       onClick={() => void handleFinalizeSession(true)}
-                      className="inline-flex min-h-[36px] sm:min-h-0 items-center gap-1 rounded-md bg-amber-600 hover:bg-amber-700 disabled:opacity-50 px-3 py-1.5 text-xs font-semibold text-white cursor-pointer"
+                      className="inline-flex min-h-9 sm:min-h-0 items-center gap-1 rounded-md bg-amber-600 hover:bg-amber-700 disabled:opacity-50 px-3 py-1.5 text-xs font-semibold text-white cursor-pointer"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       <span>Finalize &amp; Mark Absent</span>
@@ -1122,7 +1122,7 @@ export function AttendanceWorkflowView({
                       value={rollCallSearch}
                       onChange={(e) => setRollCallSearch(e.target.value)}
                       placeholder="Search student name or ID…"
-                      className="flex-1 min-h-[40px] sm:min-h-0 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-1.5 text-base sm:text-xs text-(--km-text) placeholder:text-(--km-text-muted) focus:border-(--km-primary)"
+                      className="flex-1 min-h-10 sm:min-h-0 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-1.5 text-base sm:text-xs text-(--km-text) placeholder:text-(--km-text-muted) focus:border-(--km-primary)"
                     />
                     <div className="flex flex-wrap gap-1">
                       {(['ALL', 'Pending', 'Present', 'Late', 'Absent', 'Excused'] as const).map(
@@ -1131,7 +1131,7 @@ export function AttendanceWorkflowView({
                             key={st}
                             type="button"
                             onClick={() => setRollCallStatusFilter(st)}
-                            className={`min-h-[36px] sm:min-h-0 rounded-md px-2 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                            className={`min-h-9 sm:min-h-0 rounded-md px-2 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
                               rollCallStatusFilter === st
                                 ? 'bg-(--km-primary) text-white'
                                 : 'border border-(--km-border) bg-(--km-surface-muted) text-(--km-text-muted) hover:text-(--km-text)'
@@ -1144,7 +1144,7 @@ export function AttendanceWorkflowView({
                     </div>
                   </div>
 
-                  <div className="rounded-lg border border-(--km-border) divide-y divide-(--km-border) max-h-[520px] overflow-y-auto">
+                  <div className="rounded-lg border border-(--km-border) divide-y divide-(--km-border) max-h-130 overflow-y-auto">
                     {filteredRoster.length === 0 ? (
                       <div className="p-6 text-center text-xs text-(--km-text-muted)">
                         No matching students
@@ -1211,7 +1211,7 @@ export function AttendanceWorkflowView({
                                     disabled={isLocked}
                                     aria-pressed={selected}
                                     onClick={() => void handleManualRollCallStatus(student, st)}
-                                    className={`min-h-[40px] sm:min-h-[28px] rounded px-2 text-[11px] font-semibold transition-colors ${
+                                    className={`min-h-10 sm:min-h-7 rounded px-2 text-[11px] font-semibold transition-colors ${
                                       selected
                                         ? activeStyles
                                         : 'text-(--km-text-muted) hover:text-(--km-text)'
@@ -1371,7 +1371,7 @@ export function AttendanceWorkflowView({
                           prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day]
                         )
                       }
-                      className={`min-h-[44px] sm:min-h-0 rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`min-h-11 sm:min-h-0 rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                         selected
                           ? 'border-(--km-primary) bg-(--km-primary) text-white'
                           : 'border-(--km-border-strong) bg-(--km-surface) text-(--km-text-muted) hover:border-(--km-primary)'
