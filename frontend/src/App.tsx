@@ -15,7 +15,7 @@ const WorkspaceShell = lazy(() =>
 
 function PageFallback() {
   return (
-    <main className="min-h-dvh flex items-center justify-center bg-[var(--km-bg)] text-xs font-medium text-[var(--km-text-muted)]">
+    <main className="min-h-dvh flex items-center justify-center bg-(--km-bg) text-xs font-medium text-(--km-text-muted)">
       Initializing KM100 workspace…
     </main>
   );

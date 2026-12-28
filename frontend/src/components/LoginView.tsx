@@ -125,18 +125,18 @@ export function LoginView() {
   };
 
   return (
-    <div className="min-h-dvh flex flex-col justify-center bg-[var(--km-bg)] px-4 py-8 transition-colors">
+    <div className="min-h-dvh flex flex-col justify-center bg-(--km-bg) px-4 py-8 transition-colors">
       <div className="absolute top-4 right-4">
         <button
           type="button"
           onClick={toggleTheme}
           aria-label="Toggle light or dark mode"
-          className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-3 py-2 text-xs font-semibold text-[var(--km-text)] hover:bg-[var(--km-surface-muted)] transition-colors cursor-pointer"
+          className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-2 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) transition-colors cursor-pointer"
         >
           {theme === 'dark' ? (
             <Sun className="w-4 h-4 text-amber-400" />
           ) : (
-            <Moon className="w-4 h-4 text-[var(--km-text-muted)]" />
+            <Moon className="w-4 h-4 text-(--km-text-muted)" />
           )}
           <span>{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
         </button>
@@ -153,41 +153,41 @@ export function LoginView() {
             fetchPriority="high"
             className="mx-auto mb-3 h-18 w-18 rounded-full object-cover"
           />
-          <h1 className="text-lg sm:text-xl font-bold tracking-tight text-[var(--km-text)]">
+          <h1 className="text-lg sm:text-xl font-bold tracking-tight text-(--km-text)">
             {SYSTEM_TITLE}
           </h1>
-          <p className="mt-1 text-xs font-medium text-[var(--km-text-muted)]">
+          <p className="mt-1 text-xs font-medium text-(--km-text-muted)">
             {INSTITUTION_NAME}
           </p>
         </div>
 
-        <div className="rounded-xl border border-[var(--km-border-strong)] bg-[var(--km-surface)] shadow-lg p-5 sm:p-6">
+        <div className="rounded-xl border border-(--km-border-strong) bg-(--km-surface) shadow-lg p-5 sm:p-6">
           {mode === 'forgot' ? (
             <div className="mb-5">
-              <h2 className="text-base font-bold text-[var(--km-text)]">Reset Password</h2>
-              <p className="mt-1 text-xs text-[var(--km-text-muted)]">
+              <h2 className="text-base font-bold text-(--km-text)">Reset Password</h2>
+              <p className="mt-1 text-xs text-(--km-text-muted)">
                 Enter your staff email for a reset link.
               </p>
             </div>
           ) : mode === 'setup-admin' && !hasApprovedAdmin ? (
             <div className="mb-5">
               <div className="mb-3 flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded border border-orange-200 dark:border-orange-900/60 bg-orange-50 dark:bg-orange-950/40 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[var(--km-primary)] dark:text-orange-300">
+                <span className="inline-flex items-center gap-1.5 rounded border border-orange-200 dark:border-orange-900/60 bg-orange-50 dark:bg-orange-950/40 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-(--km-primary) dark:text-orange-300">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   First-Time Setup
                 </span>
                 <button
                   type="button"
                   onClick={() => switchMode('signin')}
-                  className="text-xs font-semibold text-[var(--km-text-muted)] hover:text-[var(--km-text)] cursor-pointer"
+                  className="text-xs font-semibold text-(--km-text-muted) hover:text-(--km-text) cursor-pointer"
                 >
                   Sign In
                 </button>
               </div>
-              <h2 className="text-base font-bold text-[var(--km-text)]">
+              <h2 className="text-base font-bold text-(--km-text)">
                 Primary Admin Setup
               </h2>
-              <p className="mt-1 text-xs text-[var(--km-text-muted)]">
+              <p className="mt-1 text-xs text-(--km-text-muted)">
                 No accounts exist yet. The first account created or signed in becomes the Primary Admin.
               </p>
             </div>
@@ -201,20 +201,20 @@ export function LoginView() {
                   <button
                     type="button"
                     onClick={() => switchMode('setup-admin')}
-                    className="font-bold text-[var(--km-primary)] dark:text-orange-300 hover:underline cursor-pointer shrink-0"
+                    className="font-bold text-(--km-primary) dark:text-orange-300 hover:underline cursor-pointer shrink-0"
                   >
                     Setup Form
                   </button>
                 </div>
               )}
-              <div className="mb-5 grid grid-cols-2 rounded-lg border border-[var(--km-border)] bg-[var(--km-surface-muted)] p-1">
+              <div className="mb-5 grid grid-cols-2 rounded-lg border border-(--km-border) bg-(--km-surface-muted) p-1">
                 <button
                   type="button"
                   onClick={() => switchMode('signin')}
                   className={`min-h-[36px] rounded-md py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                     mode === 'signin'
-                      ? 'bg-[var(--km-surface)] text-[var(--km-text)] border border-[var(--km-border)] shadow-xs'
-                      : 'text-[var(--km-text-muted)] hover:text-[var(--km-text)] border border-transparent'
+                      ? 'bg-(--km-surface) text-(--km-text) border border-(--km-border) shadow-xs'
+                      : 'text-(--km-text-muted) hover:text-(--km-text) border border-transparent'
                   }`}
                 >
                   Sign In
@@ -224,8 +224,8 @@ export function LoginView() {
                   onClick={() => switchMode('request')}
                   className={`min-h-[36px] inline-flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                     mode === 'request'
-                      ? 'bg-[var(--km-surface)] text-[var(--km-text)] border border-[var(--km-border)] shadow-xs'
-                      : 'text-[var(--km-text-muted)] hover:text-[var(--km-text)] border border-transparent'
+                      ? 'bg-(--km-surface) text-(--km-text) border border-(--km-border) shadow-xs'
+                      : 'text-(--km-text-muted) hover:text-(--km-text) border border-transparent'
                   }`}
                 >
                   <UserPlus className="h-3.5 w-3.5" />
@@ -271,7 +271,7 @@ export function LoginView() {
                   <button
                     type="button"
                     onClick={() => enterDemoRecovery(email)}
-                    className="inline-flex items-center rounded-md border border-emerald-300 dark:border-emerald-800 bg-[var(--km-surface)] px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 cursor-pointer"
+                    className="inline-flex items-center rounded-md border border-emerald-300 dark:border-emerald-800 bg-(--km-surface) px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 cursor-pointer"
                   >
                     Open Demo Password Reset Screen
                   </button>
@@ -285,12 +285,12 @@ export function LoginView() {
               <div>
                 <label
                   htmlFor="reg-fullname"
-                  className="block text-xs font-semibold uppercase tracking-wide text-[var(--km-text-muted)] mb-1.5"
+                  className="block text-xs font-semibold uppercase tracking-wide text-(--km-text-muted) mb-1.5"
                 >
                   Full Name
                 </label>
                 <div className="relative">
-                  <User className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--km-text-muted)]" />
+                  <User className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-(--km-text-muted)" />
                   <input
                     id="reg-fullname"
                     type="text"
@@ -298,7 +298,7 @@ export function LoginView() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g., Engr. Elena Reyes"
-                    className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] pl-10 pr-3 py-2.5 text-base sm:text-sm text-[var(--km-text)] placeholder:text-[var(--km-text-muted)] focus:border-[var(--km-primary)] focus:ring-2 focus:ring-orange-500/20"
+                    className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) pl-10 pr-3 py-2.5 text-base sm:text-sm text-(--km-text) placeholder:text-(--km-text-muted) focus:border-(--km-primary) focus:ring-2 focus:ring-orange-500/20"
                   />
                 </div>
               </div>
@@ -307,12 +307,12 @@ export function LoginView() {
             <div>
               <label
                 htmlFor="login-email"
-                className="block text-xs font-semibold uppercase tracking-wide text-[var(--km-text-muted)] mb-1.5"
+                className="block text-xs font-semibold uppercase tracking-wide text-(--km-text-muted) mb-1.5"
               >
                 Staff Email
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--km-text-muted)]" />
+                <Mail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-(--km-text-muted)" />
                 <input
                   id="login-email"
                   type="email"
@@ -321,7 +321,7 @@ export function LoginView() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="namekm100@gmail.com"
-                  className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] pl-10 pr-3 py-2.5 text-base sm:text-sm text-[var(--km-text)] placeholder:text-[var(--km-text-muted)] focus:border-[var(--km-primary)] focus:ring-2 focus:ring-orange-500/20"
+                  className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) pl-10 pr-3 py-2.5 text-base sm:text-sm text-(--km-text) placeholder:text-(--km-text-muted) focus:border-(--km-primary) focus:ring-2 focus:ring-orange-500/20"
                 />
               </div>
             </div>
@@ -331,7 +331,7 @@ export function LoginView() {
                 <div className="flex items-center justify-between mb-1.5">
                   <label
                     htmlFor="login-password"
-                    className="block text-xs font-semibold uppercase tracking-wide text-[var(--km-text-muted)]"
+                    className="block text-xs font-semibold uppercase tracking-wide text-(--km-text-muted)"
                   >
                     Password
                   </label>
@@ -339,7 +339,7 @@ export function LoginView() {
                     <button
                       type="button"
                       onClick={() => switchMode('forgot')}
-                      className="text-xs font-semibold text-[var(--km-primary)] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-(--km-primary) hover:underline cursor-pointer"
                     >
                       Forgot password?
                     </button>
@@ -360,14 +360,14 @@ export function LoginView() {
                         ? 'Min. 6 characters'
                         : 'Enter your password'
                     }
-                    className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] pl-10 pr-10 py-2.5 text-base sm:text-sm text-[var(--km-text)] placeholder-slate-500 dark:placeholder-slate-400 focus:border-[var(--km-primary)] focus:ring-2 focus:ring-orange-500/20"
+                    className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) pl-10 pr-10 py-2.5 text-base sm:text-sm text-(--km-text) placeholder-slate-500 dark:placeholder-slate-400 focus:border-(--km-primary) focus:ring-2 focus:ring-orange-500/20"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                     title={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 sm:h-7 sm:w-7 items-center justify-center rounded-md text-[var(--km-text-muted)] hover:text-[var(--km-text)] cursor-pointer"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 sm:h-7 sm:w-7 items-center justify-center rounded-md text-(--km-text-muted) hover:text-(--km-text) cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -377,7 +377,7 @@ export function LoginView() {
 
             {mode === 'request' && (
               <div>
-                <p className="block text-xs font-semibold uppercase tracking-wide text-[var(--km-text-muted)] mb-1.5">
+                <p className="block text-xs font-semibold uppercase tracking-wide text-(--km-text-muted) mb-1.5">
                   Assigned / Primary Diploma Program(s)
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
@@ -391,8 +391,8 @@ export function LoginView() {
                         title={prog.name}
                         className={`min-h-[38px] rounded-md border px-2.5 py-2 text-left font-mono-tabular text-xs font-semibold transition-colors cursor-pointer ${
                           selected
-                            ? 'border-[var(--km-primary)] bg-[var(--km-primary)] text-white'
-                            : 'border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] text-[var(--km-text)] hover:border-[var(--km-primary)]'
+                            ? 'border-(--km-primary) bg-(--km-primary) text-white'
+                            : 'border-(--km-border-strong) bg-(--km-surface-muted) text-(--km-text) hover:border-(--km-primary)'
                         }`}
                       >
                         {prog.code}
@@ -400,7 +400,7 @@ export function LoginView() {
                     );
                   })}
                 </div>
-                <p className="mt-1 text-[11px] text-[var(--km-text-muted)]">
+                <p className="mt-1 text-[11px] text-(--km-text-muted)">
                   Your account will remain pending until approved by an Admin / Registrar.
                 </p>
               </div>
@@ -409,7 +409,7 @@ export function LoginView() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full min-h-[44px] rounded-lg bg-[var(--km-primary)] hover:bg-[var(--km-primary-hover)] disabled:opacity-60 px-4 py-2.5 text-sm font-semibold text-white transition-colors cursor-pointer"
+              className="w-full min-h-[44px] rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-60 px-4 py-2.5 text-sm font-semibold text-white transition-colors cursor-pointer"
             >
               {submitting
                 ? mode === 'signin'
@@ -430,11 +430,11 @@ export function LoginView() {
           </form>
 
           {mode === 'forgot' && (
-            <div className="mt-4 pt-4 border-t border-[var(--km-border)] text-center">
+            <div className="mt-4 pt-4 border-t border-(--km-border) text-center">
               <button
                 type="button"
                 onClick={() => switchMode('signin')}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--km-text-muted)] hover:text-[var(--km-text)] cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-(--km-text-muted) hover:text-(--km-text) cursor-pointer"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Back to Sign In</span>
@@ -443,8 +443,8 @@ export function LoginView() {
           )}
 
           {mode === 'signin' && isDemoMode && (
-            <div className="mt-5 border-t border-[var(--km-border)] pt-4">
-              <p className="mb-2.5 text-center text-xs font-medium text-[var(--km-text-muted)]">
+            <div className="mt-5 border-t border-(--km-border) pt-4">
+              <p className="mb-2.5 text-center text-xs font-medium text-(--km-text-muted)">
                 Quick Demo Role Access
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -452,7 +452,7 @@ export function LoginView() {
                   type="button"
                   disabled={submitting}
                   onClick={() => void quickDemoLogin('admin')}
-                  className="flex items-center justify-center gap-2 rounded-xl border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] hover:bg-[var(--km-surface-muted)]/80 px-3 py-2.5 text-xs font-semibold text-[var(--km-text)] transition-colors cursor-pointer"
+                  className="flex items-center justify-center gap-2 rounded-xl border border-(--km-border-strong) bg-(--km-surface-muted) hover:bg-(--km-surface-muted)/80 px-3 py-2.5 text-xs font-semibold text-(--km-text) transition-colors cursor-pointer"
                 >
                   <ShieldCheck className="h-4 w-4 text-orange-600 dark:text-orange-400" />
                   <span>Admin / Registrar</span>
@@ -461,13 +461,13 @@ export function LoginView() {
                   type="button"
                   disabled={submitting}
                   onClick={() => void quickDemoLogin('instructor')}
-                  className="flex items-center justify-center gap-2 rounded-xl border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] hover:bg-[var(--km-surface-muted)]/80 px-3 py-2.5 text-xs font-semibold text-[var(--km-text)] transition-colors cursor-pointer"
+                  className="flex items-center justify-center gap-2 rounded-xl border border-(--km-border-strong) bg-(--km-surface-muted) hover:bg-(--km-surface-muted)/80 px-3 py-2.5 text-xs font-semibold text-(--km-text) transition-colors cursor-pointer"
                 >
                   <UserCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                   <span>Class Instructor</span>
                 </button>
               </div>
-              <p className="mt-2.5 text-center text-[11px] text-[var(--km-text-muted)]">
+              <p className="mt-2.5 text-center text-[11px] text-(--km-text-muted)">
                 Admin: admin@km100.edu.ph / km100admin · Instructor: instructor@km100.edu.ph / km100trainer
               </p>
             </div>

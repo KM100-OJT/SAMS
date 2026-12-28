@@ -95,15 +95,15 @@ export function StudentFormModal({
       maxWidthClass="max-w-lg"
       className="max-h-[92vh] overflow-y-auto"
     >
-        <div className="flex items-center justify-between border-b border-[var(--km-border)] px-5 py-4 sticky top-0 bg-[var(--km-surface)] z-10">
-          <h2 className="text-base font-bold text-[var(--km-text)]">
+        <div className="flex items-center justify-between border-b border-(--km-border) px-5 py-4 sticky top-0 bg-(--km-surface) z-10">
+          <h2 className="text-base font-bold text-(--km-text)">
             {initialStudent ? `Edit Student · ${initialStudent.student_code}` : 'Add Student'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close student form"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--km-text-muted)] hover:bg-[var(--km-surface-muted)] cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-(--km-text-muted) hover:bg-(--km-surface-muted) cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -165,7 +165,7 @@ export function StudentFormModal({
           </div>
 
           <div>
-            <label htmlFor="stu-fullname" className="block text-xs font-semibold text-[var(--km-text)] mb-1">
+            <label htmlFor="stu-fullname" className="block text-xs font-semibold text-(--km-text) mb-1">
               Full Name *
             </label>
             <input
@@ -175,20 +175,20 @@ export function StudentFormModal({
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="e.g., Juan Carlo Dela Cruz"
-              className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-3 py-2 text-base sm:text-sm text-[var(--km-text)] placeholder-slate-500 dark:placeholder-slate-400 focus:border-[var(--km-primary)] focus:ring-2 focus:ring-orange-500/20"
+              className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-2 text-base sm:text-sm text-(--km-text) placeholder-slate-500 dark:placeholder-slate-400 focus:border-(--km-primary) focus:ring-2 focus:ring-orange-500/20"
             />
           </div>
 
           <div className={`grid grid-cols-1 ${initialStudent ? 'sm:grid-cols-2' : ''} gap-3`}>
             <div>
-              <label htmlFor="stu-program" className="block text-xs font-semibold text-[var(--km-text)] mb-1">
+              <label htmlFor="stu-program" className="block text-xs font-semibold text-(--km-text) mb-1">
                 3-Year Diploma Program *
               </label>
               <select
                 id="stu-program"
                 value={programCode}
                 onChange={(e) => setProgramCode(e.target.value as ProgramCode)}
-                className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-3 py-2 text-base sm:text-sm text-[var(--km-text)] focus:border-[var(--km-primary)]"
+                className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-2 text-base sm:text-sm text-(--km-text) focus:border-(--km-primary)"
               >
                 {DIPLOMA_PROGRAMS.map((p) => (
                   <option key={p.code} value={p.code}>
@@ -199,14 +199,14 @@ export function StudentFormModal({
             </div>
 
             <div>
-              <label htmlFor="stu-year" className="block text-xs font-semibold text-[var(--km-text)] mb-1">
+              <label htmlFor="stu-year" className="block text-xs font-semibold text-(--km-text) mb-1">
                 Year Level *
               </label>
               <select
                 id="stu-year"
                 value={yearLevel}
                 onChange={(e) => setYearLevel(e.target.value as YearLevel)}
-                className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-3 py-2 text-base sm:text-sm text-[var(--km-text)] focus:border-[var(--km-primary)]"
+                className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-2 text-base sm:text-sm text-(--km-text) focus:border-(--km-primary)"
               >
                 {YEAR_LEVELS.map((yr) => (
                   <option key={yr} value={yr}>
@@ -219,14 +219,14 @@ export function StudentFormModal({
 
           <div className={`grid grid-cols-1 ${initialStudent ? 'sm:grid-cols-2' : ''} gap-3`}>
             <div>
-              <label htmlFor="stu-batch" className="block text-xs font-semibold text-[var(--km-text)] mb-1">
+              <label htmlFor="stu-batch" className="block text-xs font-semibold text-(--km-text) mb-1">
                 Batch / Section *
               </label>
               <select
                 id="stu-batch"
                 value={batches.includes(batchSection) ? batchSection : '__custom__'}
                 onChange={(e) => setBatchSection(e.target.value)}
-                className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-3 py-2 text-base sm:text-sm text-[var(--km-text)] focus:border-[var(--km-primary)]"
+                className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-2 text-base sm:text-sm text-(--km-text) focus:border-(--km-primary)"
               >
                 {batches.map((b) => (
                   <option key={b} value={b}>
@@ -246,18 +246,18 @@ export function StudentFormModal({
                     setCustomBatch(e.target.value);
                   }}
                   placeholder="e.g., Section D"
-                  className="mt-2 w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-3 py-2 text-base sm:text-sm text-[var(--km-text)] placeholder-slate-500 dark:placeholder-slate-400 focus:border-[var(--km-primary)]"
+                  className="mt-2 w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-2 text-base sm:text-sm text-(--km-text) placeholder-slate-500 dark:placeholder-slate-400 focus:border-(--km-primary)"
                 />
               )}
             </div>
 
             {initialStudent && (
               <div>
-                <span className="block text-xs font-semibold text-[var(--km-text)] mb-1">
+                <span className="block text-xs font-semibold text-(--km-text) mb-1">
                   Enrollment Status
                 </span>
                 <div
-                  className="grid grid-cols-2 rounded-lg border border-[var(--km-border)] bg-[var(--km-surface-muted)] p-0.5"
+                  className="grid grid-cols-2 rounded-lg border border-(--km-border) bg-(--km-surface-muted) p-0.5"
                   role="group"
                   aria-label="Enrollment Status"
                 >
@@ -270,9 +270,9 @@ export function StudentFormModal({
                       className={`min-h-[34px] rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                         status === st
                           ? st === 'Active'
-                            ? 'bg-[var(--km-surface)] text-emerald-700 dark:text-emerald-400 border border-[var(--km-border)] shadow-xs'
-                            : 'bg-[var(--km-surface)] text-rose-700 dark:text-rose-400 border border-[var(--km-border)] shadow-xs'
-                          : 'text-[var(--km-text-muted)] hover:text-[var(--km-text)] border border-transparent'
+                            ? 'bg-(--km-surface) text-emerald-700 dark:text-emerald-400 border border-(--km-border) shadow-xs'
+                            : 'bg-(--km-surface) text-rose-700 dark:text-rose-400 border border-(--km-border) shadow-xs'
+                          : 'text-(--km-text-muted) hover:text-(--km-text) border border-transparent'
                       }`}
                     >
                       {st}
@@ -285,7 +285,7 @@ export function StudentFormModal({
 
           <div className={`grid grid-cols-1 ${initialStudent ? 'sm:grid-cols-2' : ''} gap-3`}>
             <div>
-              <label htmlFor="stu-email" className="block text-xs font-semibold text-[var(--km-text)] mb-1">
+              <label htmlFor="stu-email" className="block text-xs font-semibold text-(--km-text) mb-1">
                 Email (Optional)
               </label>
               <input
@@ -294,12 +294,12 @@ export function StudentFormModal({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="student@gmail.com"
-                className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-3 py-2 text-base sm:text-sm text-[var(--km-text)] placeholder-slate-500 dark:placeholder-slate-400 focus:border-[var(--km-primary)]"
+                className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-2 text-base sm:text-sm text-(--km-text) placeholder-slate-500 dark:placeholder-slate-400 focus:border-(--km-primary)"
               />
             </div>
 
             <div>
-              <label htmlFor="stu-contact" className="block text-xs font-semibold text-[var(--km-text)] mb-1">
+              <label htmlFor="stu-contact" className="block text-xs font-semibold text-(--km-text) mb-1">
                 Contact Number (Optional)
               </label>
               <input
@@ -308,13 +308,13 @@ export function StudentFormModal({
                 value={contactNumber}
                 onChange={(e) => setContactNumber(e.target.value)}
                 placeholder="0917-000-0000"
-                className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-3 py-2 text-base sm:text-sm text-[var(--km-text)] placeholder-slate-500 dark:placeholder-slate-400 focus:border-[var(--km-primary)]"
+                className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-2 text-base sm:text-sm text-(--km-text) placeholder-slate-500 dark:placeholder-slate-400 focus:border-(--km-primary)"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="stu-nfc-uid" className="block text-xs font-semibold text-[var(--km-text)] mb-1">
+            <label htmlFor="stu-nfc-uid" className="block text-xs font-semibold text-(--km-text) mb-1">
               NFC Card UID (Optional)
             </label>
             <input
@@ -326,22 +326,22 @@ export function StudentFormModal({
                 if (e.key === 'Enter') e.preventDefault();
               }}
               placeholder="Tap NFC card on reader or enter UID (e.g., 04A1B2C3)"
-              className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-3 py-2 text-base sm:text-sm font-mono-tabular uppercase text-[var(--km-text)] placeholder:normal-case placeholder:font-sans placeholder:text-[var(--km-text-muted)] focus:border-[var(--km-primary)]"
+              className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-2 text-base sm:text-sm font-mono-tabular uppercase text-(--km-text) placeholder:normal-case placeholder:font-sans placeholder:text-(--km-text-muted) focus:border-(--km-primary)"
             />
           </div>
 
-          <div className="flex items-center justify-end gap-2 border-t border-[var(--km-border)] pt-4">
+          <div className="flex items-center justify-end gap-2 border-t border-(--km-border) pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-[var(--km-border-strong)] px-4 py-2 text-xs font-semibold text-[var(--km-text)] hover:bg-[var(--km-surface-muted)] cursor-pointer"
+              className="rounded-lg border border-(--km-border-strong) px-4 py-2 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-[var(--km-primary)] hover:bg-[var(--km-primary-hover)] disabled:opacity-60 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
+              className="rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-60 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
             >
               {saving ? 'Saving…' : initialStudent ? 'Save Changes' : 'Register & Issue QR'}
             </button>

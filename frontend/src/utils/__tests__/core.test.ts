@@ -8,8 +8,10 @@ import {
   computeSessionDurationMinutes,
   evaluateScanStatus,
   formatTrainingHours,
+  getAutoAbsentCutoffHHMM,
   getManilaDateString,
   getManilaPeriodBounds,
+  isSessionPastAutoAbsentCutoff,
 } from '../time';
 
 describe('KM100 Diploma Programs & Constants', () => {
@@ -57,6 +59,22 @@ describe('Asia/Manila (UTC+8) Time & Training Hours Utilities', () => {
     expect(bounds.weekStart).toBe('2026-11-30');
     expect(bounds.weekEnd).toBe('2026-12-06');
     expect(bounds.monthPrefix).toBe('2026-12');
+  });
+
+  it('triggers auto-absent 15 minutes after class end time in Asia/Manila', () => {
+    expect(getAutoAbsentCutoffHHMM('17:00')).toBe('17:15');
+    // 5:14 PM Manila (09:14 UTC) -> not yet past 5:15 PM cutoff
+    expect(
+      isSessionPastAutoAbsentCutoff('2026-12-28', '17:00', new Date('2026-12-28T09:14:00Z'))
+    ).toBe(false);
+    // 5:15 PM Manila (09:15 UTC) -> at cutoff -> Absent
+    expect(
+      isSessionPastAutoAbsentCutoff('2026-12-28', '17:00', new Date('2026-12-28T09:15:00Z'))
+    ).toBe(true);
+    // 8:00 PM Manila (12:00 UTC) -> well past cutoff -> Absent
+    expect(
+      isSessionPastAutoAbsentCutoff('2026-12-28', '17:00', new Date('2026-12-28T12:00:00Z'))
+    ).toBe(true);
   });
 });
 

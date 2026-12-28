@@ -500,16 +500,16 @@ export function QrScannerPanel({
       ? 'border-sky-400'
       : reticleFlash === 'error'
       ? 'border-rose-400'
-      : 'border-[var(--km-accent)]';
+      : 'border-(--km-accent)';
 
   return (
-    <div className="rounded-xl border border-[var(--km-border)] bg-[var(--km-surface)] p-4 space-y-3.5">
+    <div className="rounded-xl border border-(--km-border) bg-(--km-surface) p-4 space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <div
             role="group"
             aria-label="Check-in scanner mode"
-            className="inline-flex rounded-lg border border-[var(--km-border)] bg-[var(--km-surface-muted)] p-0.5"
+            className="inline-flex rounded-lg border border-(--km-border) bg-(--km-surface-muted) p-0.5"
           >
             <button
               type="button"
@@ -517,8 +517,8 @@ export function QrScannerPanel({
               aria-pressed={scanMode === 'qr'}
               className={`inline-flex min-h-[44px] sm:min-h-0 sm:h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                 scanMode === 'qr'
-                  ? 'bg-[var(--km-surface)] text-[var(--km-text)] shadow-xs'
-                  : 'text-[var(--km-text-muted)] hover:text-[var(--km-text)]'
+                  ? 'bg-(--km-surface) text-(--km-text) shadow-xs'
+                  : 'text-(--km-text-muted) hover:text-(--km-text)'
               }`}
             >
               <Camera className="h-3.5 w-3.5" />
@@ -530,11 +530,11 @@ export function QrScannerPanel({
               aria-pressed={scanMode === 'nfc'}
               className={`inline-flex min-h-[44px] sm:min-h-0 sm:h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                 scanMode === 'nfc'
-                  ? 'bg-[var(--km-surface)] text-[var(--km-text)] shadow-xs'
-                  : 'text-[var(--km-text-muted)] hover:text-[var(--km-text)]'
+                  ? 'bg-(--km-surface) text-(--km-text) shadow-xs'
+                  : 'text-(--km-text-muted) hover:text-(--km-text)'
               }`}
             >
-              <Nfc className="h-3.5 w-3.5 text-[var(--km-primary)]" />
+              <Nfc className="h-3.5 w-3.5 text-(--km-primary)" />
               <span>NFC Tap</span>
             </button>
           </div>
@@ -556,12 +556,12 @@ export function QrScannerPanel({
             onClick={onToggleSound}
             aria-label={soundEnabled ? 'Mute scan sounds' : 'Enable scan sounds'}
             title={soundEnabled ? 'Mute scan sounds' : 'Enable scan sounds'}
-            className="inline-flex min-h-[44px] sm:min-h-0 sm:h-8 items-center gap-1 rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] px-2.5 text-xs font-medium text-[var(--km-text)] hover:bg-[var(--km-surface)] cursor-pointer"
+            className="inline-flex min-h-[44px] sm:min-h-0 sm:h-8 items-center gap-1 rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted) px-2.5 text-xs font-medium text-(--km-text) hover:bg-(--km-surface) cursor-pointer"
           >
             {soundEnabled ? (
               <Volume2 className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
             ) : (
-              <VolumeX className="h-3.5 w-3.5 text-[var(--km-text-muted)]" />
+              <VolumeX className="h-3.5 w-3.5 text-(--km-text-muted)" />
             )}
             <span className="hidden sm:inline">{soundEnabled ? 'Sound On' : 'Muted'}</span>
           </button>
@@ -573,7 +573,7 @@ export function QrScannerPanel({
               className={`inline-flex min-h-[44px] sm:min-h-0 sm:h-8 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold cursor-pointer ${
                 torchOn
                   ? 'border-amber-500 bg-amber-500 text-white'
-                  : 'border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] text-[var(--km-text)]'
+                  : 'border-(--km-border-strong) bg-(--km-surface-muted) text-(--km-text)'
               }`}
             >
               <Flashlight className="h-3.5 w-3.5" />
@@ -588,7 +588,7 @@ export function QrScannerPanel({
               onClick={handleSwitchFacing}
               aria-label="Switch Front or Rear Camera"
               title="Switch Front / Rear Camera"
-              className="inline-flex min-h-[44px] sm:min-h-0 sm:h-8 items-center gap-1 rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] px-2.5 text-xs font-medium text-[var(--km-text)] hover:bg-[var(--km-surface)] disabled:opacity-50 cursor-pointer"
+              className="inline-flex min-h-[44px] sm:min-h-0 sm:h-8 items-center gap-1 rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted) px-2.5 text-xs font-medium text-(--km-text) hover:bg-(--km-surface) disabled:opacity-50 cursor-pointer"
             >
               <SwitchCamera className="h-3.5 w-3.5" />
               <span>{facingMode === 'environment' ? 'Rear' : 'Front'}</span>
@@ -603,7 +603,7 @@ export function QrScannerPanel({
           aria-label="Select camera device"
           value={selectedDeviceId}
           onChange={(e) => handleSelectDevice(e.target.value)}
-          className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)]/60 px-2.5 py-1.5 text-base sm:text-xs text-[var(--km-text)]"
+          className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted)/60 px-2.5 py-1.5 text-base sm:text-xs text-(--km-text)"
         >
           {devices.map((d) => (
             <option key={d.deviceId} value={d.deviceId}>
@@ -619,16 +619,16 @@ export function QrScannerPanel({
           onClick={() => nfcInputRef.current?.focus()}
           className={`rounded-xl border-2 border-dashed p-5 text-center transition-colors ${
             disabled
-              ? 'border-[var(--km-border)] bg-[var(--km-surface-muted)]/40 opacity-60'
+              ? 'border-(--km-border) bg-(--km-surface-muted)/40 opacity-60'
               : nfcFocused
               ? 'border-emerald-500/70 bg-emerald-50/40 dark:bg-emerald-950/20'
-              : 'border-[var(--km-border-strong)] bg-[var(--km-surface-muted)]/40 cursor-pointer'
+              : 'border-(--km-border-strong) bg-(--km-surface-muted)/40 cursor-pointer'
           }`}
         >
-          <div className="mx-auto mb-2.5 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--km-primary)]/10 text-[var(--km-primary)]">
+          <div className="mx-auto mb-2.5 flex h-12 w-12 items-center justify-center rounded-full bg-(--km-primary)/10 text-(--km-primary)">
             <Nfc className="h-6 w-6" />
           </div>
-          <p className="text-sm font-bold text-[var(--km-text)]">
+          <p className="text-sm font-bold text-(--km-text)">
             {disabled
               ? 'Session Finalized'
               : nfcFocused
@@ -646,12 +646,12 @@ export function QrScannerPanel({
               onBlur={() => setNfcFocused(false)}
               onChange={(e) => setNfcValue(e.target.value)}
               placeholder="Waiting for NFC card tap…"
-              className="w-full h-10 rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-3 text-center text-base sm:text-xs font-mono-tabular uppercase text-[var(--km-text)] placeholder:normal-case placeholder:font-sans placeholder:text-[var(--km-text-muted)] focus:border-[var(--km-primary)]"
+              className="w-full h-10 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 text-center text-base sm:text-xs font-mono-tabular uppercase text-(--km-text) placeholder:normal-case placeholder:font-sans placeholder:text-(--km-text-muted) focus:border-(--km-primary)"
             />
             <button
               type="submit"
               disabled={disabled || submittingNfc || !nfcValue.trim()}
-              className="h-10 shrink-0 rounded-lg bg-[var(--km-primary)] hover:bg-[var(--km-primary-hover)] disabled:opacity-50 px-3.5 text-xs font-semibold text-white cursor-pointer"
+              className="h-10 shrink-0 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-50 px-3.5 text-xs font-semibold text-white cursor-pointer"
             >
               Tap In
             </button>
@@ -660,7 +660,7 @@ export function QrScannerPanel({
       ) : (
         <>
           {/* Video Viewport */}
-          <div className="relative aspect-[4/3] sm:aspect-video w-full overflow-hidden rounded-xl border border-[var(--km-border)] bg-[#0a0e17] flex items-center justify-center">
+          <div className="relative aspect-[4/3] sm:aspect-video w-full overflow-hidden rounded-xl border border-(--km-border) bg-[#0a0e17] flex items-center justify-center">
         <video
           ref={videoRef}
           muted
@@ -693,7 +693,7 @@ export function QrScannerPanel({
                 type="button"
                 disabled={startingCamera}
                 onClick={() => void startCamera()}
-                className="inline-flex items-center gap-2 rounded-lg bg-[var(--km-primary)] hover:bg-[var(--km-primary-hover)] disabled:opacity-60 px-4 py-2 text-xs font-bold text-white shadow-sm cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-60 px-4 py-2 text-xs font-bold text-white shadow-sm cursor-pointer"
               >
                 <Camera className="h-4 w-4" />
                 <span>{startingCamera ? 'Starting Camera…' : 'Start Live QR Camera'}</span>
@@ -716,8 +716,8 @@ export function QrScannerPanel({
 
       {/* Hardware Zoom Slider when supported */}
       {cameraActive && zoomRange && (
-        <div className="flex items-center gap-2.5 rounded-lg border border-[var(--km-border)] bg-[var(--km-surface-muted)]/60 px-3 py-1.5">
-          <ZoomIn className="h-3.5 w-3.5 text-[var(--km-text-muted)] shrink-0" />
+        <div className="flex items-center gap-2.5 rounded-lg border border-(--km-border) bg-(--km-surface-muted)/60 px-3 py-1.5">
+          <ZoomIn className="h-3.5 w-3.5 text-(--km-text-muted) shrink-0" />
           <input
             type="range"
             aria-label="Camera zoom"
@@ -726,9 +726,9 @@ export function QrScannerPanel({
             step={zoomRange.step}
             value={zoomValue}
             onChange={(e) => void handleZoomChange(Number(e.target.value))}
-            className="w-full accent-[var(--km-primary)] cursor-pointer"
+            className="w-full accent-(--km-primary) cursor-pointer"
           />
-          <span className="font-mono-tabular text-[11px] font-semibold text-[var(--km-text-muted)] shrink-0">
+          <span className="font-mono-tabular text-[11px] font-semibold text-(--km-text-muted) shrink-0">
             {zoomValue.toFixed(1)}x
           </span>
         </div>
@@ -773,10 +773,10 @@ export function QrScannerPanel({
       )}
 
       {/* Fallbacks: Manual Code & Image Upload */}
-      <div className="space-y-2.5 pt-2.5 border-t border-[var(--km-border)]">
+      <div className="space-y-2.5 pt-2.5 border-t border-(--km-border)">
         <form onSubmit={handleManualSubmit} className="flex items-center gap-2">
           <div className="relative flex-1 min-w-0">
-            <Keyboard className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--km-text-muted)]" />
+            <Keyboard className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-(--km-text-muted)" />
             <input
               type="text"
               aria-label="Manual student code or QR token"
@@ -784,24 +784,24 @@ export function QrScannerPanel({
               value={manualCode}
               onChange={(e) => setManualCode(e.target.value)}
               placeholder="KM100-STU-001 or QR token"
-              className="w-full h-11 sm:h-10 rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] pl-9 pr-3 text-base sm:text-xs font-mono-tabular text-[var(--km-text)] placeholder:text-[var(--km-text-muted)] focus:border-[var(--km-primary)] disabled:opacity-50"
+              className="w-full h-11 sm:h-10 rounded-lg border border-(--km-border-strong) bg-(--km-surface) pl-9 pr-3 text-base sm:text-xs font-mono-tabular text-(--km-text) placeholder:text-(--km-text-muted) focus:border-(--km-primary) disabled:opacity-50"
             />
           </div>
           <button
             type="submit"
             disabled={disabled || submittingManual || !manualCode.trim()}
-            className="h-10 shrink-0 rounded-lg bg-[var(--km-primary)] hover:bg-[var(--km-primary-hover)] disabled:opacity-50 px-4 text-xs font-semibold text-white cursor-pointer whitespace-nowrap"
+            className="h-10 shrink-0 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-50 px-4 text-xs font-semibold text-white cursor-pointer whitespace-nowrap"
           >
             Check In
           </button>
         </form>
 
         <label
-          className={`flex w-full h-10 items-center justify-center gap-2 rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] px-3 text-xs font-semibold text-[var(--km-text)] hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors ${
+          className={`flex w-full h-10 items-center justify-center gap-2 rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted) px-3 text-xs font-semibold text-(--km-text) hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors ${
             disabled ? 'opacity-50 pointer-events-none' : 'cursor-pointer'
           }`}
         >
-          <ImageUp className="h-4 w-4 text-[var(--km-primary)] shrink-0" />
+          <ImageUp className="h-4 w-4 text-(--km-primary) shrink-0" />
           <span>Upload QR Image</span>
           <input
             type="file"

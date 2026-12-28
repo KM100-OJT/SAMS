@@ -89,7 +89,7 @@ export function ModalDialog({
       <div
         ref={containerRef}
         tabIndex={-1}
-        className={`w-full ${maxWidthClass} rounded-xl border border-[var(--km-border-strong)] bg-[var(--km-surface)] shadow-xl focus:outline-none ${className}`}
+        className={`w-full ${maxWidthClass} rounded-xl border border-(--km-border-strong) bg-(--km-surface) shadow-xl focus:outline-none ${className}`}
       >
         {children}
       </div>

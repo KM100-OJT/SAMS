@@ -17,6 +17,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import {
   addBatchSection,
   adminResetStaffPassword,
+  autoFinalizeExpiredSessions,
   createAdminAccountByAdmin,
   createClassSession,
   createStudent,
@@ -171,7 +172,17 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
     const unsubscribe = subscribeToRealtimeUpdates(() => {
       void loadData();
     });
-    return () => unsubscribe();
+    const autoAbsentTimer = window.setInterval(() => {
+      void autoFinalizeExpiredSessions().then((finalizedCount) => {
+        if (finalizedCount > 0) {
+          void loadData();
+        }
+      });
+    }, 60_000);
+    return () => {
+      unsubscribe();
+      window.clearInterval(autoAbsentTimer);
+    };
   }, [loadData]);
 
   const kpis = useMemo(
@@ -379,14 +390,14 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[var(--km-bg)] text-[var(--km-text)] animate-workspace-enter pb-24 md:pb-0">
+    <div className="min-h-dvh flex flex-col bg-(--km-bg) text-(--km-text) animate-workspace-enter pb-24 md:pb-0">
       {/* Sticky Top Header — Sign Out & Controls always visible on mobile and desktop */}
-      <header className="sticky top-0 z-40 border-b border-[var(--km-border)] bg-[var(--km-surface)]">
+      <header className="sticky top-0 z-40 border-b border-(--km-border) bg-(--km-surface)">
         <div className="w-full px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => setActiveTab(isAdmin ? 'dashboard' : 'attendance')}
-            className="flex items-center gap-2.5 min-w-0 text-left cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-[var(--km-primary)]"
+            className="flex items-center gap-2.5 min-w-0 text-left cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-(--km-primary)"
           >
             <img
               src="/km100-logo.jpg"
@@ -397,7 +408,7 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
               fetchPriority="high"
               className="h-8 w-8 rounded-full object-cover shrink-0"
             />
-            <span className="text-sm font-bold tracking-tight text-[var(--km-text)] truncate">
+            <span className="text-sm font-bold tracking-tight text-(--km-text) truncate">
               <span className="sm:hidden">KM100 QR</span>
               <span className="hidden sm:inline">KM100 Attendance</span>
             </span>
@@ -413,7 +424,7 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
                 aria-expanded={accountMenuOpen}
                 aria-label={`Account menu for ${user.full_name}`}
                 title={`${user.full_name} (${user.role})`}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--km-primary)] hover:bg-[var(--km-primary-hover)] text-xs font-bold text-white cursor-pointer transition-colors overflow-hidden ring-2 ring-transparent focus-visible:ring-[var(--km-primary)]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-(--km-primary) hover:bg-(--km-primary-hover) text-xs font-bold text-white cursor-pointer transition-colors overflow-hidden ring-2 ring-transparent focus-visible:ring-(--km-primary)"
               >
                 {user.photo_url ? (
                   <img
@@ -430,24 +441,24 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
                 <div
                   role="menu"
                   aria-label="Account options"
-                  className="absolute right-0 mt-1.5 w-60 rounded-xl border border-[var(--km-border-strong)] bg-[var(--km-surface)] shadow-xl py-1.5 z-50"
+                  className="absolute right-0 mt-1.5 w-60 rounded-xl border border-(--km-border-strong) bg-(--km-surface) shadow-xl py-1.5 z-50"
                 >
-                  <div className="px-3 py-2 border-b border-[var(--km-border)]">
+                  <div className="px-3 py-2 border-b border-(--km-border)">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs font-bold text-[var(--km-text)] truncate">
+                      <p className="text-xs font-bold text-(--km-text) truncate">
                         {user.full_name}
                       </p>
                       <span
                         className={`rounded px-1.5 py-0.5 font-mono-tabular text-[9px] font-bold uppercase tracking-wide shrink-0 ${
                           isAdmin
                             ? 'bg-orange-50 text-[#C2410C] dark:bg-orange-950/50 dark:text-orange-300'
-                            : 'bg-[var(--km-surface-muted)] text-[var(--km-text-muted)]'
+                            : 'bg-(--km-surface-muted) text-(--km-text-muted)'
                         }`}
                       >
                         {user.role}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-[11px] text-[var(--km-text-muted)] truncate">
+                    <p className="mt-0.5 text-[11px] text-(--km-text-muted) truncate">
                       {user.email}
                     </p>
                   </div>
@@ -460,9 +471,9 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
                         setAccountMenuOpen(false);
                         setProfileOpen(true);
                       }}
-                      className="w-full flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-[var(--km-text)] hover:bg-[var(--km-surface-muted)] cursor-pointer text-left"
+                      className="w-full flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer text-left"
                     >
-                      <User className="h-3.5 w-3.5 text-[var(--km-text-muted)]" />
+                      <User className="h-3.5 w-3.5 text-(--km-text-muted)" />
                       <span>My Profile &amp; Password</span>
                     </button>
 
@@ -470,23 +481,23 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
                       type="button"
                       role="menuitem"
                       onClick={toggleTheme}
-                      className="w-full flex items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-[var(--km-text)] hover:bg-[var(--km-surface-muted)] cursor-pointer text-left"
+                      className="w-full flex items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer text-left"
                     >
                       <span className="flex items-center gap-2.5">
                         {theme === 'dark' ? (
                           <Sun className="h-3.5 w-3.5 text-amber-400" />
                         ) : (
-                          <Moon className="h-3.5 w-3.5 text-[var(--km-text-muted)]" />
+                          <Moon className="h-3.5 w-3.5 text-(--km-text-muted)" />
                         )}
                         <span>Appearance</span>
                       </span>
-                      <span className="rounded bg-[var(--km-surface-muted)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--km-text-muted)]">
+                      <span className="rounded bg-(--km-surface-muted) px-1.5 py-0.5 text-[10px] font-semibold text-(--km-text-muted)">
                         {theme === 'dark' ? 'Dark' : 'Light'}
                       </span>
                     </button>
                   </div>
 
-                  <div className="my-1 border-t border-[var(--km-border)]" />
+                  <div className="my-1 border-t border-(--km-border)" />
 
                   <div className="p-1">
                     <button
@@ -512,7 +523,7 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
       {/* Main Content Body with Desktop Sidebar */}
       <div className="w-full flex-1 flex">
         {/* Desktop Sidebar (sticky below 56px header so it stays visible while scrolling) */}
-        <aside className="hidden md:flex sticky top-14 h-[calc(100dvh-3.5rem)] self-start overflow-y-auto w-60 shrink-0 flex-col justify-between border-r border-[var(--km-border)] bg-[var(--km-surface)] p-3.5">
+        <aside className="hidden md:flex sticky top-14 h-[calc(100dvh-3.5rem)] self-start overflow-y-auto w-60 shrink-0 flex-col justify-between border-r border-(--km-border) bg-(--km-surface) p-3.5">
           <nav aria-label="Primary Sidebar Navigation" className="space-y-1">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -524,8 +535,8 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
                   onClick={() => setActiveTab(item.key)}
                   className={`w-full min-h-[42px] flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[var(--km-primary)] text-white'
-                      : 'text-[var(--km-text-muted)] hover:bg-[var(--km-surface-muted)] hover:text-[var(--km-text)]'
+                      ? 'bg-(--km-primary) text-white'
+                      : 'text-(--km-text-muted) hover:bg-(--km-surface-muted) hover:text-(--km-text)'
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
@@ -585,13 +596,13 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
           {activeTab === 'dashboard' ? <KpiBar kpis={kpis} /> : <LiveStatusStrip kpis={kpis} />}
 
           {loadingData ? (
-            <div className="rounded-lg border border-[var(--km-border)] bg-[var(--km-surface)] p-8 text-center text-xs text-[var(--km-text-muted)]">
+            <div className="rounded-lg border border-(--km-border) bg-(--km-surface) p-8 text-center text-xs text-(--km-text-muted)">
               Loading KM100 workspace…
             </div>
           ) : (
             <Suspense
               fallback={
-                <div className="rounded-lg border border-[var(--km-border)] bg-[var(--km-surface)] p-8 text-center text-xs text-[var(--km-text-muted)]">
+                <div className="rounded-lg border border-(--km-border) bg-(--km-surface) p-8 text-center text-xs text-(--km-text-muted)">
                   Loading view…
                 </div>
               }
@@ -680,7 +691,7 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
       {/* Mobile Bottom Tab Bar — Always visible & unclipped on mobile viewports */}
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--km-border)] bg-[var(--km-surface)] pb-[env(safe-area-inset-bottom)]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-(--km-border) bg-(--km-surface) pb-[env(safe-area-inset-bottom)]"
       >
         <div
           className={`grid ${

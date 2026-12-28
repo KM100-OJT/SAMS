@@ -350,14 +350,14 @@ export function SemesterAttendanceModal({
       className="max-h-[92vh] flex flex-col overflow-hidden"
     >
       {/* Modal Header */}
-      <div className="flex items-center justify-between gap-3 border-b border-[var(--km-border)] px-5 py-4 shrink-0">
+      <div className="flex items-center justify-between gap-3 border-b border-(--km-border) px-5 py-4 shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
-          <CalendarDays className="h-5 w-5 text-[var(--km-primary)] shrink-0" />
+          <CalendarDays className="h-5 w-5 text-(--km-primary) shrink-0" />
           <div className="min-w-0">
-            <h2 className="text-base font-bold tracking-tight text-[var(--km-text)] truncate">
+            <h2 className="text-base font-bold tracking-tight text-(--km-text) truncate">
               Full Semester Attendance
             </h2>
-            <p className="text-xs text-[var(--km-text-muted)] truncate">{scopeLabel}</p>
+            <p className="text-xs text-(--km-text-muted) truncate">{scopeLabel}</p>
           </div>
         </div>
 
@@ -366,9 +366,9 @@ export function SemesterAttendanceModal({
             type="button"
             disabled={subjectGroups.length === 0}
             onClick={handleExportCsv}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-3 text-xs font-semibold text-[var(--km-text)] hover:bg-[var(--km-surface-muted)] disabled:opacity-50 cursor-pointer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) disabled:opacity-50 cursor-pointer"
           >
-            <Download className="h-3.5 w-3.5 text-[var(--km-primary)]" />
+            <Download className="h-3.5 w-3.5 text-(--km-primary)" />
             <span>Export Month CSV</span>
           </button>
 
@@ -376,7 +376,7 @@ export function SemesterAttendanceModal({
             type="button"
             onClick={onClose}
             aria-label="Close semester report"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--km-text-muted)] hover:bg-[var(--km-surface-muted)] cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-(--km-text-muted) hover:bg-(--km-surface-muted) cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -384,12 +384,12 @@ export function SemesterAttendanceModal({
       </div>
 
       {/* Controls & Filters */}
-      <div className="border-b border-[var(--km-border)] bg-[var(--km-surface-muted)]/40 px-5 py-3.5 space-y-3 shrink-0">
+      <div className="border-b border-(--km-border) bg-(--km-surface-muted)/40 px-5 py-3.5 space-y-3 shrink-0">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label
               htmlFor="sem-student-select"
-              className="block text-[11px] font-semibold uppercase tracking-wide text-[var(--km-text-muted)] mb-1"
+              className="block text-[11px] font-semibold uppercase tracking-wide text-(--km-text-muted) mb-1"
             >
               Student
             </label>
@@ -400,7 +400,7 @@ export function SemesterAttendanceModal({
                 setSelectedStudentId(e.target.value);
                 setExpandedSubjects({});
               }}
-              className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-3 py-2 text-base sm:text-xs font-semibold text-[var(--km-text)] focus:border-[var(--km-primary)]"
+              className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-2 text-base sm:text-xs font-semibold text-(--km-text) focus:border-(--km-primary)"
             >
               <option value="ALL">
                 All Students ({scopedStudents.length})
@@ -416,7 +416,7 @@ export function SemesterAttendanceModal({
           <div>
             <label
               htmlFor="sem-term-select"
-              className="block text-[11px] font-semibold uppercase tracking-wide text-[var(--km-text-muted)] mb-1"
+              className="block text-[11px] font-semibold uppercase tracking-wide text-(--km-text-muted) mb-1"
             >
               Semester
             </label>
@@ -429,7 +429,7 @@ export function SemesterAttendanceModal({
                 setActiveMonth(nextSem.months[nextSem.months.length - 1].key);
                 setExpandedSubjects({});
               }}
-              className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-3 py-2 text-base sm:text-xs font-semibold text-[var(--km-text)] focus:border-[var(--km-primary)]"
+              className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-2 text-base sm:text-xs font-semibold text-(--km-text) focus:border-(--km-primary)"
             >
               {SEMESTERS.map((sem) => (
                 <option key={sem.id} value={sem.id}>
@@ -458,8 +458,8 @@ export function SemesterAttendanceModal({
               }}
               className={`rounded-md border px-3 py-1.5 font-mono-tabular text-xs font-semibold transition-colors cursor-pointer ${
                 activeMonth === m.key
-                  ? 'border-[var(--km-primary)] bg-[var(--km-primary)] text-white'
-                  : 'border-[var(--km-border-strong)] bg-[var(--km-surface)] text-[var(--km-text-muted)] hover:text-[var(--km-text)]'
+                  ? 'border-(--km-primary) bg-(--km-primary) text-white'
+                  : 'border-(--km-border-strong) bg-(--km-surface) text-(--km-text-muted) hover:text-(--km-text)'
               }`}
             >
               {m.label}
@@ -475,8 +475,8 @@ export function SemesterAttendanceModal({
             }}
             className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
               activeMonth === 'ALL'
-                ? 'border-[var(--km-primary)] bg-[var(--km-primary)] text-white'
-                : 'border-[var(--km-border-strong)] bg-[var(--km-surface)] text-[var(--km-text-muted)] hover:text-[var(--km-text)]'
+                ? 'border-(--km-primary) bg-(--km-primary) text-white'
+                : 'border-(--km-border-strong) bg-(--km-surface) text-(--km-text-muted) hover:text-(--km-text)'
             }`}
           >
             All Months Overview
@@ -498,19 +498,19 @@ export function SemesterAttendanceModal({
         {/* Monthly Summary KPI Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
           {[
-            { label: 'Sessions', value: kpi.sessionsCount, tone: 'text-[var(--km-text)]' },
+            { label: 'Sessions', value: kpi.sessionsCount, tone: 'text-(--km-text)' },
             { label: 'Present (P)', value: kpi.present, tone: 'text-emerald-700 dark:text-emerald-400' },
             { label: 'Late (L)', value: kpi.late, tone: 'text-amber-700 dark:text-amber-400' },
             { label: 'Absent (A)', value: kpi.absent, tone: 'text-rose-700 dark:text-rose-400' },
             { label: 'Excused (E)', value: kpi.excused, tone: 'text-sky-700 dark:text-sky-400' },
-            { label: 'Rate', value: `${kpi.rate}%`, tone: 'text-[var(--km-primary)]' },
-            { label: 'Hours', value: formatTrainingHours(kpi.minutes), tone: 'text-[var(--km-text)]' },
+            { label: 'Rate', value: `${kpi.rate}%`, tone: 'text-(--km-primary)' },
+            { label: 'Hours', value: formatTrainingHours(kpi.minutes), tone: 'text-(--km-text)' },
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-lg border border-[var(--km-border)] bg-[var(--km-surface-muted)]/50 px-3 py-2.5"
+              className="rounded-lg border border-(--km-border) bg-(--km-surface-muted)/50 px-3 py-2.5"
             >
-              <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--km-text-muted)]">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-(--km-text-muted)">
                 {stat.label}
               </p>
               <p className={`mt-1 font-mono-tabular text-base font-bold ${stat.tone}`}>
@@ -526,20 +526,20 @@ export function SemesterAttendanceModal({
             {[1, 2, 3].map((n) => (
               <div
                 key={n}
-                className="h-12 rounded-lg border border-[var(--km-border)] bg-[var(--km-surface-muted)]/70"
+                className="h-12 rounded-lg border border-(--km-border) bg-(--km-surface-muted)/70"
               />
             ))}
           </div>
         ) : subjectGroups.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[var(--km-border-strong)] p-10 text-center text-xs text-[var(--km-text-muted)]">
+          <div className="rounded-lg border border-dashed border-(--km-border-strong) p-10 text-center text-xs text-(--km-text-muted)">
             No attendance records for {activeMonthLabel}
           </div>
         ) : (
-          <div className="rounded-lg border border-[var(--km-border)] bg-[var(--km-surface)] overflow-hidden">
+          <div className="rounded-lg border border-(--km-border) bg-(--km-surface) overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[var(--km-border)] bg-[var(--km-surface-muted)] text-[11px] font-semibold uppercase tracking-wide text-[var(--km-text-muted)]">
+                  <tr className="border-b border-(--km-border) bg-(--km-surface-muted) text-[11px] font-semibold uppercase tracking-wide text-(--km-text-muted)">
                     <th className="px-4 py-2.5">Subject Code</th>
                     <th className="px-3 py-2.5">Subject Name</th>
                     <th className="px-3 py-2.5 text-right">Meetings</th>
@@ -548,7 +548,7 @@ export function SemesterAttendanceModal({
                     <th className="px-4 py-2.5 text-right">Attendance %</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--km-border)]">
+                <tbody className="divide-y divide-(--km-border)">
                   {subjectGroups.map((group) => {
                     const isExpanded = Boolean(expandedSubjects[group.key]);
                     return (
@@ -560,30 +560,30 @@ export function SemesterAttendanceModal({
                               [group.key]: !prev[group.key],
                             }))
                           }
-                          className="hover:bg-[var(--km-surface-muted)]/60 cursor-pointer transition-colors"
+                          className="hover:bg-(--km-surface-muted)/60 cursor-pointer transition-colors"
                         >
                           <td className="px-4 py-3 whitespace-nowrap">
                             <div className="inline-flex items-center gap-1.5">
                               {isExpanded ? (
-                                <ChevronDown className="h-3.5 w-3.5 text-[var(--km-text-muted)]" />
+                                <ChevronDown className="h-3.5 w-3.5 text-(--km-text-muted)" />
                               ) : (
-                                <ChevronRight className="h-3.5 w-3.5 text-[var(--km-text-muted)]" />
+                                <ChevronRight className="h-3.5 w-3.5 text-(--km-text-muted)" />
                               )}
-                              <span className="rounded border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-[var(--km-text)]">
+                              <span className="rounded border border-(--km-border-strong) bg-(--km-surface-muted) px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-(--km-text)">
                                 {group.subjectCode}
                               </span>
                             </div>
                           </td>
-                          <td className="px-3 py-3 font-semibold text-[var(--km-text)]">
+                          <td className="px-3 py-3 font-semibold text-(--km-text)">
                             {group.subjectName}
                           </td>
-                          <td className="px-3 py-3 text-right font-mono-tabular text-[var(--km-text)]">
+                          <td className="px-3 py-3 text-right font-mono-tabular text-(--km-text)">
                             {group.meetings}
                           </td>
-                          <td className="px-3 py-3 text-center font-mono-tabular text-[11px] text-[var(--km-text-muted)]">
+                          <td className="px-3 py-3 text-center font-mono-tabular text-[11px] text-(--km-text-muted)">
                             {group.present} / {group.late} / {group.absent} / {group.excused}
                           </td>
-                          <td className="px-3 py-3 text-right font-mono-tabular font-semibold text-[var(--km-text)]">
+                          <td className="px-3 py-3 text-right font-mono-tabular font-semibold text-(--km-text)">
                             {formatTrainingHours(group.minutes)}
                           </td>
                           <td className="px-4 py-3 text-right font-mono-tabular font-bold">
@@ -602,12 +602,12 @@ export function SemesterAttendanceModal({
                         </tr>
 
                         {isExpanded && (
-                          <tr className="bg-[var(--km-surface-muted)]/40">
+                          <tr className="bg-(--km-surface-muted)/40">
                             <td colSpan={6} className="px-4 py-3">
-                              <div className="rounded-md border border-[var(--km-border)] bg-[var(--km-surface)] overflow-hidden">
+                              <div className="rounded-md border border-(--km-border) bg-(--km-surface) overflow-hidden">
                                 <table className="w-full text-left border-collapse text-[11px]">
                                   <thead>
-                                    <tr className="border-b border-[var(--km-border)] bg-[var(--km-surface-muted)]/70 text-[10px] font-semibold uppercase tracking-wide text-[var(--km-text-muted)]">
+                                    <tr className="border-b border-(--km-border) bg-(--km-surface-muted)/70 text-[10px] font-semibold uppercase tracking-wide text-(--km-text-muted)">
                                       <th className="px-3 py-2">Date</th>
                                       {selectedStudentId === 'ALL' && (
                                         <th className="px-3 py-2">Student</th>
@@ -618,7 +618,7 @@ export function SemesterAttendanceModal({
                                       <th className="px-3 py-2 text-right">Status</th>
                                     </tr>
                                   </thead>
-                                  <tbody className="divide-y divide-[var(--km-border)]">
+                                  <tbody className="divide-y divide-(--km-border)">
                                     {group.entries.map(({ id, session, record, studentName, studentCode }) => {
                                       const statusClass =
                                         record.status === 'Present'
@@ -631,26 +631,26 @@ export function SemesterAttendanceModal({
 
                                       return (
                                         <tr key={id}>
-                                          <td className="px-3 py-2 font-mono-tabular text-[var(--km-text)] whitespace-nowrap">
+                                          <td className="px-3 py-2 font-mono-tabular text-(--km-text) whitespace-nowrap">
                                             {formatSessionDateLabel(session.session_date)}
                                           </td>
                                           {selectedStudentId === 'ALL' && (
                                             <td className="px-3 py-2 whitespace-nowrap">
-                                              <span className="font-semibold text-[var(--km-text)]">
+                                              <span className="font-semibold text-(--km-text)">
                                                 {studentName}
                                               </span>{' '}
-                                              <span className="font-mono-tabular text-[10px] text-[var(--km-text-muted)]">
+                                              <span className="font-mono-tabular text-[10px] text-(--km-text-muted)">
                                                 {studentCode}
                                               </span>
                                             </td>
                                           )}
-                                          <td className="px-3 py-2 font-mono-tabular text-[var(--km-text-muted)] whitespace-nowrap">
+                                          <td className="px-3 py-2 font-mono-tabular text-(--km-text-muted) whitespace-nowrap">
                                             {formatScheduleRange(session.start_time, session.end_time)}
                                           </td>
-                                          <td className="px-3 py-2 text-[var(--km-text-muted)]">
+                                          <td className="px-3 py-2 text-(--km-text-muted)">
                                             {session.instructor_name}
                                           </td>
-                                          <td className="px-3 py-2 font-mono-tabular text-[var(--km-text-muted)] whitespace-nowrap">
+                                          <td className="px-3 py-2 font-mono-tabular text-(--km-text-muted) whitespace-nowrap">
                                             {record.scanned_at ? formatManilaTime(record.scanned_at) : '—'}
                                           </td>
                                           <td className="px-3 py-2 text-right whitespace-nowrap">

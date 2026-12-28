@@ -24,8 +24,8 @@ export function AccountStatusGate({ user }: AccountStatusGateProps) {
   };
 
   return (
-    <main className="min-h-dvh flex items-center justify-center bg-[var(--km-bg)] px-4 py-8">
-      <div className="w-full max-w-md rounded-xl border border-[var(--km-border-strong)] bg-[var(--km-surface)] p-6 text-center space-y-4">
+    <main className="min-h-dvh flex items-center justify-center bg-(--km-bg) px-4 py-8">
+      <div className="w-full max-w-md rounded-xl border border-(--km-border-strong) bg-(--km-surface) p-6 text-center space-y-4">
         <img
           src="/km100-logo.jpg"
           alt={INSTITUTION_NAME}
@@ -47,50 +47,50 @@ export function AccountStatusGate({ user }: AccountStatusGateProps) {
         </div>
 
         <div>
-          <h1 className="text-lg font-bold tracking-tight text-[var(--km-text)]">
+          <h1 className="text-lg font-bold tracking-tight text-(--km-text)">
             {isRejected ? 'Instructor Access Denied' : 'Pending Admin Approval'}
           </h1>
-          <p className="mt-1 text-xs font-medium text-[var(--km-text-muted)]">
+          <p className="mt-1 text-xs font-medium text-(--km-text-muted)">
             {INSTITUTION_NAME}
           </p>
-          <p className="mt-2.5 text-xs text-[var(--km-text-muted)] leading-relaxed">
+          <p className="mt-2.5 text-xs text-(--km-text-muted) leading-relaxed">
             {isRejected
               ? 'Your instructor account was rejected or deactivated. Contact the Registrar.'
               : 'Your instructor request is awaiting Admin approval.'}
           </p>
         </div>
 
-        <div className="rounded-lg border border-[var(--km-border)] bg-[var(--km-surface-muted)] p-3.5 text-left text-xs space-y-2">
+        <div className="rounded-lg border border-(--km-border) bg-(--km-surface-muted) p-3.5 text-left text-xs space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[var(--km-text-muted)]">Applicant</span>
-            <span className="font-semibold text-[var(--km-text)]">{user.full_name}</span>
+            <span className="text-(--km-text-muted)">Applicant</span>
+            <span className="font-semibold text-(--km-text)">{user.full_name}</span>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[var(--km-text-muted)]">Email</span>
-            <span className="font-mono-tabular text-[11px] text-[var(--km-text)] truncate">
+            <span className="text-(--km-text-muted)">Email</span>
+            <span className="font-mono-tabular text-[11px] text-(--km-text) truncate">
               {user.email}
             </span>
           </div>
           <div className="flex items-start justify-between gap-2">
-            <span className="text-[var(--km-text-muted)] shrink-0">Requested Courses</span>
+            <span className="text-(--km-text-muted) shrink-0">Requested Courses</span>
             <div className="flex flex-wrap justify-end gap-1">
               {user.assigned_courses.length > 0 ? (
                 user.assigned_courses.map((code) => (
                   <span
                     key={code}
                     title={PROGRAM_MAP[code]?.name}
-                    className="rounded border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-1.5 py-0.5 font-mono-tabular text-[10px] font-semibold text-[var(--km-text)]"
+                    className="rounded border border-(--km-border-strong) bg-(--km-surface) px-1.5 py-0.5 font-mono-tabular text-[10px] font-semibold text-(--km-text)"
                   >
                     {code}
                   </span>
                 ))
               ) : (
-                <span className="text-[var(--km-text-muted)]">None specified</span>
+                <span className="text-(--km-text-muted)">None specified</span>
               )}
             </div>
           </div>
-          <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--km-border)]">
-            <span className="text-[var(--km-text-muted)]">Status</span>
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-(--km-border)">
+            <span className="text-(--km-text-muted)">Status</span>
             <span
               className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-bold uppercase ${
                 isRejected
@@ -110,7 +110,7 @@ export function AccountStatusGate({ user }: AccountStatusGateProps) {
               type="button"
               disabled={checking}
               onClick={() => void handleRefresh()}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--km-border-strong)] bg-[var(--km-surface)] hover:bg-[var(--km-surface-muted)] px-4 py-2.5 text-xs font-semibold text-[var(--km-text)] cursor-pointer"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-(--km-border-strong) bg-(--km-surface) hover:bg-(--km-surface-muted) px-4 py-2.5 text-xs font-semibold text-(--km-text) cursor-pointer"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${checking ? 'animate-spin' : ''}`} />
               <span>{checking ? 'Checking…' : 'Check Approval Status'}</span>

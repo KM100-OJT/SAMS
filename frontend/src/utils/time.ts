@@ -2,6 +2,46 @@ import type { AttendanceStatus } from '../types';
 
 export const MANILA_TZ = 'Asia/Manila';
 
+export const AUTO_ABSENT_AFTER_END_MINUTES = 15;
+
+/**
+ * Returns the HH:mm cutoff time (`endTime + graceMinutes`) in 24h format, or null if invalid.
+ */
+export function getAutoAbsentCutoffHHMM(
+  endTime: string | null | undefined,
+  graceMinutes: number = AUTO_ABSENT_AFTER_END_MINUTES
+): string | null {
+  if (!endTime) return null;
+  const match = /^(\d{2}):(\d{2})/.exec(endTime.trim());
+  if (!match) return null;
+  const totalMins = Number(match[1]) * 60 + Number(match[2]) + Math.max(0, graceMinutes);
+  const clamped = totalMins % (24 * 60);
+  const hh = Math.floor(clamped / 60);
+  const mm = clamped % 60;
+  return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+}
+
+/**
+ * Returns true once `referenceDate` is at or past `sessionDate + endTime + graceMinutes`
+ * in Asia/Manila (UTC+8).
+ */
+export function isSessionPastAutoAbsentCutoff(
+  sessionDate: string,
+  endTime: string | null | undefined,
+  referenceDate: Date = new Date(),
+  graceMinutes: number = AUTO_ABSENT_AFTER_END_MINUTES
+): boolean {
+  if (!sessionDate || !endTime) return false;
+  const match = /^(\d{2}):(\d{2})/.exec(endTime.trim());
+  if (!match) return false;
+  const hh = match[1];
+  const mm = match[2];
+  const endDt = new Date(`${sessionDate}T${hh}:${mm}:00+08:00`);
+  if (Number.isNaN(endDt.getTime())) return false;
+  const cutoffMs = endDt.getTime() + Math.max(0, graceMinutes) * 60_000;
+  return referenceDate.getTime() >= cutoffMs;
+}
+
 /**
  * Returns YYYY-MM-DD in Asia/Manila (UTC+8) for a given Date.
  */

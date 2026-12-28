@@ -62,12 +62,12 @@ export function Cr80PassModal({
       maxWidthClass="max-w-lg"
       className="overflow-hidden"
     >
-        <div className="flex items-center justify-between border-b border-[var(--km-border)] px-5 py-3.5">
+        <div className="flex items-center justify-between border-b border-(--km-border) px-5 py-3.5">
           <div>
-            <h2 className="text-base font-bold text-[var(--km-text)]">
+            <h2 className="text-base font-bold text-(--km-text)">
               CR80 Student ID Pass
             </h2>
-            <p className="text-xs font-mono-tabular text-[var(--km-text-muted)]">
+            <p className="text-xs font-mono-tabular text-(--km-text-muted)">
               85.6 × 53.98 mm · 1000×1000 QR PNG
             </p>
           </div>
@@ -75,13 +75,13 @@ export function Cr80PassModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--km-text-muted)] hover:bg-[var(--km-surface-muted)] cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-(--km-text-muted) hover:bg-(--km-surface-muted) cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="p-5 flex flex-col items-center bg-[var(--km-surface-muted)]">
+        <div className="p-5 flex flex-col items-center bg-(--km-surface-muted)">
           {/* CR80 Landscape Card: 85.6mm x 53.98mm aspect ratio (~1.586:1) */}
           <div
             className="cr80-print-area relative w-full max-w-[360px] rounded-lg bg-white text-slate-900 border border-slate-300 overflow-hidden"
@@ -165,7 +165,7 @@ export function Cr80PassModal({
                       className="h-20 w-20 object-contain"
                     />
                   ) : (
-                    <div className="h-20 w-20 rounded-md bg-[var(--km-surface-muted)]" />
+                    <div className="h-20 w-20 rounded-md bg-(--km-surface-muted)" />
                   )}
                 </div>
                 <span className="mt-1 text-[7px] font-mono text-slate-500">
@@ -209,7 +209,7 @@ export function Cr80PassModal({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2e2e30] dark:bg-[var(--km-primary)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#3b3b3d] dark:hover:bg-[var(--km-primary-hover)] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2e2e30] dark:bg-(--km-primary) px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#3b3b3d] dark:hover:bg-(--km-primary-hover) cursor-pointer"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>Print CR80 Pass</span>

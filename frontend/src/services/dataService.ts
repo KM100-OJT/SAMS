@@ -440,6 +440,16 @@ export async function updateUserPassword(
 // DATA FETCHING & SUPABASE REALTIME UPDATES
 // ---------------------------------------------------------------------------
 
+export async function autoFinalizeExpiredSessions(): Promise<number> {
+  try {
+    const { data, error } = await supabase.rpc('auto_finalize_expired_sessions');
+    if (error) return 0;
+    return typeof data === 'number' ? data : 0;
+  } catch {
+    return 0;
+  }
+}
+
 export async function fetchAppData(actor?: UserProfile | null): Promise<AppDataBundle> {
   const currentActor = actor ?? (await getCurrentUserProfile());
   if (!currentActor) {
@@ -451,6 +461,8 @@ export async function fetchAppData(actor?: UserProfile | null): Promise<AppDataB
       profiles: [],
     };
   }
+
+  await autoFinalizeExpiredSessions();
 
   const isAdmin = currentActor.role === 'admin';
 
@@ -1125,7 +1137,10 @@ export async function updateClassSession(
       : (current.end_time as string | null);
 
   if (payload.start_time !== undefined) updates.start_time = nextStart;
-  if (payload.end_time !== undefined) updates.end_time = nextEnd;
+  if (payload.end_time !== undefined) {
+    updates.end_time = nextEnd;
+    updates.auto_absent_processed = false;
+  }
   if (payload.start_time !== undefined || payload.end_time !== undefined) {
     updates.duration_minutes = computeSessionDurationMinutes(
       nextStart,
@@ -1173,6 +1188,8 @@ export async function fetchStudentTodaySchedule(
   student: Student,
   dateYmd: string
 ): Promise<StudentTodayClassItem[]> {
+  await autoFinalizeExpiredSessions();
+
   const [{ data: attRows, error: attErr }, { data: cohortSessions, error: sessErr }] =
     await Promise.all([
       supabase.from('session_attendance').select('*').eq('student_id', student.id),

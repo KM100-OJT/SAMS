@@ -40,6 +40,7 @@ import {
   formatManilaDateTime,
   formatManilaTime,
   formatSessionDateLabel,
+  getAutoAbsentCutoffHHMM,
   getManilaDateString,
   getManilaTimeHHMM,
 } from '../utils/time';
@@ -549,11 +550,11 @@ export function AttendanceWorkflowView({
   return (
     <div className="space-y-4">
       {/* SESSION SETUP BAR */}
-      <section className="rounded-xl border border-[var(--km-border)] bg-[var(--km-surface)] p-4 sm:p-5 space-y-4">
+      <section className="rounded-xl border border-(--km-border) bg-(--km-surface) p-4 sm:p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <QrCode className="h-4 w-4 text-[var(--km-primary)] shrink-0" />
-            <h2 className="text-base sm:text-lg font-bold tracking-tight text-[var(--km-text)]">
+            <QrCode className="h-4 w-4 text-(--km-primary) shrink-0" />
+            <h2 className="text-base sm:text-lg font-bold tracking-tight text-(--km-text)">
               QR &amp; Roll Call
             </h2>
           </div>
@@ -561,7 +562,7 @@ export function AttendanceWorkflowView({
           <button
             type="button"
             onClick={() => setShowNewSessionForm((v) => !v)}
-            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--km-primary)] hover:bg-[var(--km-primary-hover)] px-3.5 text-xs font-semibold text-white cursor-pointer"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-3.5 text-xs font-semibold text-white cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>{showNewSessionForm ? 'Close' : 'New Class'}</span>
@@ -575,7 +576,7 @@ export function AttendanceWorkflowView({
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <div>
-                <label htmlFor="sess-date" className="block text-[11px] font-semibold text-[var(--km-text)] mb-1">
+                <label htmlFor="sess-date" className="block text-[11px] font-semibold text-(--km-text) mb-1">
                   Session Date
                 </label>
                 <input
@@ -584,19 +585,19 @@ export function AttendanceWorkflowView({
                   required
                   value={sessionDate}
                   onChange={(e) => setSessionDate(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-2.5 py-2 text-base sm:text-xs text-[var(--km-text)]"
+                  className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 py-2 text-base sm:text-xs text-(--km-text)"
                 />
               </div>
 
               <div>
-                <label htmlFor="sess-program" className="block text-[11px] font-semibold text-[var(--km-text)] mb-1">
+                <label htmlFor="sess-program" className="block text-[11px] font-semibold text-(--km-text) mb-1">
                   Diploma Program
                 </label>
                 <select
                   id="sess-program"
                   value={programCode}
                   onChange={(e) => setProgramCode(e.target.value as ProgramCode)}
-                  className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-2.5 py-2 text-base sm:text-xs text-[var(--km-text)]"
+                  className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 py-2 text-base sm:text-xs text-(--km-text)"
                 >
                   {availablePrograms.map((p) => (
                     <option key={p.code} value={p.code}>
@@ -607,14 +608,14 @@ export function AttendanceWorkflowView({
               </div>
 
               <div>
-                <label htmlFor="sess-year" className="block text-[11px] font-semibold text-[var(--km-text)] mb-1">
+                <label htmlFor="sess-year" className="block text-[11px] font-semibold text-(--km-text) mb-1">
                   Year Level
                 </label>
                 <select
                   id="sess-year"
                   value={yearLevel}
                   onChange={(e) => setYearLevel(e.target.value as YearLevel)}
-                  className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-2.5 py-2 text-base sm:text-xs text-[var(--km-text)]"
+                  className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 py-2 text-base sm:text-xs text-(--km-text)"
                 >
                   {YEAR_LEVELS.map((y) => (
                     <option key={y} value={y}>
@@ -625,14 +626,14 @@ export function AttendanceWorkflowView({
               </div>
 
               <div>
-                <label htmlFor="sess-batch" className="block text-[11px] font-semibold text-[var(--km-text)] mb-1">
+                <label htmlFor="sess-batch" className="block text-[11px] font-semibold text-(--km-text) mb-1">
                   Batch / Section
                 </label>
                 <select
                   id="sess-batch"
                   value={batchSection}
                   onChange={(e) => setBatchSection(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-2.5 py-2 text-base sm:text-xs text-[var(--km-text)]"
+                  className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 py-2 text-base sm:text-xs text-(--km-text)"
                 >
                   {batches.map((b) => (
                     <option key={b} value={b}>
@@ -644,7 +645,7 @@ export function AttendanceWorkflowView({
             </div>
 
             <div>
-              <span className="block text-[11px] font-semibold text-[var(--km-text)] mb-1.5">
+              <span className="block text-[11px] font-semibold text-(--km-text) mb-1.5">
                 Schedule Days
               </span>
               <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Schedule days">
@@ -658,8 +659,8 @@ export function AttendanceWorkflowView({
                       onClick={() => toggleScheduleDay(day)}
                       className={`min-h-[44px] sm:min-h-0 rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                         selected
-                          ? 'border-[var(--km-primary)] bg-[var(--km-primary)] text-white'
-                          : 'border-[var(--km-border-strong)] bg-[var(--km-surface)] text-[var(--km-text-muted)] hover:border-[var(--km-primary)] hover:text-[var(--km-text)]'
+                          ? 'border-(--km-primary) bg-(--km-primary) text-white'
+                          : 'border-(--km-border-strong) bg-(--km-surface) text-(--km-text-muted) hover:border-(--km-primary) hover:text-(--km-text)'
                       }`}
                     >
                       {day}
@@ -671,7 +672,7 @@ export function AttendanceWorkflowView({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
               <div className="lg:col-span-2">
-                <label htmlFor="sess-subject" className="block text-[11px] font-semibold text-[var(--km-text)] mb-1">
+                <label htmlFor="sess-subject" className="block text-[11px] font-semibold text-(--km-text) mb-1">
                   Class / Subject Title *
                 </label>
                 <input
@@ -681,12 +682,12 @@ export function AttendanceWorkflowView({
                   value={subjectTitle}
                   onChange={(e) => setSubjectTitle(e.target.value)}
                   placeholder="e.g., Microcontroller Interfacing Lab"
-                  className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-2.5 py-2 text-base sm:text-xs text-[var(--km-text)] placeholder:text-[var(--km-text-muted)]"
+                  className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 py-2 text-base sm:text-xs text-(--km-text) placeholder:text-(--km-text-muted)"
                 />
               </div>
 
               <div>
-                <label htmlFor="sess-start" className="block text-[11px] font-semibold text-[var(--km-text)] mb-1">
+                <label htmlFor="sess-start" className="block text-[11px] font-semibold text-(--km-text) mb-1">
                   Start Time (Late Check)
                 </label>
                 <input
@@ -694,12 +695,12 @@ export function AttendanceWorkflowView({
                   type="time"
                   value={startTime}
                   onChange={(e) => setStartTime(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-2.5 py-2 text-base sm:text-xs text-[var(--km-text)]"
+                  className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 py-2 text-base sm:text-xs text-(--km-text)"
                 />
               </div>
 
               <div>
-                <label htmlFor="sess-end" className="block text-[11px] font-semibold text-[var(--km-text)] mb-1">
+                <label htmlFor="sess-end" className="block text-[11px] font-semibold text-(--km-text) mb-1">
                   End Time
                 </label>
                 <input
@@ -707,12 +708,12 @@ export function AttendanceWorkflowView({
                   type="time"
                   value={endTime}
                   onChange={(e) => setEndTime(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-2.5 py-2 text-base sm:text-xs text-[var(--km-text)]"
+                  className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 py-2 text-base sm:text-xs text-(--km-text)"
                 />
               </div>
 
               <div>
-                <label htmlFor="sess-grace" className="block text-[11px] font-semibold text-[var(--km-text)] mb-1">
+                <label htmlFor="sess-grace" className="block text-[11px] font-semibold text-(--km-text) mb-1">
                   Grace Window (mins)
                 </label>
                 <input
@@ -722,7 +723,7 @@ export function AttendanceWorkflowView({
                   max={120}
                   value={graceMinutes}
                   onChange={(e) => setGraceMinutes(Number(e.target.value) || 0)}
-                  className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-2.5 py-2 text-base sm:text-xs text-[var(--km-text)]"
+                  className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 py-2 text-base sm:text-xs text-(--km-text)"
                 />
               </div>
             </div>
@@ -731,14 +732,14 @@ export function AttendanceWorkflowView({
               <button
                 type="button"
                 onClick={() => setShowNewSessionForm(false)}
-                className="rounded-lg border border-[var(--km-border-strong)] px-3 py-1.5 text-xs font-semibold text-[var(--km-text)] hover:bg-[var(--km-surface-muted)] cursor-pointer"
+                className="rounded-lg border border-(--km-border-strong) px-3 py-1.5 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={creating}
-                className="rounded-lg bg-[var(--km-primary)] hover:bg-[var(--km-primary-hover)] px-4 py-1.5 text-xs font-semibold text-white cursor-pointer"
+                className="rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-4 py-1.5 text-xs font-semibold text-white cursor-pointer"
               >
                 {creating ? 'Starting…' : 'Launch Class Session'}
               </button>
@@ -752,13 +753,13 @@ export function AttendanceWorkflowView({
             <div className="sm:col-span-4 lg:col-span-4">
               <label
                 htmlFor="view-session-date"
-                className="block text-[11px] font-semibold text-[var(--km-text-muted)] mb-1"
+                className="block text-[11px] font-semibold text-(--km-text-muted) mb-1"
               >
                 Attendance Date
               </label>
               <div className="flex items-center gap-1.5">
                 <div className="relative flex-1 min-w-0">
-                  <Calendar className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[var(--km-text-muted)]" />
+                  <Calendar className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-(--km-text-muted)" />
                   <input
                     id="view-session-date"
                     type="date"
@@ -769,7 +770,7 @@ export function AttendanceWorkflowView({
                       setViewDate(nextDate);
                       setSessionDate(nextDate);
                     }}
-                    className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)]/60 pl-8 pr-2.5 py-2 text-base sm:text-xs font-mono-tabular font-semibold text-[var(--km-text)] focus:border-[var(--km-primary)]"
+                    className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted)/60 pl-8 pr-2.5 py-2 text-base sm:text-xs font-mono-tabular font-semibold text-(--km-text) focus:border-(--km-primary)"
                   />
                 </div>
                 {viewDate !== today && (
@@ -780,7 +781,7 @@ export function AttendanceWorkflowView({
                       setViewDate(today);
                       setSessionDate(today);
                     }}
-                    className="inline-flex h-9 sm:h-[34px] items-center gap-1 rounded-lg border border-[var(--km-primary)] bg-orange-50 dark:bg-orange-950/40 px-2.5 text-[11px] font-semibold text-[var(--km-primary)] dark:text-orange-300 hover:bg-orange-100 cursor-pointer shrink-0"
+                    className="inline-flex h-9 sm:h-[34px] items-center gap-1 rounded-lg border border-(--km-primary) bg-orange-50 dark:bg-orange-950/40 px-2.5 text-[11px] font-semibold text-(--km-primary) dark:text-orange-300 hover:bg-orange-100 cursor-pointer shrink-0"
                   >
                     Today
                   </button>
@@ -791,7 +792,7 @@ export function AttendanceWorkflowView({
             <div className="sm:col-span-8 lg:col-span-8 min-w-0">
               <label
                 htmlFor="sess-active"
-                className="block text-[11px] font-semibold text-[var(--km-text-muted)] mb-1"
+                className="block text-[11px] font-semibold text-(--km-text-muted) mb-1"
               >
                 Class
               </label>
@@ -803,7 +804,7 @@ export function AttendanceWorkflowView({
                   setLastFeedback(null);
                   setSelectedClassKey(e.target.value);
                 }}
-                className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)]/60 px-3 py-2 text-base sm:text-xs font-semibold text-[var(--km-text)] focus:border-[var(--km-primary)]"
+                className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted)/60 px-3 py-2 text-base sm:text-xs font-semibold text-(--km-text) focus:border-(--km-primary)"
               >
                 {classList.length === 0 ? (
                   <option value="">No classes yet</option>
@@ -820,7 +821,7 @@ export function AttendanceWorkflowView({
 
           {selectedClass && (
             <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <label className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] px-2.5 py-1.5 text-xs font-medium text-[var(--km-text)] cursor-pointer">
+              <label className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted) px-2.5 py-1.5 text-xs font-medium text-(--km-text) cursor-pointer">
                 <input
                   type="checkbox"
                   checked={allowCrossCohort}
@@ -847,7 +848,7 @@ export function AttendanceWorkflowView({
                     setEditGraceMinutes(target.grace_minutes ?? DEFAULT_GRACE_MINUTES);
                   }}
                   title="Edit Subject / Schedule"
-                  className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--km-text)] hover:bg-[var(--km-surface-muted)] cursor-pointer"
+                  className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 py-1.5 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
                 >
                   <Pencil className="h-3.5 w-3.5" />
                   <span>Edit</span>
@@ -870,8 +871,8 @@ export function AttendanceWorkflowView({
         </div>
 
         {selectedClass && (
-          <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--km-border)]">
-            <span className="inline-flex items-center gap-1 rounded border border-orange-200 dark:border-orange-900/60 bg-orange-50 dark:bg-orange-950/40 px-2 py-0.5 font-mono-tabular text-[11px] font-semibold text-[var(--km-primary)] dark:text-orange-300 mr-1">
+          <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-(--km-border)">
+            <span className="inline-flex items-center gap-1 rounded border border-orange-200 dark:border-orange-900/60 bg-orange-50 dark:bg-orange-950/40 px-2 py-0.5 font-mono-tabular text-[11px] font-semibold text-(--km-primary) dark:text-orange-300 mr-1">
               <Calendar className="h-3 w-3" />
               <span>
                 {(activeSession?.schedule_days?.length
@@ -884,7 +885,7 @@ export function AttendanceWorkflowView({
             </span>
             {recordedDatesForClass.length > 0 && (
               <>
-                <span className="text-[11px] font-medium text-[var(--km-text-muted)] mr-1">
+                <span className="text-[11px] font-medium text-(--km-text-muted) mr-1">
                   Recorded Dates:
                 </span>
                 {recordedDatesForClass.map((d) => (
@@ -897,8 +898,8 @@ export function AttendanceWorkflowView({
                     }}
                     className={`rounded-md border px-2 py-0.5 font-mono-tabular text-[11px] font-semibold transition-colors cursor-pointer ${
                       viewDate === d
-                        ? 'border-[var(--km-primary)] bg-[var(--km-primary)] text-white'
-                        : 'border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] text-[var(--km-text)] hover:border-[var(--km-primary)]'
+                        ? 'border-(--km-primary) bg-(--km-primary) text-white'
+                        : 'border-(--km-border-strong) bg-(--km-surface-muted) text-(--km-text) hover:border-(--km-primary)'
                     }`}
                   >
                     {d === today ? `${d} (Today)` : d}
@@ -911,16 +912,16 @@ export function AttendanceWorkflowView({
       </section>
 
       {!selectedClass && (
-        <section className="rounded-lg border border-dashed border-[var(--km-border-strong)] bg-[var(--km-surface)] p-6 text-center space-y-3">
-          <Calendar className="mx-auto h-6 w-6 text-[var(--km-primary)]" />
-          <h3 className="text-sm font-bold text-[var(--km-text)]">No classes yet</h3>
+        <section className="rounded-lg border border-dashed border-(--km-border-strong) bg-(--km-surface) p-6 text-center space-y-3">
+          <Calendar className="mx-auto h-6 w-6 text-(--km-primary)" />
+          <h3 className="text-sm font-bold text-(--km-text)">No classes yet</h3>
           <button
             type="button"
             onClick={() => {
               setSessionDate(today);
               setShowNewSessionForm(true);
             }}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--km-primary)] hover:bg-[var(--km-primary-hover)] px-4 text-xs font-semibold text-white cursor-pointer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-4 text-xs font-semibold text-white cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>New Class</span>
@@ -931,14 +932,14 @@ export function AttendanceWorkflowView({
       {selectedClass && (
         <div className="space-y-4">
           {/* Mobile / Tablet Workbench Switcher (< xl) */}
-          <div className="xl:hidden grid grid-cols-2 rounded-lg border border-[var(--km-border)] bg-[var(--km-surface-muted)] p-1">
+          <div className="xl:hidden grid grid-cols-2 rounded-lg border border-(--km-border) bg-(--km-surface-muted) p-1">
             <button
               type="button"
               onClick={() => setMobilePane('scanner')}
               className={`min-h-[40px] rounded-md py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 mobilePane === 'scanner'
-                  ? 'bg-[var(--km-surface)] text-[var(--km-text)] border border-[var(--km-border)]'
-                  : 'text-[var(--km-text-muted)] border border-transparent'
+                  ? 'bg-(--km-surface) text-(--km-text) border border-(--km-border)'
+                  : 'text-(--km-text-muted) border border-transparent'
               }`}
             >
               QR Scanner
@@ -948,8 +949,8 @@ export function AttendanceWorkflowView({
               onClick={() => setMobilePane('rollcall')}
               className={`min-h-[40px] rounded-md py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 mobilePane === 'rollcall'
-                  ? 'bg-[var(--km-surface)] text-[var(--km-text)] border border-[var(--km-border)]'
-                  : 'text-[var(--km-text-muted)] border border-transparent'
+                  ? 'bg-(--km-surface) text-(--km-text) border border-(--km-border)'
+                  : 'text-(--km-text-muted) border border-transparent'
               }`}
             >
               Roll Call Roster ({counters.total})
@@ -964,11 +965,11 @@ export function AttendanceWorkflowView({
               }`}
             >
               <div className="flex items-center justify-between px-0.5">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--km-text)]">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-(--km-text)">
                   QR Scanner
                 </h3>
                 {selectedClass.start_time && (
-                  <span className="inline-flex items-center gap-1 font-mono-tabular text-[11px] text-[var(--km-text-muted)]">
+                  <span className="inline-flex items-center gap-1 font-mono-tabular text-[11px] text-(--km-text-muted)">
                     <Clock className="h-3 w-3" />
                     Late after {formatHHMMTo12h(selectedClass.start_time)} (+{selectedClass.grace_minutes}m)
                   </span>
@@ -991,7 +992,7 @@ export function AttendanceWorkflowView({
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--km-text)]">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-(--km-text)">
                   Roll Call · {viewDate === today ? formatSessionDateLabel(today) : formatSessionDateLabel(viewDate)}
                 </h3>
                 <span
@@ -1026,6 +1027,9 @@ export function AttendanceWorkflowView({
                     <span className="font-semibold">
                       Class ended at {formatHHMMTo12h(selectedClass.end_time)} · {counters.pending}{' '}
                       unscanned
+                      {getAutoAbsentCutoffHHMM(selectedClass.end_time)
+                        ? ` · Auto-marks Absent at ${formatHHMMTo12h(getAutoAbsentCutoffHHMM(selectedClass.end_time))}`
+                        : ''}
                     </span>
                     <button
                       type="button"
@@ -1039,21 +1043,21 @@ export function AttendanceWorkflowView({
                   </div>
                 )}
 
-              <div className="rounded-xl border border-[var(--km-border)] bg-[var(--km-surface)] p-4 space-y-4">
+              <div className="rounded-xl border border-(--km-border) bg-(--km-surface) p-4 space-y-4">
                 {/* Session Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--km-border)] pb-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-(--km-border) pb-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         title={PROGRAM_MAP[selectedClass.program_code]?.name}
-                        className="rounded border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-[var(--km-text)]"
+                        className="rounded border border-(--km-border-strong) bg-(--km-surface-muted) px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-(--km-text)"
                       >
                         {selectedClass.program_code}
                       </span>
-                      <span className="text-xs font-semibold text-[var(--km-text-muted)]">
+                      <span className="text-xs font-semibold text-(--km-text-muted)">
                         {selectedClass.year_level} · {selectedClass.batch_section}
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded border border-orange-200 dark:border-orange-900/60 bg-orange-50 dark:bg-orange-950/40 px-1.5 py-0.5 font-mono-tabular text-[10px] font-semibold text-[var(--km-primary)] dark:text-orange-300">
+                      <span className="inline-flex items-center gap-1 rounded border border-orange-200 dark:border-orange-900/60 bg-orange-50 dark:bg-orange-950/40 px-1.5 py-0.5 font-mono-tabular text-[10px] font-semibold text-(--km-primary) dark:text-orange-300">
                         <Calendar className="h-3 w-3" />
                         <span>
                           {(activeSession?.schedule_days?.length
@@ -1065,7 +1069,7 @@ export function AttendanceWorkflowView({
                         </span>
                       </span>
                     </div>
-                    <h4 className="mt-1 text-sm font-bold text-[var(--km-text)]">
+                    <h4 className="mt-1 text-sm font-bold text-(--km-text)">
                       {selectedClass.subject_title}
                     </h4>
                   </div>
@@ -1078,7 +1082,7 @@ export function AttendanceWorkflowView({
                       roster
                     )
                   }
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] px-3 text-xs font-semibold text-[var(--km-text)] hover:bg-slate-200 dark:hover:bg-slate-700 self-start cursor-pointer"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted) px-3 text-xs font-semibold text-(--km-text) hover:bg-slate-200 dark:hover:bg-slate-700 self-start cursor-pointer"
                 >
                   <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                   <span>Export (.xlsx)</span>
@@ -1106,7 +1110,7 @@ export function AttendanceWorkflowView({
 
               {/* Dense Hairline-Divided Roll Call Roster */}
               {roster.length === 0 ? (
-                <div className="rounded-lg border border-dashed border-[var(--km-border-strong)] p-6 text-center text-xs text-[var(--km-text-muted)]">
+                <div className="rounded-lg border border-dashed border-(--km-border-strong) p-6 text-center text-xs text-(--km-text-muted)">
                   No students in cohort
                 </div>
               ) : (
@@ -1118,7 +1122,7 @@ export function AttendanceWorkflowView({
                       value={rollCallSearch}
                       onChange={(e) => setRollCallSearch(e.target.value)}
                       placeholder="Search student name or ID…"
-                      className="flex-1 min-h-[40px] sm:min-h-0 rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-3 py-1.5 text-base sm:text-xs text-[var(--km-text)] placeholder:text-[var(--km-text-muted)] focus:border-[var(--km-primary)]"
+                      className="flex-1 min-h-[40px] sm:min-h-0 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-1.5 text-base sm:text-xs text-(--km-text) placeholder:text-(--km-text-muted) focus:border-(--km-primary)"
                     />
                     <div className="flex flex-wrap gap-1">
                       {(['ALL', 'Pending', 'Present', 'Late', 'Absent', 'Excused'] as const).map(
@@ -1129,8 +1133,8 @@ export function AttendanceWorkflowView({
                             onClick={() => setRollCallStatusFilter(st)}
                             className={`min-h-[36px] sm:min-h-0 rounded-md px-2 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
                               rollCallStatusFilter === st
-                                ? 'bg-[var(--km-primary)] text-white'
-                                : 'border border-[var(--km-border)] bg-[var(--km-surface-muted)] text-[var(--km-text-muted)] hover:text-[var(--km-text)]'
+                                ? 'bg-(--km-primary) text-white'
+                                : 'border border-(--km-border) bg-(--km-surface-muted) text-(--km-text-muted) hover:text-(--km-text)'
                             }`}
                           >
                             {st === 'ALL' ? 'All' : st}
@@ -1140,9 +1144,9 @@ export function AttendanceWorkflowView({
                     </div>
                   </div>
 
-                  <div className="rounded-lg border border-[var(--km-border)] divide-y divide-[var(--km-border)] max-h-[520px] overflow-y-auto">
+                  <div className="rounded-lg border border-(--km-border) divide-y divide-(--km-border) max-h-[520px] overflow-y-auto">
                     {filteredRoster.length === 0 ? (
-                      <div className="p-6 text-center text-xs text-[var(--km-text-muted)]">
+                      <div className="p-6 text-center text-xs text-(--km-text-muted)">
                         No matching students
                       </div>
                     ) : (
@@ -1156,14 +1160,14 @@ export function AttendanceWorkflowView({
                         return (
                           <div
                             key={student.id}
-                            className="px-3 py-2.5 bg-[var(--km-surface)] hover:bg-[var(--km-surface-muted)]/40 transition-colors space-y-2"
+                            className="px-3 py-2.5 bg-(--km-surface) hover:bg-(--km-surface-muted)/40 transition-colors space-y-2"
                           >
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                               <div className="min-w-0 flex flex-wrap items-center gap-1.5">
-                                <span className="text-xs font-bold text-[var(--km-text)]">
+                                <span className="text-xs font-bold text-(--km-text)">
                                   {student.full_name}
                                 </span>
-                                <span className="font-mono-tabular text-[11px] text-[var(--km-text-muted)]">
+                                <span className="font-mono-tabular text-[11px] text-(--km-text-muted)">
                                   {student.student_code}
                                 </span>
                                 {isScanned ? (
@@ -1172,7 +1176,7 @@ export function AttendanceWorkflowView({
                                     {formatManilaTime(record?.scanned_at)}
                                   </span>
                                 ) : record ? (
-                                  <span className="rounded bg-[var(--km-surface-muted)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--km-text-muted)]">
+                                  <span className="rounded bg-(--km-surface-muted) px-1.5 py-0.5 text-[10px] font-semibold text-(--km-text-muted)">
                                     Manual
                                   </span>
                                 ) : (
@@ -1184,7 +1188,7 @@ export function AttendanceWorkflowView({
 
                               {/* Segmented Status Controls */}
                               <div
-                                className="inline-grid w-full sm:w-auto grid-cols-4 rounded-md border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] p-0.5 shrink-0"
+                                className="inline-grid w-full sm:w-auto grid-cols-4 rounded-md border border-(--km-border-strong) bg-(--km-surface-muted) p-0.5 shrink-0"
                                 role="group"
                                 aria-label={`Attendance status for ${student.full_name}`}
                               >
@@ -1210,7 +1214,7 @@ export function AttendanceWorkflowView({
                                     className={`min-h-[40px] sm:min-h-[28px] rounded px-2 text-[11px] font-semibold transition-colors ${
                                       selected
                                         ? activeStyles
-                                        : 'text-[var(--km-text-muted)] hover:text-[var(--km-text)]'
+                                        : 'text-(--km-text-muted) hover:text-(--km-text)'
                                     } disabled:opacity-60 cursor-pointer`}
                                   >
                                     {st}
@@ -1235,7 +1239,7 @@ export function AttendanceWorkflowView({
                           }
                           onBlur={() => void handleSaveRemark(student)}
                           placeholder="Remark (e.g., Forgot ID, Medical excuse)…"
-                          className="w-full rounded-md border border-[var(--km-border)] bg-[var(--km-surface-muted)]/40 px-2.5 py-1 text-base sm:text-[11px] text-[var(--km-text)] placeholder-slate-500 dark:placeholder-slate-400 focus:border-[var(--km-primary)] disabled:opacity-60"
+                          className="w-full rounded-md border border-(--km-border) bg-(--km-surface-muted)/40 px-2.5 py-1 text-base sm:text-[11px] text-(--km-text) placeholder-slate-500 dark:placeholder-slate-400 focus:border-(--km-primary) disabled:opacity-60"
                         />
                       </div>
                     );
@@ -1247,7 +1251,7 @@ export function AttendanceWorkflowView({
 
               {/* Finalize / Reopen Bar */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-t border-slate-100 dark:border-slate-800 pt-3">
-                <p className="text-[11px] font-mono-tabular text-[var(--km-text-muted)]">
+                <p className="text-[11px] font-mono-tabular text-(--km-text-muted)">
                   {counters.pending > 0 ? `${counters.pending} pending` : 'All accounted for'}
                 </p>
 
@@ -1269,7 +1273,7 @@ export function AttendanceWorkflowView({
                         type="button"
                         disabled={finalizing}
                         onClick={() => void handleFinalizeSession(false)}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#2e2e30] dark:bg-[var(--km-primary)] hover:bg-[#3b3b3d] dark:hover:bg-[var(--km-primary-hover)] disabled:opacity-60 px-3.5 py-2 text-xs font-bold text-white cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#2e2e30] dark:bg-(--km-primary) hover:bg-[#3b3b3d] dark:hover:bg-(--km-primary-hover) disabled:opacity-60 px-3.5 py-2 text-xs font-bold text-white cursor-pointer"
                       >
                         <CheckCircle2 className="h-4 w-4" />
                         <span>Finalize</span>
@@ -1302,8 +1306,8 @@ export function AttendanceWorkflowView({
           disabled={savingEdit}
           maxWidthClass="max-w-lg"
         >
-          <div className="flex items-center justify-between border-b border-[var(--km-border)] px-5 py-4">
-            <h3 className="text-base font-bold text-[var(--km-text)]">
+          <div className="flex items-center justify-between border-b border-(--km-border) px-5 py-4">
+            <h3 className="text-base font-bold text-(--km-text)">
               Edit Class / Subject
             </h3>
             <button
@@ -1311,7 +1315,7 @@ export function AttendanceWorkflowView({
               disabled={savingEdit}
               onClick={() => setEditingSession(null)}
               aria-label="Close edit subject modal"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--km-text-muted)] hover:bg-[var(--km-surface-muted)] cursor-pointer"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-(--km-text-muted) hover:bg-(--km-surface-muted) cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -1337,7 +1341,7 @@ export function AttendanceWorkflowView({
             className="p-5 space-y-4"
           >
             <div>
-              <label htmlFor="edit-sess-title" className="block text-xs font-semibold text-[var(--km-text)] mb-1">
+              <label htmlFor="edit-sess-title" className="block text-xs font-semibold text-(--km-text) mb-1">
                 Subject Title *
               </label>
               <input
@@ -1346,12 +1350,12 @@ export function AttendanceWorkflowView({
                 required
                 value={editTitle}
                 onChange={(e) => setEditTitle(e.target.value)}
-                className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-3 py-2 text-base sm:text-sm text-[var(--km-text)] focus:border-[var(--km-primary)]"
+                className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-2 text-base sm:text-sm text-(--km-text) focus:border-(--km-primary)"
               />
             </div>
 
             <div>
-              <span className="block text-xs font-semibold text-[var(--km-text)] mb-1.5">
+              <span className="block text-xs font-semibold text-(--km-text) mb-1.5">
                 Schedule Days
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -1369,8 +1373,8 @@ export function AttendanceWorkflowView({
                       }
                       className={`min-h-[44px] sm:min-h-0 rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                         selected
-                          ? 'border-[var(--km-primary)] bg-[var(--km-primary)] text-white'
-                          : 'border-[var(--km-border-strong)] bg-[var(--km-surface)] text-[var(--km-text-muted)] hover:border-[var(--km-primary)]'
+                          ? 'border-(--km-primary) bg-(--km-primary) text-white'
+                          : 'border-(--km-border-strong) bg-(--km-surface) text-(--km-text-muted) hover:border-(--km-primary)'
                       }`}
                     >
                       {day}
@@ -1382,7 +1386,7 @@ export function AttendanceWorkflowView({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label htmlFor="edit-sess-start" className="block text-xs font-semibold text-[var(--km-text)] mb-1">
+                <label htmlFor="edit-sess-start" className="block text-xs font-semibold text-(--km-text) mb-1">
                   Start Time
                 </label>
                 <input
@@ -1390,11 +1394,11 @@ export function AttendanceWorkflowView({
                   type="time"
                   value={editStartTime}
                   onChange={(e) => setEditStartTime(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-2.5 py-2 text-base sm:text-xs text-[var(--km-text)]"
+                  className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 py-2 text-base sm:text-xs text-(--km-text)"
                 />
               </div>
               <div>
-                <label htmlFor="edit-sess-end" className="block text-xs font-semibold text-[var(--km-text)] mb-1">
+                <label htmlFor="edit-sess-end" className="block text-xs font-semibold text-(--km-text) mb-1">
                   End Time
                 </label>
                 <input
@@ -1402,11 +1406,11 @@ export function AttendanceWorkflowView({
                   type="time"
                   value={editEndTime}
                   onChange={(e) => setEditEndTime(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-2.5 py-2 text-base sm:text-xs text-[var(--km-text)]"
+                  className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 py-2 text-base sm:text-xs text-(--km-text)"
                 />
               </div>
               <div>
-                <label htmlFor="edit-sess-grace" className="block text-xs font-semibold text-[var(--km-text)] mb-1">
+                <label htmlFor="edit-sess-grace" className="block text-xs font-semibold text-(--km-text) mb-1">
                   Grace (mins)
                 </label>
                 <input
@@ -1416,24 +1420,24 @@ export function AttendanceWorkflowView({
                   max={120}
                   value={editGraceMinutes}
                   onChange={(e) => setEditGraceMinutes(Number(e.target.value) || 0)}
-                  className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-2.5 py-2 text-base sm:text-xs text-[var(--km-text)]"
+                  className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 py-2 text-base sm:text-xs text-(--km-text)"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 pt-2 border-t border-[var(--km-border)]">
+            <div className="flex justify-end gap-2 pt-2 border-t border-(--km-border)">
               <button
                 type="button"
                 disabled={savingEdit}
                 onClick={() => setEditingSession(null)}
-                className="rounded-lg border border-[var(--km-border-strong)] px-3.5 py-2 text-xs font-semibold text-[var(--km-text)] hover:bg-[var(--km-surface-muted)] cursor-pointer"
+                className="rounded-lg border border-(--km-border-strong) px-3.5 py-2 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={savingEdit || !editTitle.trim()}
-                className="rounded-lg bg-[var(--km-primary)] hover:bg-[var(--km-primary-hover)] disabled:opacity-60 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
+                className="rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-60 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
               >
                 {savingEdit ? 'Saving…' : 'Save Changes'}
               </button>
@@ -1450,12 +1454,12 @@ export function AttendanceWorkflowView({
           maxWidthClass="max-w-md"
         >
           <div className="p-5 space-y-4">
-            <h3 className="text-base font-bold text-[var(--km-text)]">
+            <h3 className="text-base font-bold text-(--km-text)">
               Delete Class Session?
             </h3>
-            <p className="text-xs text-[var(--km-text-muted)]">
+            <p className="text-xs text-(--km-text-muted)">
               This will permanently delete{' '}
-              <span className="font-semibold text-[var(--km-text)]">
+              <span className="font-semibold text-(--km-text)">
                 {deleteTargetSession.subject_title}
               </span>{' '}
               ({deleteTargetSession.session_date}) and{' '}
@@ -1469,7 +1473,7 @@ export function AttendanceWorkflowView({
                 type="button"
                 disabled={deletingSession}
                 onClick={() => setDeleteTargetSession(null)}
-                className="rounded-lg border border-[var(--km-border-strong)] px-3.5 py-2 text-xs font-semibold text-[var(--km-text)] hover:bg-[var(--km-surface-muted)] cursor-pointer"
+                className="rounded-lg border border-(--km-border-strong) px-3.5 py-2 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
               >
                 Cancel
               </button>

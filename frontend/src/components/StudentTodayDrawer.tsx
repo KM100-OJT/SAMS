@@ -21,6 +21,7 @@ import {
   formatTrainingHours,
   getManilaDateString,
   getManilaTimeHHMM,
+  isSessionPastAutoAbsentCutoff,
 } from '../utils/time';
 
 interface StudentTodayDrawerProps {
@@ -92,8 +93,16 @@ export function StudentTodayDrawer({
     let late = 0;
     let absent = 0;
     let excused = 0;
-    for (const { record } of items) {
-      if (!record) continue;
+    for (const { session, record } of items) {
+      if (!record) {
+        if (
+          session.status === 'finalized' ||
+          isSessionPastAutoAbsentCutoff(session.session_date, session.end_time)
+        ) {
+          absent += 1;
+        }
+        continue;
+      }
       minutes += record.training_minutes || 0;
       if (record.status === 'Present') present += 1;
       else if (record.status === 'Late') late += 1;
@@ -115,31 +124,31 @@ export function StudentTodayDrawer({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative flex h-full w-full max-w-lg flex-col border-l border-[var(--km-border-strong)] bg-[var(--km-surface)]">
+      <div className="relative flex h-full w-full max-w-lg flex-col border-l border-(--km-border-strong) bg-(--km-surface)">
         {/* Drawer Header */}
-        <div className="border-b border-[var(--km-border)] px-5 py-4 space-y-3">
+        <div className="border-b border-(--km-border) px-5 py-4 space-y-3">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-base font-bold tracking-tight text-[var(--km-text)] truncate">
+                <h2 className="text-base font-bold tracking-tight text-(--km-text) truncate">
                   {student.full_name}
                 </h2>
-                <span className="font-mono-tabular text-xs font-semibold text-[var(--km-primary)]">
+                <span className="font-mono-tabular text-xs font-semibold text-(--km-primary)">
                   {student.student_code}
                 </span>
               </div>
               <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
                 <span
                   title={program?.name}
-                  className="inline-block rounded border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-[var(--km-text)]"
+                  className="inline-block rounded border border-(--km-border-strong) bg-(--km-surface-muted) px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-(--km-text)"
                 >
                   {student.program_code}
                 </span>
-                <span className="text-[var(--km-text-muted)]">
+                <span className="text-(--km-text-muted)">
                   {student.year_level} · {student.batch_section}
                 </span>
-                <span className="text-[var(--km-border-strong)]">|</span>
-                <span className="font-mono-tabular text-[11px] font-medium text-[var(--km-text-muted)]">
+                <span className="text-(--km-border-strong)">|</span>
+                <span className="font-mono-tabular text-[11px] font-medium text-(--km-text-muted)">
                   {formatSessionDateLabel(targetDate)}
                 </span>
               </div>
@@ -149,19 +158,19 @@ export function StudentTodayDrawer({
               type="button"
               onClick={onClose}
               aria-label="Close drawer"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--km-text-muted)] hover:bg-[var(--km-surface-muted)] cursor-pointer"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-(--km-text-muted) hover:bg-(--km-surface-muted) cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
           </div>
 
           {/* Today Summary Strip */}
-          <div className="grid grid-cols-5 gap-2 rounded-lg border border-[var(--km-border)] bg-[var(--km-surface-muted)]/60 p-2.5 text-center">
-            <div className="col-span-1 border-r border-[var(--km-border)] pr-1">
-              <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--km-text-muted)]">
+          <div className="grid grid-cols-5 gap-2 rounded-lg border border-(--km-border) bg-(--km-surface-muted)/60 p-2.5 text-center">
+            <div className="col-span-1 border-r border-(--km-border) pr-1">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-(--km-text-muted)">
                 Hours
               </p>
-              <p className="mt-0.5 font-mono-tabular text-xs font-bold text-[var(--km-text)]">
+              <p className="mt-0.5 font-mono-tabular text-xs font-bold text-(--km-text)">
                 {formatTrainingHours(summary.minutes)}
               </p>
             </div>
@@ -203,10 +212,10 @@ export function StudentTodayDrawer({
         {/* Class Schedule & Attendance List */}
         <div className="flex-1 overflow-y-auto px-5 py-4 space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--km-text-muted)]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-(--km-text-muted)">
               Today&apos;s Classes &amp; Subjects
             </h3>
-            <span className="font-mono-tabular text-[11px] text-[var(--km-text-muted)]">
+            <span className="font-mono-tabular text-[11px] text-(--km-text-muted)">
               {items.length} {items.length === 1 ? 'class' : 'classes'}
             </span>
           </div>
@@ -225,14 +234,14 @@ export function StudentTodayDrawer({
               {[1, 2, 3].map((n) => (
                 <div
                   key={n}
-                  className="h-24 rounded-lg border border-[var(--km-border)] bg-[var(--km-surface-muted)]/70"
+                  className="h-24 rounded-lg border border-(--km-border) bg-(--km-surface-muted)/70"
                 />
               ))}
             </div>
           ) : items.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-[var(--km-border-strong)] p-8 text-center">
-              <BookOpen className="mx-auto h-6 w-6 text-[var(--km-text-muted)]" />
-              <p className="mt-2 text-xs font-semibold text-[var(--km-text)]">
+            <div className="rounded-lg border border-dashed border-(--km-border-strong) p-8 text-center">
+              <BookOpen className="mx-auto h-6 w-6 text-(--km-text-muted)" />
+              <p className="mt-2 text-xs font-semibold text-(--km-text)">
                 No classes scheduled today
               </p>
             </div>
@@ -248,14 +257,17 @@ export function StudentTodayDrawer({
                 if (record) {
                   displayStatus = record.status;
                 } else if (
+                  session.status === 'finalized' ||
+                  isSessionPastAutoAbsentCutoff(session.session_date, session.end_time)
+                ) {
+                  displayStatus = 'Absent';
+                } else if (
                   session.status === 'open' &&
                   targetDate === todayYmd &&
                   session.start_time &&
                   session.start_time > nowHHMM
                 ) {
                   displayStatus = 'Upcoming';
-                } else if (session.status === 'finalized') {
-                  displayStatus = 'Absent';
                 } else {
                   displayStatus = 'Pending';
                 }
@@ -275,15 +287,15 @@ export function StudentTodayDrawer({
                 return (
                   <div
                     key={session.id}
-                    className="rounded-lg border border-[var(--km-border)] bg-[var(--km-surface)] p-3.5 space-y-2"
+                    className="rounded-lg border border-(--km-border) bg-(--km-surface) p-3.5 space-y-2"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="rounded border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-[var(--km-text)]">
+                          <span className="rounded border border-(--km-border-strong) bg-(--km-surface-muted) px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-(--km-text)">
                             {subjectCode}
                           </span>
-                          <p className="text-xs font-bold text-[var(--km-text)] truncate">
+                          <p className="text-xs font-bold text-(--km-text) truncate">
                             {session.subject_title}
                           </p>
                         </div>
@@ -295,7 +307,7 @@ export function StudentTodayDrawer({
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-[var(--km-text-muted)]">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-(--km-text-muted)">
                       <div className="inline-flex items-center gap-1.5">
                         <Clock className="h-3.5 w-3.5 shrink-0" />
                         <span className="font-mono-tabular">
@@ -321,7 +333,7 @@ export function StudentTodayDrawer({
                     </div>
 
                     {record?.remarks && (
-                      <p className="border-t border-[var(--km-border)] pt-1.5 text-[11px] text-[var(--km-text-muted)]">
+                      <p className="border-t border-(--km-border) pt-1.5 text-[11px] text-(--km-text-muted)">
                         Remark: {record.remarks}
                       </p>
                     )}
@@ -333,11 +345,11 @@ export function StudentTodayDrawer({
         </div>
 
         {/* Drawer Footer */}
-        <div className="border-t border-[var(--km-border)] bg-[var(--km-surface)] px-5 py-3.5">
+        <div className="border-t border-(--km-border) bg-(--km-surface) px-5 py-3.5">
           <button
             type="button"
             onClick={() => onOpenSemester(student)}
-            className="w-full inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[var(--km-primary)] hover:bg-[var(--km-primary-hover)] px-4 text-xs font-semibold text-white cursor-pointer"
+            className="w-full inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-4 text-xs font-semibold text-white cursor-pointer"
           >
             <CalendarDays className="h-4 w-4" />
             <span>View Full Semester Attendance (Per Month)</span>

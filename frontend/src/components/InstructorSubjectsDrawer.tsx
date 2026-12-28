@@ -173,16 +173,16 @@ export function InstructorSubjectsDrawer({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <aside className="flex h-full w-full max-w-xl flex-col border-l border-[var(--km-border)] bg-[var(--km-surface)] shadow-2xl">
+      <aside className="flex h-full w-full max-w-xl flex-col border-l border-(--km-border) bg-(--km-surface) shadow-2xl">
         {/* Header */}
-        <div className="border-b border-[var(--km-border)] px-5 py-4">
+        <div className="border-b border-(--km-border) px-5 py-4">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-base font-bold text-[var(--km-text)] truncate">
+                <h2 className="text-base font-bold text-(--km-text) truncate">
                   {instructor.full_name}
                 </h2>
-                <span className="rounded border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold uppercase text-[var(--km-text-muted)]">
+                <span className="rounded border border-(--km-border-strong) bg-(--km-surface-muted) px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold uppercase text-(--km-text-muted)">
                   INSTRUCTOR
                 </span>
                 <span
@@ -191,7 +191,7 @@ export function InstructorSubjectsDrawer({
                   {instructor.approval_status}
                 </span>
               </div>
-              <p className="mt-0.5 font-mono-tabular text-xs text-[var(--km-text-muted)]">
+              <p className="mt-0.5 font-mono-tabular text-xs text-(--km-text-muted)">
                 {instructor.email}
               </p>
               {instructor.assigned_courses.length > 0 && (
@@ -199,7 +199,7 @@ export function InstructorSubjectsDrawer({
                   {instructor.assigned_courses.map((code) => (
                     <span
                       key={code}
-                      className="rounded border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-[var(--km-text)]"
+                      className="rounded border border-(--km-border-strong) bg-(--km-surface-muted) px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-(--km-text)"
                     >
                       {code}
                     </span>
@@ -212,7 +212,7 @@ export function InstructorSubjectsDrawer({
               type="button"
               onClick={onClose}
               aria-label="Close instructor subjects drawer"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--km-text-muted)] hover:bg-[var(--km-surface-muted)] hover:text-[var(--km-text)] cursor-pointer"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-(--km-text-muted) hover:bg-(--km-surface-muted) hover:text-(--km-text) cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -220,27 +220,27 @@ export function InstructorSubjectsDrawer({
 
           {/* Summary Strip */}
           <div className="mt-4 grid grid-cols-3 gap-2">
-            <div className="rounded-lg border border-[var(--km-border)] bg-[var(--km-surface-muted)]/60 px-3 py-2">
-              <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--km-text-muted)]">
+            <div className="rounded-lg border border-(--km-border) bg-(--km-surface-muted)/60 px-3 py-2">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-(--km-text-muted)">
                 Subjects / Sessions
               </p>
-              <p className="mt-0.5 font-mono-tabular text-sm font-bold text-[var(--km-text)]">
+              <p className="mt-0.5 font-mono-tabular text-sm font-bold text-(--km-text)">
                 {summary.totalSubjects}
               </p>
             </div>
-            <div className="rounded-lg border border-[var(--km-border)] bg-[var(--km-surface-muted)]/60 px-3 py-2">
-              <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--km-text-muted)]">
+            <div className="rounded-lg border border-(--km-border) bg-(--km-surface-muted)/60 px-3 py-2">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-(--km-text-muted)">
                 Scheduled Hours
               </p>
-              <p className="mt-0.5 font-mono-tabular text-sm font-bold text-[var(--km-text)]">
+              <p className="mt-0.5 font-mono-tabular text-sm font-bold text-(--km-text)">
                 {formatTrainingHours(summary.totalMinutes)}
               </p>
             </div>
-            <div className="rounded-lg border border-[var(--km-border)] bg-[var(--km-surface-muted)]/60 px-3 py-2">
-              <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--km-text-muted)]">
+            <div className="rounded-lg border border-(--km-border) bg-(--km-surface-muted)/60 px-3 py-2">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-(--km-text-muted)">
                 Students ({summary.totalCohorts} sec)
               </p>
-              <p className="mt-0.5 font-mono-tabular text-sm font-bold text-[var(--km-text)]">
+              <p className="mt-0.5 font-mono-tabular text-sm font-bold text-(--km-text)">
                 {summary.totalStudents}
               </p>
             </div>
@@ -248,8 +248,8 @@ export function InstructorSubjectsDrawer({
         </div>
 
         {/* Filters & View Toggle */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--km-border)] bg-[var(--km-surface-muted)]/40 px-5 py-2.5">
-          <div className="inline-flex flex-wrap rounded-lg border border-[var(--km-border)] bg-[var(--km-surface-muted)] p-0.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-(--km-border) bg-(--km-surface-muted)/40 px-5 py-2.5">
+          <div className="inline-flex flex-wrap rounded-lg border border-(--km-border) bg-(--km-surface-muted) p-0.5">
             {(
               [
                 ['all', 'All Subjects'],
@@ -264,8 +264,8 @@ export function InstructorSubjectsDrawer({
                 onClick={() => setDayFilter(key)}
                 className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
                   dayFilter === key
-                    ? 'bg-[var(--km-surface)] text-[var(--km-text)] border border-[var(--km-border)] shadow-xs'
-                    : 'text-[var(--km-text-muted)] hover:text-[var(--km-text)] border border-transparent'
+                    ? 'bg-(--km-surface) text-(--km-text) border border-(--km-border) shadow-xs'
+                    : 'text-(--km-text-muted) hover:text-(--km-text) border border-transparent'
                 }`}
               >
                 {label}
@@ -273,14 +273,14 @@ export function InstructorSubjectsDrawer({
             ))}
           </div>
 
-          <div className="inline-flex rounded-lg border border-[var(--km-border)] bg-[var(--km-surface-muted)] p-0.5">
+          <div className="inline-flex rounded-lg border border-(--km-border) bg-(--km-surface-muted) p-0.5">
             <button
               type="button"
               onClick={() => setViewMode('list')}
               className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold cursor-pointer ${
                 viewMode === 'list'
-                  ? 'bg-[var(--km-surface)] text-[var(--km-text)] border border-[var(--km-border)] shadow-xs'
-                  : 'text-[var(--km-text-muted)] hover:text-[var(--km-text)] border border-transparent'
+                  ? 'bg-(--km-surface) text-(--km-text) border border-(--km-border) shadow-xs'
+                  : 'text-(--km-text-muted) hover:text-(--km-text) border border-transparent'
               }`}
             >
               <LayoutList className="h-3 w-3" />
@@ -291,8 +291,8 @@ export function InstructorSubjectsDrawer({
               onClick={() => setViewMode('weekly')}
               className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold cursor-pointer ${
                 viewMode === 'weekly'
-                  ? 'bg-[var(--km-surface)] text-[var(--km-text)] border border-[var(--km-border)] shadow-xs'
-                  : 'text-[var(--km-text-muted)] hover:text-[var(--km-text)] border border-transparent'
+                  ? 'bg-(--km-surface) text-(--km-text) border border-(--km-border) shadow-xs'
+                  : 'text-(--km-text-muted) hover:text-(--km-text) border border-transparent'
               }`}
             >
               <CalendarDays className="h-3 w-3" />
@@ -308,11 +308,11 @@ export function InstructorSubjectsDrawer({
               {[0, 1, 2].map((i) => (
                 <div
                   key={i}
-                  className="animate-pulse rounded-xl border border-[var(--km-border)] bg-[var(--km-surface-muted)]/50 p-4 space-y-2.5"
+                  className="animate-pulse rounded-xl border border-(--km-border) bg-(--km-surface-muted)/50 p-4 space-y-2.5"
                 >
-                  <div className="h-4 w-2/3 rounded bg-[var(--km-border)]" />
-                  <div className="h-3 w-1/2 rounded bg-[var(--km-border)]" />
-                  <div className="h-3 w-1/3 rounded bg-[var(--km-border)]" />
+                  <div className="h-4 w-2/3 rounded bg-(--km-border)" />
+                  <div className="h-3 w-1/2 rounded bg-(--km-border)" />
+                  <div className="h-3 w-1/3 rounded bg-(--km-border)" />
                 </div>
               ))}
             </div>
@@ -321,9 +321,9 @@ export function InstructorSubjectsDrawer({
               {error}
             </div>
           ) : filteredSubjects.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[var(--km-border-strong)] p-8 text-center">
-              <BookOpen className="mx-auto h-7 w-7 text-[var(--km-text-muted)] mb-2" />
-              <p className="text-sm font-semibold text-[var(--km-text)]">
+            <div className="rounded-xl border border-dashed border-(--km-border-strong) p-8 text-center">
+              <BookOpen className="mx-auto h-7 w-7 text-(--km-text-muted) mb-2" />
+              <p className="text-sm font-semibold text-(--km-text)">
                 {subjects.length === 0 ? 'No assigned subjects' : 'No matching subjects'}
               </p>
             </div>
@@ -342,10 +342,10 @@ export function InstructorSubjectsDrawer({
               {groupedByDay.map(([day, list]) => (
                 <div key={day} className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-xs font-bold uppercase tracking-wide text-[var(--km-text-muted)]">
+                    <h3 className="text-xs font-bold uppercase tracking-wide text-(--km-text-muted)">
                       {day}
                     </h3>
-                    <span className="font-mono-tabular text-[11px] text-[var(--km-text-muted)]">
+                    <span className="font-mono-tabular text-[11px] text-(--km-text-muted)">
                       {list.length} {list.length === 1 ? 'session' : 'sessions'}
                     </span>
                   </div>
@@ -382,18 +382,18 @@ function SubjectCard({ item, code }: { item: InstructorSubjectItem; code: string
   const fullDaysLabel = days.length > 0 ? formatFullDayList(days) : '';
 
   return (
-    <div className="rounded-xl border border-[var(--km-border)] bg-[var(--km-surface)] p-3.5 space-y-2 hover:border-[var(--km-border-strong)] transition-colors">
+    <div className="rounded-xl border border-(--km-border) bg-(--km-surface) p-3.5 space-y-2 hover:border-(--km-border-strong) transition-colors">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="rounded border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-[var(--km-text)]">
+            <span className="rounded border border-(--km-border-strong) bg-(--km-surface-muted) px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-(--km-text)">
               {code}
             </span>
-            <h4 className="text-xs font-bold text-[var(--km-text)] truncate">
+            <h4 className="text-xs font-bold text-(--km-text) truncate">
               {item.subject_title}
             </h4>
           </div>
-          <p className="mt-1 text-[11px] font-medium text-[var(--km-text-muted)]">
+          <p className="mt-1 text-[11px] font-medium text-(--km-text-muted)">
             {item.program_code} · {item.year_level} · {item.batch_section}
           </p>
         </div>
@@ -401,7 +401,7 @@ function SubjectCard({ item, code }: { item: InstructorSubjectItem; code: string
         <span
           className={`shrink-0 rounded px-2 py-0.5 text-[10px] font-bold uppercase ${
             item.status === 'finalized'
-              ? 'bg-[var(--km-surface-muted)] text-[var(--km-text-muted)]'
+              ? 'bg-(--km-surface-muted) text-(--km-text-muted)'
               : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
           }`}
         >
@@ -409,21 +409,21 @@ function SubjectCard({ item, code }: { item: InstructorSubjectItem; code: string
         </span>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--km-text-muted)]">
-        <span className="inline-flex items-center gap-1.5 font-mono-tabular text-[var(--km-text)]">
-          <CalendarDays className="h-3.5 w-3.5 text-[var(--km-primary)]" />
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-(--km-text-muted)">
+        <span className="inline-flex items-center gap-1.5 font-mono-tabular text-(--km-text)">
+          <CalendarDays className="h-3.5 w-3.5 text-(--km-primary)" />
           <span>
             {item.schedule_days && item.schedule_days.length > 0
               ? `${fullDaysLabel} · ${dateLabel}`
               : dateLabel}
           </span>
         </span>
-        <span className="inline-flex items-center gap-1.5 font-mono-tabular text-[var(--km-text)]">
-          <Clock className="h-3.5 w-3.5 text-[var(--km-text-muted)]" />
+        <span className="inline-flex items-center gap-1.5 font-mono-tabular text-(--km-text)">
+          <Clock className="h-3.5 w-3.5 text-(--km-text-muted)" />
           <span>{timeRange}</span>
         </span>
         <span className="inline-flex items-center gap-1.5 font-mono-tabular">
-          <Users className="h-3.5 w-3.5 text-[var(--km-text-muted)]" />
+          <Users className="h-3.5 w-3.5 text-(--km-text-muted)" />
           <span>{item.enrolled_count} enrolled</span>
         </span>
       </div>

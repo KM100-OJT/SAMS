@@ -117,7 +117,7 @@ export function ProgramsBatchesView({
   return (
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <h2 className="text-lg font-bold tracking-tight text-[var(--km-text)]">
+        <h2 className="text-lg font-bold tracking-tight text-(--km-text)">
           Programs &amp; Batches
         </h2>
 
@@ -148,13 +148,13 @@ export function ProgramsBatchesView({
           return (
             <div
               key={track.key}
-              className="rounded-lg border border-[var(--km-border)] bg-[var(--km-surface)] overflow-hidden"
+              className="rounded-lg border border-(--km-border) bg-(--km-surface) overflow-hidden"
             >
-              <div className="flex items-center justify-between gap-2 border-b border-[var(--km-border)] bg-[var(--km-surface-muted)] px-4 py-2.5">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--km-text)]">
+              <div className="flex items-center justify-between gap-2 border-b border-(--km-border) bg-(--km-surface-muted) px-4 py-2.5">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-(--km-text)">
                   {track.title}
                 </h3>
-                <span className="font-mono-tabular text-[11px] font-medium text-[var(--km-text-muted)]">
+                <span className="font-mono-tabular text-[11px] font-medium text-(--km-text-muted)">
                   {trackPrograms.length} programs · {trackActive} active
                 </span>
               </div>
@@ -162,7 +162,7 @@ export function ProgramsBatchesView({
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-[var(--km-border)] text-[11px] font-semibold uppercase tracking-wide text-[var(--km-text-muted)]">
+                    <tr className="border-b border-(--km-border) text-[11px] font-semibold uppercase tracking-wide text-(--km-text-muted)">
                       <th className="px-4 py-2.5 w-24">Code</th>
                       <th className="px-3 py-2.5">Program Title</th>
                       <th className="px-3 py-2.5 text-right w-16">1Y</th>
@@ -171,7 +171,7 @@ export function ProgramsBatchesView({
                       <th className="px-4 py-2.5 text-right w-32">Active / Total</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[var(--km-border)]">
+                  <tbody className="divide-y divide-(--km-border)">
                     {trackPrograms.map((prog) => {
                       const enrolled = students.filter((s) => s.program_code === prog.code);
                       const active = enrolled.filter((s) => s.status === 'Active').length;
@@ -182,27 +182,27 @@ export function ProgramsBatchesView({
                       return (
                         <tr
                           key={prog.code}
-                          className="hover:bg-[var(--km-surface-muted)]/60 transition-colors"
+                          className="hover:bg-(--km-surface-muted)/60 transition-colors"
                         >
                           <td className="px-4 py-2.5 whitespace-nowrap">
-                            <span className="inline-block rounded border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] px-2 py-0.5 font-mono-tabular text-[11px] font-bold text-[var(--km-text)]">
+                            <span className="inline-block rounded border border-(--km-border-strong) bg-(--km-surface-muted) px-2 py-0.5 font-mono-tabular text-[11px] font-bold text-(--km-text)">
                               {prog.code}
                             </span>
                           </td>
-                          <td className="px-3 py-2.5 font-semibold text-[var(--km-text)]">
+                          <td className="px-3 py-2.5 font-semibold text-(--km-text)">
                             {prog.name}
                           </td>
                           {yearCounts.map((cnt, idx) => (
                             <td
                               key={YEAR_LEVELS[idx]}
-                              className="px-3 py-2.5 text-right font-mono-tabular text-[var(--km-text-muted)]"
+                              className="px-3 py-2.5 text-right font-mono-tabular text-(--km-text-muted)"
                             >
                               {cnt}
                             </td>
                           ))}
                           <td className="px-4 py-2.5 text-right whitespace-nowrap font-mono-tabular">
-                            <span className="font-bold text-[var(--km-text)]">{active}</span>
-                            <span className="text-[var(--km-text-muted)]">
+                            <span className="font-bold text-(--km-text)">{active}</span>
+                            <span className="text-(--km-text-muted)">
                               {' '}
                               / {enrolled.length}
                             </span>
@@ -219,15 +219,15 @@ export function ProgramsBatchesView({
       </div>
 
       {/* Batch / Section Management */}
-      <div className="rounded-xl border border-[var(--km-border)] bg-[var(--km-surface)] p-4 sm:p-5">
+      <div className="rounded-xl border border-(--km-border) bg-(--km-surface) p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2 mb-3.5">
           <div className="flex items-center gap-2">
-            <Layers className="h-4 w-4 text-[var(--km-primary)]" />
-            <h3 className="text-sm font-bold text-[var(--km-text)]">
+            <Layers className="h-4 w-4 text-(--km-primary)" />
+            <h3 className="text-sm font-bold text-(--km-text)">
               Batches &amp; Sections
             </h3>
           </div>
-          <span className="font-mono-tabular text-[11px] text-[var(--km-text-muted)]">
+          <span className="font-mono-tabular text-[11px] text-(--km-text-muted)">
             {batches.length}
           </span>
         </div>
@@ -246,7 +246,7 @@ export function ProgramsBatchesView({
                     e.preventDefault();
                     void handleSaveRename(batch);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--km-primary)] bg-[var(--km-surface)] px-2.5 py-1.5 text-xs"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-(--km-primary) bg-(--km-surface) px-2.5 py-1.5 text-xs"
                 >
                   <input
                     type="text"
@@ -257,7 +257,7 @@ export function ProgramsBatchesView({
                     }}
                     autoFocus
                     disabled={isBusy}
-                    className="w-28 bg-transparent text-xs font-semibold text-[var(--km-text)]"
+                    className="w-28 bg-transparent text-xs font-semibold text-(--km-text)"
                   />
                   <button
                     type="submit"
@@ -274,7 +274,7 @@ export function ProgramsBatchesView({
                     disabled={isBusy}
                     aria-label="Cancel rename"
                     title="Cancel"
-                    className="inline-flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-7 sm:w-7 items-center justify-center rounded text-[var(--km-text-muted)] hover:bg-[var(--km-surface-muted)] cursor-pointer"
+                    className="inline-flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-7 sm:w-7 items-center justify-center rounded text-(--km-text-muted) hover:bg-(--km-surface-muted) cursor-pointer"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -285,22 +285,22 @@ export function ProgramsBatchesView({
             return (
               <div
                 key={batch}
-                className="inline-flex items-center gap-2 rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)]/70 px-3 py-1.5 text-xs font-semibold text-[var(--km-text)]"
+                className="inline-flex items-center gap-2 rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted)/70 px-3 py-1.5 text-xs font-semibold text-(--km-text)"
               >
-                <BookOpen className="h-3.5 w-3.5 text-[var(--km-text-muted)]" />
+                <BookOpen className="h-3.5 w-3.5 text-(--km-text-muted)" />
                 <span>{batch}</span>
-                <span className="rounded bg-[var(--km-surface)] px-1.5 py-0.5 font-mono-tabular text-[10px] text-[var(--km-text-muted)] border border-[var(--km-border)]">
+                <span className="rounded bg-(--km-surface) px-1.5 py-0.5 font-mono-tabular text-[10px] text-(--km-text-muted) border border-(--km-border)">
                   {count}
                 </span>
                 {isAdmin && (
-                  <div className="ml-0.5 flex items-center gap-1 border-l border-[var(--km-border-strong)] pl-1.5">
+                  <div className="ml-0.5 flex items-center gap-1 border-l border-(--km-border-strong) pl-1.5">
                     <button
                       type="button"
                       onClick={() => startEditing(batch)}
                       disabled={isBusy}
                       aria-label={`Edit ${batch}`}
                       title={`Edit ${batch}`}
-                      className="inline-flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-7 sm:w-7 items-center justify-center rounded text-[var(--km-text-muted)] hover:bg-[var(--km-surface)] hover:text-[var(--km-primary)] disabled:opacity-50 cursor-pointer"
+                      className="inline-flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-7 sm:w-7 items-center justify-center rounded text-(--km-text-muted) hover:bg-(--km-surface) hover:text-(--km-primary) disabled:opacity-50 cursor-pointer"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                     </button>
@@ -310,7 +310,7 @@ export function ProgramsBatchesView({
                       disabled={isBusy}
                       aria-label={`Remove ${batch}`}
                       title={`Remove ${batch}`}
-                      className="inline-flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-7 sm:w-7 items-center justify-center rounded text-[var(--km-text-muted)] hover:bg-[var(--km-surface)] hover:text-rose-600 dark:hover:text-rose-400 disabled:opacity-50 cursor-pointer"
+                      className="inline-flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-7 sm:w-7 items-center justify-center rounded text-(--km-text-muted) hover:bg-(--km-surface) hover:text-rose-600 dark:hover:text-rose-400 disabled:opacity-50 cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -329,12 +329,12 @@ export function ProgramsBatchesView({
               value={newBatch}
               onChange={(e) => setNewBatch(e.target.value)}
               placeholder="New section (e.g., Section D)"
-              className="flex-1 min-h-[44px] sm:min-h-0 rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-3 py-2 text-base sm:text-xs text-[var(--km-text)] placeholder:text-[var(--km-text-muted)] focus:border-[var(--km-primary)]"
+              className="flex-1 min-h-[44px] sm:min-h-0 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-2 text-base sm:text-xs text-(--km-text) placeholder:text-(--km-text-muted) focus:border-(--km-primary)"
             />
             <button
               type="submit"
               disabled={adding || !newBatch.trim()}
-              className="inline-flex min-h-[44px] sm:min-h-0 sm:h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--km-primary)] hover:bg-[var(--km-primary-hover)] disabled:opacity-50 px-4 text-xs font-semibold text-white cursor-pointer"
+              className="inline-flex min-h-[44px] sm:min-h-0 sm:h-9 items-center justify-center gap-1.5 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-50 px-4 text-xs font-semibold text-white cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Add</span>
@@ -355,12 +355,12 @@ export function ProgramsBatchesView({
                 <AlertTriangle className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-[var(--km-text)]">
+                <h3 className="text-base font-bold text-(--km-text)">
                   Remove Batch / Section?
                 </h3>
-                <p className="mt-1.5 text-xs text-[var(--km-text-muted)] leading-relaxed">
+                <p className="mt-1.5 text-xs text-(--km-text-muted) leading-relaxed">
                   Are you sure you want to remove{' '}
-                  <span className="font-bold text-[var(--km-text)]">{deleteTarget}</span> from the
+                  <span className="font-bold text-(--km-text)">{deleteTarget}</span> from the
                   active Batch / Section dropdowns?
                 </p>
               </div>
@@ -388,7 +388,7 @@ export function ProgramsBatchesView({
                 type="button"
                 disabled={busyBatch === deleteTarget}
                 onClick={() => setDeleteTarget(null)}
-                className="rounded-lg border border-[var(--km-border-strong)] px-3.5 py-2 text-xs font-semibold text-[var(--km-text)] hover:bg-[var(--km-surface-muted)] disabled:opacity-50 cursor-pointer"
+                className="rounded-lg border border-(--km-border-strong) px-3.5 py-2 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) disabled:opacity-50 cursor-pointer"
               >
                 Cancel
               </button>

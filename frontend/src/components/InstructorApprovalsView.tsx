@@ -246,7 +246,7 @@ export function InstructorApprovalsView({
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-lg font-bold tracking-tight text-[var(--km-text)]">
+          <h2 className="text-lg font-bold tracking-tight text-(--km-text)">
             Staff &amp; Approvals
           </h2>
           {pendingCount > 0 && (
@@ -259,7 +259,7 @@ export function InstructorApprovalsView({
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--km-primary)] hover:bg-[var(--km-primary-hover)] px-3.5 text-xs font-semibold text-white cursor-pointer self-start sm:self-auto shrink-0"
+          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-3.5 text-xs font-semibold text-white cursor-pointer self-start sm:self-auto shrink-0"
         >
           <UserPlus className="h-4 w-4" />
           <span>+ Add Admin</span>
@@ -287,7 +287,7 @@ export function InstructorApprovalsView({
 
       {/* Filters */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap rounded-lg border border-[var(--km-border)] bg-[var(--km-surface-muted)] p-0.5 self-start">
+        <div className="inline-flex flex-wrap rounded-lg border border-(--km-border) bg-(--km-surface-muted) p-0.5 self-start">
           {(
             [
               ['all', `All (${profiles.length})`],
@@ -303,8 +303,8 @@ export function InstructorApprovalsView({
               onClick={() => setStatusFilter(key)}
               className={`min-h-[44px] sm:min-h-0 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 statusFilter === key
-                  ? 'bg-[var(--km-surface)] text-[var(--km-text)] border border-[var(--km-border)] shadow-xs'
-                  : 'text-[var(--km-text-muted)] hover:text-[var(--km-text)] border border-transparent'
+                  ? 'bg-(--km-surface) text-(--km-text) border border-(--km-border) shadow-xs'
+                  : 'text-(--km-text-muted) hover:text-(--km-text) border border-transparent'
               }`}
             >
               {label}
@@ -313,30 +313,30 @@ export function InstructorApprovalsView({
         </div>
 
         <div className="relative sm:w-64">
-          <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--km-text-muted)]" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-(--km-text-muted)" />
           <input
             type="text"
             aria-label="Search staff account or program"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search name, email, or program…"
-            className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] pl-9 pr-3 py-1.5 text-base sm:text-xs text-[var(--km-text)] placeholder:text-[var(--km-text-muted)] focus:border-[var(--km-primary)]"
+            className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) pl-9 pr-3 py-1.5 text-base sm:text-xs text-(--km-text) placeholder:text-(--km-text-muted) focus:border-(--km-primary)"
           />
         </div>
       </div>
 
       {/* Staff & Approval Queue Table */}
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[var(--km-border-strong)] bg-[var(--km-surface)] p-8 text-center">
-          <UserCheck className="mx-auto h-6 w-6 text-[var(--km-text-muted)]" />
-          <p className="mt-2 text-xs font-semibold text-[var(--km-text)]">
+        <div className="rounded-xl border border-dashed border-(--km-border-strong) bg-(--km-surface) p-8 text-center">
+          <UserCheck className="mx-auto h-6 w-6 text-(--km-text-muted)" />
+          <p className="mt-2 text-xs font-semibold text-(--km-text)">
             No matching staff
           </p>
         </div>
       ) : (
-        <div className="rounded-xl border border-[var(--km-border)] bg-[var(--km-surface)] overflow-hidden">
+        <div className="rounded-xl border border-(--km-border) bg-(--km-surface) overflow-hidden">
           {/* Mobile Card List */}
-          <div className="md:hidden divide-y divide-[var(--km-border)]">
+          <div className="md:hidden divide-y divide-(--km-border)">
             {filtered.map((account) => {
               const isBusy = busyId === account.id;
               const isAdminAccount = account.role === 'admin';
@@ -353,26 +353,26 @@ export function InstructorApprovalsView({
                   key={account.id}
                   onClick={isAdminAccount ? undefined : () => setDrawerInstructor(account)}
                   className={`p-3.5 space-y-3 ${
-                    isAdminAccount ? '' : 'active:bg-[var(--km-surface-muted)]/60 cursor-pointer'
+                    isAdminAccount ? '' : 'active:bg-(--km-surface-muted)/60 cursor-pointer'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <p className="font-semibold text-sm text-[var(--km-text)] truncate">
+                        <p className="font-semibold text-sm text-(--km-text) truncate">
                           {account.full_name}
                         </p>
                         <span
                           className={`rounded border px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold uppercase ${
                             isAdminAccount
-                              ? 'border-orange-200 bg-orange-50 text-[var(--km-primary)] dark:border-orange-900/60 dark:bg-orange-950/50 dark:text-orange-300'
-                              : 'border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] text-[var(--km-text-muted)]'
+                              ? 'border-orange-200 bg-orange-50 text-(--km-primary) dark:border-orange-900/60 dark:bg-orange-950/50 dark:text-orange-300'
+                              : 'border-(--km-border-strong) bg-(--km-surface-muted) text-(--km-text-muted)'
                           }`}
                         >
                           {account.id === primaryAdminId ? 'PRIMARY ADMIN' : account.role}
                         </span>
                       </div>
-                      <p className="font-mono-tabular text-[11px] text-[var(--km-text-muted)] mt-0.5 truncate">
+                      <p className="font-mono-tabular text-[11px] text-(--km-text-muted) mt-0.5 truncate">
                         {account.email}
                       </p>
                     </div>
@@ -389,7 +389,7 @@ export function InstructorApprovalsView({
                       {account.assigned_courses.map((c) => (
                         <span
                           key={c}
-                          className="rounded border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-[var(--km-text)]"
+                          className="rounded border border-(--km-border-strong) bg-(--km-surface-muted) px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-(--km-text)"
                         >
                           {c}
                         </span>
@@ -433,7 +433,7 @@ export function InstructorApprovalsView({
                         onClick={() =>
                           setEditingCoursesId(isEditingCourses ? null : account.id)
                         }
-                        className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1 rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] px-3 text-xs font-semibold text-[var(--km-text)] cursor-pointer"
+                        className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 text-xs font-semibold text-(--km-text) cursor-pointer"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                         <span>{isEditingCourses ? 'Done' : 'Courses'}</span>
@@ -448,7 +448,7 @@ export function InstructorApprovalsView({
                           setShowResetPassword(false);
                         }}
                         aria-label={`Reset password for ${account.full_name}`}
-                        className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] text-[var(--km-text)] cursor-pointer"
+                        className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-(--km-border-strong) bg-(--km-surface) text-(--km-text) cursor-pointer"
                       >
                         <KeyRound className="h-4 w-4" />
                       </button>
@@ -479,8 +479,8 @@ export function InstructorApprovalsView({
                             onClick={() => void handleToggleCourse(account, prog.code)}
                             className={`min-h-[36px] rounded-md border px-2.5 py-1 font-mono-tabular text-[11px] font-bold cursor-pointer ${
                               assigned
-                                ? 'border-[var(--km-primary)] bg-[var(--km-primary)] text-white'
-                                : 'border-[var(--km-border-strong)] bg-[var(--km-surface)] text-[var(--km-text-muted)]'
+                                ? 'border-(--km-primary) bg-(--km-primary) text-white'
+                                : 'border-(--km-border-strong) bg-(--km-surface) text-(--km-text-muted)'
                             }`}
                           >
                             {prog.code}
@@ -497,7 +497,7 @@ export function InstructorApprovalsView({
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[var(--km-border)] bg-[var(--km-surface-muted)] text-[11px] font-semibold uppercase tracking-wide text-[var(--km-text-muted)]">
+                <tr className="border-b border-(--km-border) bg-(--km-surface-muted) text-[11px] font-semibold uppercase tracking-wide text-(--km-text-muted)">
                   <th className="px-4 py-2.5">Staff Member</th>
                   <th className="px-3 py-2.5">Scope / Courses</th>
                   <th className="px-3 py-2.5">Created</th>
@@ -505,7 +505,7 @@ export function InstructorApprovalsView({
                   <th className="px-4 py-2.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--km-border)]">
+              <tbody className="divide-y divide-(--km-border)">
                 {filtered.map((account) => {
                   const isBusy = busyId === account.id;
                   const isAdminAccount = account.role === 'admin';
@@ -525,34 +525,34 @@ export function InstructorApprovalsView({
                         }
                         className={
                           isAdminAccount
-                            ? 'hover:bg-[var(--km-surface-muted)]/50 transition-colors'
-                            : 'hover:bg-slate-50 dark:hover:bg-[var(--km-surface-muted)]/60 cursor-pointer transition-colors'
+                            ? 'hover:bg-(--km-surface-muted)/50 transition-colors'
+                            : 'hover:bg-slate-50 dark:hover:bg-(--km-surface-muted)/60 cursor-pointer transition-colors'
                         }
                       >
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2">
-                            <p className="font-semibold text-[var(--km-text)]">
+                            <p className="font-semibold text-(--km-text)">
                               {account.full_name}
                             </p>
                             <span
                               className={`rounded border px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold uppercase ${
                                 isAdminAccount
-                                  ? 'border-orange-200 bg-orange-50 text-[var(--km-primary)] dark:border-orange-900/60 dark:bg-orange-950/50 dark:text-orange-300'
-                                  : 'border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] text-[var(--km-text-muted)]'
+                                  ? 'border-orange-200 bg-orange-50 text-(--km-primary) dark:border-orange-900/60 dark:bg-orange-950/50 dark:text-orange-300'
+                                  : 'border-(--km-border-strong) bg-(--km-surface-muted) text-(--km-text-muted)'
                               }`}
                             >
                               {account.id === primaryAdminId ? 'PRIMARY ADMIN' : account.role}
                             </span>
                           </div>
-                          <p className="font-mono-tabular text-[11px] text-[var(--km-text-muted)] mt-0.5">
+                          <p className="font-mono-tabular text-[11px] text-(--km-text-muted) mt-0.5">
                             {account.email}
                           </p>
                         </td>
 
                         <td className="px-3 py-3">
                           {isAdminAccount ? (
-                            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--km-text-muted)]">
-                              <ShieldCheck className="h-3.5 w-3.5 text-[var(--km-primary)]" />
+                            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-(--km-text-muted)">
+                              <ShieldCheck className="h-3.5 w-3.5 text-(--km-primary)" />
                               All Programs
                             </span>
                           ) : (
@@ -562,13 +562,13 @@ export function InstructorApprovalsView({
                                   <span
                                     key={code}
                                     title={PROGRAM_MAP[code]?.name}
-                                    className="rounded border border-[var(--km-border-strong)] bg-[var(--km-surface-muted)] px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-[var(--km-text)]"
+                                    className="rounded border border-(--km-border-strong) bg-(--km-surface-muted) px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-(--km-text)"
                                   >
                                     {code}
                                   </span>
                                 ))
                               ) : (
-                                <span className="text-[11px] text-[var(--km-text-muted)]">
+                                <span className="text-[11px] text-(--km-text-muted)">
                                   None
                                 </span>
                               )}
@@ -576,7 +576,7 @@ export function InstructorApprovalsView({
                           )}
                         </td>
 
-                        <td className="px-3 py-3 whitespace-nowrap font-mono-tabular text-[11px] text-[var(--km-text-muted)]">
+                        <td className="px-3 py-3 whitespace-nowrap font-mono-tabular text-[11px] text-(--km-text-muted)">
                           {formatManilaDateTime(account.created_at)}
                         </td>
 
@@ -604,7 +604,7 @@ export function InstructorApprovalsView({
                         >
                           {isAdminAccount ? (
                             account.id === primaryAdminId ? (
-                              <div className="text-right text-[11px] font-semibold text-[var(--km-text-muted)]">
+                              <div className="text-right text-[11px] font-semibold text-(--km-text-muted)">
                                 Protected
                               </div>
                             ) : isPrimaryAdmin ? (
@@ -622,7 +622,7 @@ export function InstructorApprovalsView({
                                 </button>
                               </div>
                             ) : (
-                              <div className="text-right text-[11px] text-[var(--km-text-muted)]">
+                              <div className="text-right text-[11px] text-(--km-text-muted)">
                                 Protected
                               </div>
                             )
@@ -692,8 +692,8 @@ export function InstructorApprovalsView({
                                 }}
                                 className={`inline-flex h-8 items-center gap-1 rounded-md border px-2.5 text-[11px] font-semibold cursor-pointer ${
                                   isEditingCourses
-                                    ? 'border-[var(--km-primary)] bg-orange-50 dark:bg-orange-950/40 text-[var(--km-primary)]'
-                                    : 'border-[var(--km-border-strong)] bg-[var(--km-surface)] text-[var(--km-text)] hover:bg-[var(--km-surface-muted)]'
+                                    ? 'border-(--km-primary) bg-orange-50 dark:bg-orange-950/40 text-(--km-primary)'
+                                    : 'border-(--km-border-strong) bg-(--km-surface) text-(--km-text) hover:bg-(--km-surface-muted)'
                                 }`}
                               >
                                 {isEditingCourses ? (
@@ -716,7 +716,7 @@ export function InstructorApprovalsView({
                                 }}
                                 aria-label={`Reset password for ${account.full_name}`}
                                 title="Reset Password"
-                                className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-md border border-[var(--km-border-strong)] bg-[var(--km-surface)] text-[var(--km-text)] hover:bg-[var(--km-surface-muted)] disabled:opacity-50 cursor-pointer"
+                                className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-md border border-(--km-border-strong) bg-(--km-surface) text-(--km-text) hover:bg-(--km-surface-muted) disabled:opacity-50 cursor-pointer"
                               >
                                 <KeyRound className="h-3.5 w-3.5" />
                               </button>
@@ -740,10 +740,10 @@ export function InstructorApprovalsView({
                       </tr>
 
                       {!isAdminAccount && isEditingCourses && (
-                        <tr className="bg-[var(--km-surface-muted)]/60">
+                        <tr className="bg-(--km-surface-muted)/60">
                           <td colSpan={5} className="px-4 py-3">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                              <span className="text-[11px] font-semibold text-[var(--km-text-muted)]">
+                              <span className="text-[11px] font-semibold text-(--km-text-muted)">
                                 Assigned courses:
                               </span>
                               <div className="flex flex-wrap gap-1.5">
@@ -758,8 +758,8 @@ export function InstructorApprovalsView({
                                       title={prog.name}
                                       className={`rounded-md border px-2.5 py-1 font-mono-tabular text-[11px] font-bold transition-colors cursor-pointer ${
                                         assigned
-                                          ? 'border-[var(--km-primary)] bg-[var(--km-primary)] text-white'
-                                          : 'border-[var(--km-border-strong)] bg-[var(--km-surface)] text-[var(--km-text-muted)] hover:border-[var(--km-primary)] hover:text-[var(--km-text)]'
+                                          ? 'border-(--km-primary) bg-(--km-primary) text-white'
+                                          : 'border-(--km-border-strong) bg-(--km-surface) text-(--km-text-muted) hover:border-(--km-primary) hover:text-(--km-text)'
                                       }`}
                                     >
                                       {prog.code}
@@ -789,8 +789,8 @@ export function InstructorApprovalsView({
           maxWidthClass="max-w-md"
           className="overflow-hidden"
         >
-          <div className="flex items-center justify-between border-b border-[var(--km-border)] px-5 py-4">
-            <h3 className="text-base font-bold text-[var(--km-text)]">
+          <div className="flex items-center justify-between border-b border-(--km-border) px-5 py-4">
+            <h3 className="text-base font-bold text-(--km-text)">
               Add Admin
             </h3>
             <button
@@ -798,7 +798,7 @@ export function InstructorApprovalsView({
               disabled={creatingAdmin}
               onClick={() => setCreateOpen(false)}
               aria-label="Close modal"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--km-text-muted)] hover:bg-[var(--km-surface-muted)] cursor-pointer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-(--km-text-muted) hover:bg-(--km-surface-muted) cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -818,7 +818,7 @@ export function InstructorApprovalsView({
             <div>
               <label
                 htmlFor="admin-create-name"
-                className="block text-xs font-semibold uppercase tracking-wide text-[var(--km-text-muted)] mb-1.5"
+                className="block text-xs font-semibold uppercase tracking-wide text-(--km-text-muted) mb-1.5"
               >
                 Full Name *
               </label>
@@ -831,7 +831,7 @@ export function InstructorApprovalsView({
                   value={adminFullName}
                   onChange={(e) => setAdminFullName(e.target.value)}
                   placeholder="e.g., Maria Clara Santos"
-                  className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] pl-10 pr-3 py-2 text-base sm:text-sm text-[var(--km-text)] placeholder-slate-500 dark:placeholder-slate-400 focus:border-[var(--km-primary)]"
+                  className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) pl-10 pr-3 py-2 text-base sm:text-sm text-(--km-text) placeholder-slate-500 dark:placeholder-slate-400 focus:border-(--km-primary)"
                 />
               </div>
             </div>
@@ -839,7 +839,7 @@ export function InstructorApprovalsView({
             <div>
               <label
                 htmlFor="admin-create-email"
-                className="block text-xs font-semibold uppercase tracking-wide text-[var(--km-text-muted)] mb-1.5"
+                className="block text-xs font-semibold uppercase tracking-wide text-(--km-text-muted) mb-1.5"
               >
                 Staff Email *
               </label>
@@ -853,7 +853,7 @@ export function InstructorApprovalsView({
                   value={adminEmail}
                   onChange={(e) => setAdminEmail(e.target.value)}
                   placeholder="namekm100@gmail.com"
-                  className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] pl-10 pr-3 py-2 text-base sm:text-sm text-[var(--km-text)] placeholder-slate-500 dark:placeholder-slate-400 focus:border-[var(--km-primary)]"
+                  className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) pl-10 pr-3 py-2 text-base sm:text-sm text-(--km-text) placeholder-slate-500 dark:placeholder-slate-400 focus:border-(--km-primary)"
                 />
               </div>
             </div>
@@ -861,7 +861,7 @@ export function InstructorApprovalsView({
             <div>
               <label
                 htmlFor="admin-create-password"
-                className="block text-xs font-semibold uppercase tracking-wide text-[var(--km-text-muted)] mb-1.5"
+                className="block text-xs font-semibold uppercase tracking-wide text-(--km-text-muted) mb-1.5"
               >
                 Temporary Password *
               </label>
@@ -876,32 +876,32 @@ export function InstructorApprovalsView({
                   value={adminPassword}
                   onChange={(e) => setAdminPassword(e.target.value)}
                   placeholder="Min. 6 characters"
-                  className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] pl-10 pr-10 py-2 text-base sm:text-sm text-[var(--km-text)] placeholder-slate-500 dark:placeholder-slate-400 focus:border-[var(--km-primary)]"
+                  className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) pl-10 pr-10 py-2 text-base sm:text-sm text-(--km-text) placeholder-slate-500 dark:placeholder-slate-400 focus:border-(--km-primary)"
                 />
                 <button
                   type="button"
                   onClick={() => setShowAdminPassword((prev) => !prev)}
                   aria-label={showAdminPassword ? 'Hide temporary password' : 'Show temporary password'}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 sm:h-7 sm:w-7 items-center justify-center rounded-md text-[var(--km-text-muted)] hover:text-[var(--km-text)] cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 sm:h-7 sm:w-7 items-center justify-center rounded-md text-(--km-text-muted) hover:text-(--km-text) cursor-pointer"
                 >
                   {showAdminPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 border-t border-[var(--km-border)] pt-4">
+            <div className="flex items-center justify-end gap-2 border-t border-(--km-border) pt-4">
               <button
                 type="button"
                 disabled={creatingAdmin}
                 onClick={() => setCreateOpen(false)}
-                className="rounded-lg border border-[var(--km-border-strong)] px-3.5 py-2 text-xs font-semibold text-[var(--km-text)] hover:bg-[var(--km-surface-muted)] cursor-pointer"
+                className="rounded-lg border border-(--km-border-strong) px-3.5 py-2 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={creatingAdmin}
-                className="rounded-lg bg-[var(--km-primary)] hover:bg-[var(--km-primary-hover)] disabled:opacity-60 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
+                className="rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-60 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
               >
                 {creatingAdmin ? 'Creating…' : 'Create Admin Account'}
               </button>
@@ -921,14 +921,14 @@ export function InstructorApprovalsView({
           disabled={deleting}
           className="p-5"
         >
-          <h3 className="text-base font-bold text-[var(--km-text)]">
+          <h3 className="text-base font-bold text-(--km-text)">
             {deleteTarget.role === 'admin'
               ? 'Delete Admin Account?'
               : 'Delete Instructor Account?'}
           </h3>
-          <p className="mt-2 text-xs text-[var(--km-text-muted)] leading-relaxed">
+          <p className="mt-2 text-xs text-(--km-text-muted) leading-relaxed">
             You are about to permanently delete{' '}
-            <span className="font-bold text-[var(--km-text)]">
+            <span className="font-bold text-(--km-text)">
               {deleteTarget.full_name} ({deleteTarget.email})
             </span>
             .{' '}
@@ -941,7 +941,7 @@ export function InstructorApprovalsView({
               type="button"
               disabled={deleting}
               onClick={() => setDeleteTarget(null)}
-              className="rounded-lg border border-[var(--km-border-strong)] px-3.5 py-2 text-xs font-semibold text-[var(--km-text)] hover:bg-[var(--km-surface-muted)] cursor-pointer"
+              className="rounded-lg border border-(--km-border-strong) px-3.5 py-2 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
             >
               Cancel
             </button>
@@ -964,12 +964,12 @@ export function InstructorApprovalsView({
           disabled={resettingPassword}
           className="p-5"
         >
-          <h3 className="text-base font-bold text-[var(--km-text)]">
+          <h3 className="text-base font-bold text-(--km-text)">
             Reset Staff Password
           </h3>
-          <p className="mt-1 text-xs text-[var(--km-text-muted)]">
+          <p className="mt-1 text-xs text-(--km-text-muted)">
             Set a new temporary password for{' '}
-            <span className="font-bold text-[var(--km-text)]">
+            <span className="font-bold text-(--km-text)">
               {resetTarget.full_name} ({resetTarget.email})
             </span>
             . Active sessions for this user will be signed out.
@@ -998,11 +998,11 @@ export function InstructorApprovalsView({
             }}
           >
             <div>
-              <label htmlFor="reset-temp-password" className="block text-xs font-semibold text-[var(--km-text)] mb-1">
+              <label htmlFor="reset-temp-password" className="block text-xs font-semibold text-(--km-text) mb-1">
                 New Temporary Password
               </label>
               <div className="relative">
-                <Lock className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--km-text-muted)]" />
+                <Lock className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-(--km-text-muted)" />
                 <input
                   id="reset-temp-password"
                   type={showResetPassword ? 'text' : 'password'}
@@ -1011,12 +1011,12 @@ export function InstructorApprovalsView({
                   value={resetPasswordValue}
                   onChange={(e) => setResetPasswordValue(e.target.value)}
                   placeholder="At least 6 characters"
-                  className="w-full rounded-lg border border-[var(--km-border-strong)] bg-[var(--km-surface)] pl-9 pr-10 py-2 text-xs text-[var(--km-text)]"
+                  className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) pl-9 pr-10 py-2 text-xs text-(--km-text)"
                 />
                 <button
                   type="button"
                   onClick={() => setShowResetPassword((v) => !v)}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--km-text-muted)] hover:text-[var(--km-text)] cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-(--km-text-muted) hover:text-(--km-text) cursor-pointer"
                   aria-label={showResetPassword ? 'Hide password' : 'Show password'}
                 >
                   {showResetPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -1036,14 +1036,14 @@ export function InstructorApprovalsView({
                 type="button"
                 disabled={resettingPassword}
                 onClick={() => setResetTarget(null)}
-                className="rounded-lg border border-[var(--km-border-strong)] px-3.5 py-2 text-xs font-semibold text-[var(--km-text)] hover:bg-[var(--km-surface-muted)] cursor-pointer"
+                className="rounded-lg border border-(--km-border-strong) px-3.5 py-2 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={resettingPassword}
-                className="rounded-lg bg-[var(--km-primary)] hover:bg-[var(--km-primary-hover)] disabled:opacity-60 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
+                className="rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-60 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
               >
                 {resettingPassword ? 'Resetting…' : 'Reset Password'}
               </button>
