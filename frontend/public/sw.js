@@ -1,4 +1,4 @@
-const CACHE_NAME = 'km100-student-qr-v3';
+const CACHE_NAME = 'km100-student-qr-v4';
 const APP_SHELL = [
   '/',
   '/index.html',

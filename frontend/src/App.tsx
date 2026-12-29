@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import { InstallAppPrompt } from './components/InstallAppPrompt';
 import { LoginView } from './components/LoginView';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ThemeProvider } from './contexts/ThemeContext';
@@ -64,6 +65,7 @@ export function App() {
     <ThemeProvider>
       <AuthProvider>
         <AppGate />
+        <InstallAppPrompt />
       </AuthProvider>
     </ThemeProvider>
   );
