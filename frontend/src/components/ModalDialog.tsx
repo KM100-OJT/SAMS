@@ -76,7 +76,7 @@ export function ModalDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={ariaLabel}
@@ -89,8 +89,12 @@ export function ModalDialog({
       <div
         ref={containerRef}
         tabIndex={-1}
-        className={`w-full ${maxWidthClass} rounded-xl border border-(--km-border-strong) bg-(--km-surface) shadow-xl focus:outline-none ${className}`}
+        className={`w-full ${maxWidthClass} max-h-[92dvh] rounded-t-2xl sm:rounded-xl border border-b-0 sm:border-b border-(--km-border-strong) bg-(--km-surface) pb-[env(safe-area-inset-bottom)] sm:pb-0 shadow-xl focus:outline-none ${className}`}
       >
+        <div
+          aria-hidden="true"
+          className="sm:hidden mx-auto mt-2.5 mb-0.5 h-1 w-10 rounded-full bg-(--km-border-strong)"
+        />
         {children}
       </div>
     </div>

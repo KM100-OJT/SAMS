@@ -646,12 +646,12 @@ export function QrScannerPanel({
               onBlur={() => setNfcFocused(false)}
               onChange={(e) => setNfcValue(e.target.value)}
               placeholder="Waiting for NFC card tap…"
-              className="w-full h-10 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 text-center text-base sm:text-xs font-mono-tabular uppercase text-(--km-text) placeholder:normal-case placeholder:font-sans placeholder:text-(--km-text-muted) focus:border-(--km-primary)"
+              className="w-full h-11 sm:h-10 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 text-center text-base sm:text-xs font-mono-tabular uppercase text-(--km-text) placeholder:normal-case placeholder:font-sans placeholder:text-(--km-text-muted) focus:border-(--km-primary)"
             />
             <button
               type="submit"
               disabled={disabled || submittingNfc || !nfcValue.trim()}
-              className="h-10 shrink-0 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-50 px-3.5 text-xs font-semibold text-white cursor-pointer"
+              className="h-11 sm:h-10 shrink-0 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-50 px-4 text-xs font-semibold text-white cursor-pointer"
             >
               Tap In
             </button>
@@ -693,7 +693,7 @@ export function QrScannerPanel({
                 type="button"
                 disabled={startingCamera}
                 onClick={() => void startCamera()}
-                className="inline-flex items-center gap-2 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-60 px-4 py-2 text-xs font-bold text-white shadow-sm cursor-pointer"
+                className="inline-flex min-h-11 sm:min-h-0 items-center gap-2 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-60 px-4 py-2 text-xs font-bold text-white shadow-sm cursor-pointer"
               >
                 <Camera className="h-4 w-4" />
                 <span>{startingCamera ? 'Starting Camera…' : 'Start Live QR Camera'}</span>
@@ -706,7 +706,7 @@ export function QrScannerPanel({
           <button
             type="button"
             onClick={stopCamera}
-            className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-slate-900/85 hover:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white border border-white/15 cursor-pointer"
+            className="absolute bottom-3 right-3 inline-flex min-h-10 sm:min-h-0 items-center gap-1.5 rounded-lg bg-slate-900/85 hover:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white border border-white/15 cursor-pointer"
           >
             <CameraOff className="h-3.5 w-3.5" />
             <span>Stop Camera</span>
@@ -790,14 +790,14 @@ export function QrScannerPanel({
           <button
             type="submit"
             disabled={disabled || submittingManual || !manualCode.trim()}
-            className="h-10 shrink-0 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-50 px-4 text-xs font-semibold text-white cursor-pointer whitespace-nowrap"
+            className="h-11 sm:h-10 shrink-0 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-50 px-4 text-xs font-semibold text-white cursor-pointer whitespace-nowrap"
           >
             Check In
           </button>
         </form>
 
         <label
-          className={`flex w-full h-10 items-center justify-center gap-2 rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted) px-3 text-xs font-semibold text-(--km-text) hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors ${
+          className={`flex w-full h-11 sm:h-10 items-center justify-center gap-2 rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted) px-3 text-xs font-semibold text-(--km-text) hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors ${
             disabled ? 'opacity-50 pointer-events-none' : 'cursor-pointer'
           }`}
         >

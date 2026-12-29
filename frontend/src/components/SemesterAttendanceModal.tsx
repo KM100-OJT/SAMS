@@ -350,33 +350,34 @@ export function SemesterAttendanceModal({
       className="max-h-[92vh] flex flex-col overflow-hidden"
     >
       {/* Modal Header */}
-      <div className="flex items-center justify-between gap-3 border-b border-(--km-border) px-5 py-4 shrink-0">
-        <div className="flex items-center gap-2.5 min-w-0">
+      <div className="flex items-center justify-between gap-2.5 border-b border-(--km-border) px-4 py-3 sm:px-5 sm:py-4 shrink-0">
+        <div className="flex items-center gap-2 min-w-0">
           <CalendarDays className="h-5 w-5 text-(--km-primary) shrink-0" />
           <div className="min-w-0">
-            <h2 className="text-base font-bold tracking-tight text-(--km-text) truncate">
+            <h2 className="text-sm sm:text-base font-bold tracking-tight text-(--km-text) truncate">
               Full Semester Attendance
             </h2>
-            <p className="text-xs text-(--km-text-muted) truncate">{scopeLabel}</p>
+            <p className="text-[11px] sm:text-xs text-(--km-text-muted) truncate">{scopeLabel}</p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             disabled={subjectGroups.length === 0}
             onClick={handleExportCsv}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) disabled:opacity-50 cursor-pointer"
+            className="inline-flex min-h-10 sm:min-h-0 sm:h-9 items-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-2.5 sm:px-3 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) disabled:opacity-50 cursor-pointer"
           >
             <Download className="h-3.5 w-3.5 text-(--km-primary)" />
-            <span>Export Month CSV</span>
+            <span className="hidden sm:inline">Export Month CSV</span>
+            <span className="sm:hidden">CSV</span>
           </button>
 
           <button
             type="button"
             onClick={onClose}
             aria-label="Close semester report"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-(--km-text-muted) hover:bg-(--km-surface-muted) cursor-pointer"
+            className="inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-lg text-(--km-text-muted) hover:bg-(--km-surface-muted) cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -384,7 +385,7 @@ export function SemesterAttendanceModal({
       </div>
 
       {/* Controls & Filters */}
-      <div className="border-b border-(--km-border) bg-(--km-surface-muted)/40 px-5 py-3.5 space-y-3 shrink-0">
+      <div className="border-b border-(--km-border) bg-(--km-surface-muted)/40 px-4 py-3 sm:px-5 sm:py-3.5 space-y-2.5 sm:space-y-3 shrink-0">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label
@@ -442,7 +443,7 @@ export function SemesterAttendanceModal({
 
         {/* Month Navigation Tabs */}
         <div
-          className="flex flex-wrap items-center gap-1.5"
+          className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 pb-0.5 sm:pb-0"
           role="tablist"
           aria-label="Semester Months"
         >
@@ -456,7 +457,7 @@ export function SemesterAttendanceModal({
                 setActiveMonth(m.key);
                 setExpandedSubjects({});
               }}
-              className={`rounded-md border px-3 py-1.5 font-mono-tabular text-xs font-semibold transition-colors cursor-pointer ${
+              className={`shrink-0 min-h-10 sm:min-h-0 rounded-md border px-3 py-1.5 font-mono-tabular text-xs font-semibold transition-colors cursor-pointer ${
                 activeMonth === m.key
                   ? 'border-(--km-primary) bg-(--km-primary) text-white'
                   : 'border-(--km-border-strong) bg-(--km-surface) text-(--km-text-muted) hover:text-(--km-text)'
@@ -473,19 +474,19 @@ export function SemesterAttendanceModal({
               setActiveMonth('ALL');
               setExpandedSubjects({});
             }}
-            className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`shrink-0 min-h-10 sm:min-h-0 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
               activeMonth === 'ALL'
                 ? 'border-(--km-primary) bg-(--km-primary) text-white'
                 : 'border-(--km-border-strong) bg-(--km-surface) text-(--km-text-muted) hover:text-(--km-text)'
             }`}
           >
-            All Months Overview
+            All Months
           </button>
         </div>
       </div>
 
       {/* Body */}
-      <div className="flex-1 overflow-y-auto p-5 space-y-4">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
         {error && (
           <div
             role="alert"
@@ -536,7 +537,114 @@ export function SemesterAttendanceModal({
           </div>
         ) : (
           <div className="rounded-lg border border-(--km-border) bg-(--km-surface) overflow-hidden">
-            <div className="overflow-x-auto">
+            {/* Mobile Expandable Subject Cards */}
+            <div className="md:hidden divide-y divide-(--km-border)">
+              {subjectGroups.map((group) => {
+                const isExpanded = Boolean(expandedSubjects[group.key]);
+                const rateTone =
+                  group.attendanceRate >= 85
+                    ? 'text-emerald-700 dark:text-emerald-400'
+                    : group.attendanceRate >= 70
+                    ? 'text-amber-700 dark:text-amber-400'
+                    : 'text-rose-700 dark:text-rose-400';
+
+                return (
+                  <div key={group.key}>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedSubjects((prev) => ({
+                          ...prev,
+                          [group.key]: !prev[group.key],
+                        }))
+                      }
+                      aria-expanded={isExpanded}
+                      className="w-full text-left p-3.5 space-y-2 active:bg-(--km-surface-muted)/60 cursor-pointer"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-start gap-2 min-w-0">
+                          {isExpanded ? (
+                            <ChevronDown className="h-4 w-4 mt-0.5 text-(--km-text-muted) shrink-0" />
+                          ) : (
+                            <ChevronRight className="h-4 w-4 mt-0.5 text-(--km-text-muted) shrink-0" />
+                          )}
+                          <div className="min-w-0">
+                            <span className="inline-block rounded border border-(--km-border-strong) bg-(--km-surface-muted) px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-(--km-text)">
+                              {group.subjectCode}
+                            </span>
+                            <p className="mt-1 text-xs font-semibold text-(--km-text) leading-snug">
+                              {group.subjectName}
+                            </p>
+                          </div>
+                        </div>
+                        <span className={`shrink-0 font-mono-tabular text-sm font-bold ${rateTone}`}>
+                          {group.attendanceRate}%
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 pl-6 font-mono-tabular text-[11px] text-(--km-text-muted)">
+                        <span>
+                          {group.meetings} mtgs · P:{group.present} L:{group.late} A:{group.absent} E:{group.excused}
+                        </span>
+                        <span className="font-semibold text-(--km-text)">
+                          {formatTrainingHours(group.minutes)}
+                        </span>
+                      </div>
+                    </button>
+
+                    {isExpanded && (
+                      <div className="border-t border-(--km-border) bg-(--km-surface-muted)/40 px-3.5 py-2.5 space-y-2">
+                        {group.entries.map(({ id, session, record, studentName, studentCode }) => {
+                          const statusClass =
+                            record.status === 'Present'
+                              ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                              : record.status === 'Late'
+                              ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                              : record.status === 'Excused'
+                              ? 'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300'
+                              : 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300';
+
+                          return (
+                            <div
+                              key={id}
+                              className="rounded-lg border border-(--km-border) bg-(--km-surface) p-2.5 text-[11px] space-y-1"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-mono-tabular font-semibold text-(--km-text)">
+                                  {formatSessionDateLabel(session.session_date)}
+                                </span>
+                                <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${statusClass}`}>
+                                  {record.status}
+                                </span>
+                              </div>
+                              {selectedStudentId === 'ALL' && (
+                                <p className="text-(--km-text) font-medium">
+                                  {studentName}{' '}
+                                  <span className="font-mono-tabular text-[10px] text-(--km-text-muted)">
+                                    ({studentCode})
+                                  </span>
+                                </p>
+                              )}
+                              <div className="flex flex-wrap items-center justify-between gap-2 text-(--km-text-muted)">
+                                <span className="font-mono-tabular">
+                                  {formatScheduleRange(session.start_time, session.end_time)}
+                                </span>
+                                <span className="font-mono-tabular">
+                                  {record.scanned_at ? formatManilaTime(record.scanned_at) : '—'}
+                                </span>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-(--km-border) bg-(--km-surface-muted) text-[11px] font-semibold uppercase tracking-wide text-(--km-text-muted)">

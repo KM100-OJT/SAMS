@@ -124,7 +124,7 @@ export function StudentTodayDrawer({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative flex h-full w-full max-w-lg flex-col border-l border-(--km-border-strong) bg-(--km-surface)">
+      <div className="relative flex h-dvh w-full max-w-lg flex-col border-l border-(--km-border-strong) bg-(--km-surface) pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
         {/* Drawer Header */}
         <div className="border-b border-(--km-border) px-5 py-4 space-y-3">
           <div className="flex items-start justify-between gap-3">

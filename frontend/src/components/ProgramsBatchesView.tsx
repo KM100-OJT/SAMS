@@ -159,7 +159,50 @@ export function ProgramsBatchesView({
                 </span>
               </div>
 
-              <div className="overflow-x-auto">
+              {/* Mobile Card List */}
+              <div className="md:hidden divide-y divide-(--km-border)">
+                {trackPrograms.map((prog) => {
+                  const enrolled = students.filter((s) => s.program_code === prog.code);
+                  const active = enrolled.filter((s) => s.status === 'Active').length;
+                  const yearCounts = YEAR_LEVELS.map(
+                    (y) => enrolled.filter((s) => s.year_level === y).length
+                  );
+
+                  return (
+                    <div key={prog.code} className="p-3.5 space-y-2">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <span className="inline-block rounded border border-(--km-border-strong) bg-(--km-surface-muted) px-2 py-0.5 font-mono-tabular text-[11px] font-bold text-(--km-text)">
+                            {prog.code}
+                          </span>
+                          <p className="mt-1 text-xs font-semibold text-(--km-text) leading-snug">
+                            {prog.name}
+                          </p>
+                        </div>
+                        <div className="shrink-0 text-right font-mono-tabular">
+                          <span className="text-sm font-bold text-(--km-text)">{active}</span>
+                          <span className="text-xs text-(--km-text-muted)">
+                            /{enrolled.length}
+                          </span>
+                          <p className="text-[10px] text-(--km-text-muted)">active</p>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-1.5 rounded-lg border border-(--km-border) bg-(--km-surface-muted)/50 p-1.5 text-center font-mono-tabular text-[11px]">
+                        {yearCounts.map((cnt, idx) => (
+                          <div key={YEAR_LEVELS[idx]}>
+                            <span className="text-(--km-text-muted)">{idx + 1}Y: </span>
+                            <span className="font-bold text-(--km-text)">{cnt}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Table */}
+              <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="border-b border-(--km-border) text-[11px] font-semibold uppercase tracking-wide text-(--km-text-muted)">
@@ -257,7 +300,7 @@ export function ProgramsBatchesView({
                     }}
                     autoFocus
                     disabled={isBusy}
-                    className="w-28 bg-transparent text-xs font-semibold text-(--km-text)"
+                    className="w-32 bg-transparent text-base sm:text-xs font-semibold text-(--km-text)"
                   />
                   <button
                     type="submit"

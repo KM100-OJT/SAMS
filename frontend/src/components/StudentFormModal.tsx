@@ -93,23 +93,23 @@ export function StudentFormModal({
       onClose={onClose}
       disabled={saving}
       maxWidthClass="max-w-lg"
-      className="max-h-[92vh] overflow-y-auto"
+      className="flex flex-col overflow-hidden"
     >
-        <div className="flex items-center justify-between border-b border-(--km-border) px-5 py-4 sticky top-0 bg-(--km-surface) z-10">
-          <h2 className="text-base font-bold text-(--km-text)">
+        <div className="flex items-center justify-between border-b border-(--km-border) px-4 py-3.5 sm:px-5 sm:py-4 bg-(--km-surface) shrink-0">
+          <h2 className="text-base font-bold text-(--km-text) truncate">
             {initialStudent ? `Edit Student · ${initialStudent.student_code}` : 'Add Student'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close student form"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-(--km-text-muted) hover:bg-(--km-surface-muted) cursor-pointer"
+            className="inline-flex h-10 w-10 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg text-(--km-text-muted) hover:bg-(--km-surface-muted) cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-5 space-y-4">
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
           {error && (
             <div className="rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/40 px-3.5 py-2.5 text-xs text-rose-700 dark:text-rose-300">
               {error}
@@ -304,7 +304,8 @@ export function StudentFormModal({
               </label>
               <input
                 id="stu-contact"
-                type="text"
+                type="tel"
+                inputMode="tel"
                 value={contactNumber}
                 onChange={(e) => setContactNumber(e.target.value)}
                 placeholder="0917-000-0000"
@@ -330,18 +331,18 @@ export function StudentFormModal({
             />
           </div>
 
-          <div className="flex items-center justify-end gap-2 border-t border-(--km-border) pt-4">
+          <div className="grid grid-cols-2 sm:flex items-center justify-end gap-2 border-t border-(--km-border) pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-(--km-border-strong) px-4 py-2 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
+              className="min-h-11 sm:min-h-0 rounded-lg border border-(--km-border-strong) px-4 py-2 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-60 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
+              className="min-h-11 sm:min-h-0 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) disabled:opacity-60 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
             >
               {saving ? 'Saving…' : initialStudent ? 'Save Changes' : 'Register & Issue QR'}
             </button>

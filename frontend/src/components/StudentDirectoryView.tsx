@@ -94,7 +94,7 @@ export function StudentDirectoryView({
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             disabled={exporting || filtered.length === 0}
@@ -102,7 +102,7 @@ export function StudentDirectoryView({
               setExporting(true);
               void exportStudentsToXlsx(filtered).finally(() => setExporting(false));
             }}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3.5 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) disabled:opacity-50 cursor-pointer"
+            className="inline-flex min-h-11 sm:min-h-0 sm:h-9 flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3.5 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) disabled:opacity-50 cursor-pointer"
           >
             <FileSpreadsheet className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
             <span>{exporting ? 'Exporting…' : 'Export (.xlsx)'}</span>
@@ -115,7 +115,7 @@ export function StudentDirectoryView({
                 setEditingStudent(null);
                 setFormOpen(true);
               }}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-3.5 text-xs font-semibold text-white cursor-pointer"
+              className="inline-flex min-h-11 sm:min-h-0 sm:h-9 flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-3.5 text-xs font-semibold text-white cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>Add Student</span>
@@ -125,8 +125,8 @@ export function StudentDirectoryView({
       </div>
 
       {/* Filters Bar */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
-        <div className="relative lg:col-span-2">
+      <div className="grid grid-cols-2 lg:grid-cols-6 gap-2 sm:gap-2.5">
+        <div className="relative col-span-2 lg:col-span-2">
           <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-(--km-text-muted)" />
           <input
             type="text"

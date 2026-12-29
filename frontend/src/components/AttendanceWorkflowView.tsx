@@ -562,7 +562,7 @@ export function AttendanceWorkflowView({
           <button
             type="button"
             onClick={() => setShowNewSessionForm((v) => !v)}
-            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-3.5 text-xs font-semibold text-white cursor-pointer"
+            className="inline-flex min-h-11 sm:min-h-0 sm:h-9 w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-3.5 text-xs font-semibold text-white cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>{showNewSessionForm ? 'Close' : 'New Class'}</span>
@@ -1043,9 +1043,9 @@ export function AttendanceWorkflowView({
                   </div>
                 )}
 
-              <div className="rounded-xl border border-(--km-border) bg-(--km-surface) p-4 space-y-4">
+              <div className="rounded-xl border border-(--km-border) bg-(--km-surface) p-3 sm:p-4 space-y-4">
                 {/* Session Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-(--km-border) pb-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-(--km-border) pb-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <span
@@ -1082,7 +1082,7 @@ export function AttendanceWorkflowView({
                       roster
                     )
                   }
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted) px-3 text-xs font-semibold text-(--km-text) hover:bg-slate-200 dark:hover:bg-slate-700 self-start cursor-pointer"
+                  className="inline-flex min-h-10 sm:min-h-0 sm:h-8 w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface-muted) px-3 text-xs font-semibold text-(--km-text) hover:bg-slate-200 dark:hover:bg-slate-700 self-start cursor-pointer"
                 >
                   <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                   <span>Export (.xlsx)</span>
@@ -1124,14 +1124,14 @@ export function AttendanceWorkflowView({
                       placeholder="Search student name or ID…"
                       className="flex-1 min-h-10 sm:min-h-0 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-1.5 text-base sm:text-xs text-(--km-text) placeholder:text-(--km-text-muted) focus:border-(--km-primary)"
                     />
-                    <div className="flex flex-wrap gap-1">
+                    <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1 pb-0.5 sm:pb-0">
                       {(['ALL', 'Pending', 'Present', 'Late', 'Absent', 'Excused'] as const).map(
                         (st) => (
                           <button
                             key={st}
                             type="button"
                             onClick={() => setRollCallStatusFilter(st)}
-                            className={`min-h-9 sm:min-h-0 rounded-md px-2 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                            className={`shrink-0 min-h-10 sm:min-h-0 rounded-md px-2.5 sm:px-2 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
                               rollCallStatusFilter === st
                                 ? 'bg-(--km-primary) text-white'
                                 : 'border border-(--km-border) bg-(--km-surface-muted) text-(--km-text-muted) hover:text-(--km-text)'
@@ -1144,7 +1144,7 @@ export function AttendanceWorkflowView({
                     </div>
                   </div>
 
-                  <div className="rounded-lg border border-(--km-border) divide-y divide-(--km-border) max-h-130 overflow-y-auto">
+                  <div className="rounded-lg border border-(--km-border) divide-y divide-(--km-border) xl:max-h-130 xl:overflow-y-auto">
                     {filteredRoster.length === 0 ? (
                       <div className="p-6 text-center text-xs text-(--km-text-muted)">
                         No matching students
@@ -1255,7 +1255,7 @@ export function AttendanceWorkflowView({
                   {counters.pending > 0 ? `${counters.pending} pending` : 'All accounted for'}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
                   {!isLocked ? (
                     <>
                       {counters.pending > 0 && (
@@ -1263,7 +1263,7 @@ export function AttendanceWorkflowView({
                           type="button"
                           disabled={finalizing}
                           onClick={() => void handleFinalizeSession(true)}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 px-3.5 py-2 text-xs font-bold text-white cursor-pointer"
+                          className="inline-flex min-h-11 sm:min-h-0 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 px-3.5 py-2 text-xs font-bold text-white cursor-pointer"
                         >
                           <ClipboardCheck className="h-4 w-4" />
                           <span>Finalize &amp; Mark Absent</span>
@@ -1273,7 +1273,7 @@ export function AttendanceWorkflowView({
                         type="button"
                         disabled={finalizing}
                         onClick={() => void handleFinalizeSession(false)}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#2e2e30] dark:bg-(--km-primary) hover:bg-[#3b3b3d] dark:hover:bg-(--km-primary-hover) disabled:opacity-60 px-3.5 py-2 text-xs font-bold text-white cursor-pointer"
+                        className="inline-flex min-h-11 sm:min-h-0 items-center justify-center gap-1.5 rounded-lg bg-[#2e2e30] dark:bg-(--km-primary) hover:bg-[#3b3b3d] dark:hover:bg-(--km-primary-hover) disabled:opacity-60 px-3.5 py-2 text-xs font-bold text-white cursor-pointer"
                       >
                         <CheckCircle2 className="h-4 w-4" />
                         <span>Finalize</span>
@@ -1285,7 +1285,7 @@ export function AttendanceWorkflowView({
                         type="button"
                         disabled={finalizing}
                         onClick={() => void onFinalizeOrReopen(activeSession, 'open', [])}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 px-3.5 py-2 text-xs font-bold text-amber-800 dark:text-amber-300 hover:bg-amber-100 cursor-pointer"
+                        className="inline-flex min-h-11 sm:min-h-0 items-center justify-center gap-1.5 rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 px-3.5 py-2 text-xs font-bold text-amber-800 dark:text-amber-300 hover:bg-amber-100 cursor-pointer"
                       >
                         <Unlock className="h-4 w-4" />
                         <span>Reopen</span>

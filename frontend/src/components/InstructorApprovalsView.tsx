@@ -259,7 +259,7 @@ export function InstructorApprovalsView({
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-3.5 text-xs font-semibold text-white cursor-pointer self-start sm:self-auto shrink-0"
+          className="inline-flex min-h-11 sm:min-h-0 sm:h-9 w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-3.5 text-xs font-semibold text-white cursor-pointer self-start sm:self-auto shrink-0"
         >
           <UserPlus className="h-4 w-4" />
           <span>+ Add Admin</span>
@@ -286,8 +286,8 @@ export function InstructorApprovalsView({
       )}
 
       {/* Filters */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap rounded-lg border border-(--km-border) bg-(--km-surface-muted) p-0.5 self-start">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+        <div className="flex flex-nowrap overflow-x-auto no-scrollbar max-w-full sm:inline-flex sm:flex-wrap rounded-lg border border-(--km-border) bg-(--km-surface-muted) p-0.5">
           {(
             [
               ['all', `All (${profiles.length})`],
@@ -301,7 +301,7 @@ export function InstructorApprovalsView({
               key={key}
               type="button"
               onClick={() => setStatusFilter(key)}
-              className={`min-h-11 sm:min-h-0 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`shrink-0 min-h-10 sm:min-h-0 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 statusFilter === key
                   ? 'bg-(--km-surface) text-(--km-text) border border-(--km-border) shadow-xs'
                   : 'text-(--km-text-muted) hover:text-(--km-text) border border-transparent'

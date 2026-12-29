@@ -390,9 +390,9 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-(--km-bg) text-(--km-text) animate-workspace-enter pb-24 md:pb-0">
+    <div className="min-h-dvh flex flex-col bg-(--km-bg) text-(--km-text) animate-workspace-enter pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
       {/* Sticky Top Header — Sign Out & Controls always visible on mobile and desktop */}
-      <header className="sticky top-0 z-40 border-b border-(--km-border) bg-(--km-surface)">
+      <header className="sticky top-0 z-40 border-b border-(--km-border) bg-(--km-surface)/95 backdrop-blur-sm pt-[env(safe-area-inset-top)]">
         <div className="w-full px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
           <button
             type="button"
@@ -424,13 +424,13 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
                 aria-expanded={accountMenuOpen}
                 aria-label={`Account menu for ${user.full_name}`}
                 title={`${user.full_name} (${user.role})`}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-(--km-primary) hover:bg-(--km-primary-hover) text-xs font-bold text-white cursor-pointer transition-colors overflow-hidden ring-2 ring-transparent focus-visible:ring-(--km-primary)"
+                className="inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-(--km-primary) hover:bg-(--km-primary-hover) text-xs font-bold text-white cursor-pointer transition-colors overflow-hidden ring-2 ring-transparent focus-visible:ring-(--km-primary)"
               >
                 {user.photo_url ? (
                   <img
                     src={user.photo_url}
                     alt={user.full_name}
-                    className="h-9 w-9 rounded-full object-cover"
+                    className="h-full w-full rounded-full object-cover"
                   />
                 ) : (
                   userInitials
@@ -441,7 +441,7 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
                 <div
                   role="menu"
                   aria-label="Account options"
-                  className="absolute right-0 mt-1.5 w-60 rounded-xl border border-(--km-border-strong) bg-(--km-surface) shadow-xl py-1.5 z-50"
+                  className="absolute right-0 mt-1.5 w-60 max-w-[calc(100vw-1.5rem)] rounded-xl border border-(--km-border-strong) bg-(--km-surface) shadow-xl py-1.5 z-50"
                 >
                   <div className="px-3 py-2 border-b border-(--km-border)">
                     <div className="flex items-center justify-between gap-2">
@@ -691,7 +691,7 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
       {/* Mobile Bottom Tab Bar — Always visible & unclipped on mobile viewports */}
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-(--km-border) bg-(--km-surface) pb-[env(safe-area-inset-bottom)]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-(--km-border) bg-(--km-surface)/95 backdrop-blur-sm pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(15,23,42,0.06)]"
       >
         <div
           className={`grid ${
@@ -702,7 +702,7 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
               : navItems.length === 4
               ? 'grid-cols-4'
               : 'grid-cols-3'
-          } h-16 px-1`}
+          } h-16 px-1.5 gap-0.5`}
         >
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -711,16 +711,23 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
               <button
                 key={item.key}
                 type="button"
+                aria-current={active ? 'page' : undefined}
                 onClick={() => setActiveTab(item.key)}
-                className={`relative flex flex-col items-center justify-center gap-0.5 rounded-lg text-[10px] font-semibold transition-colors cursor-pointer ${
+                className={`relative flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold transition-colors cursor-pointer ${
                   active
-                    ? 'text-orange-600 dark:text-orange-400'
-                    : 'text-slate-500 dark:text-slate-400'
+                    ? 'text-orange-600 dark:text-orange-400 bg-orange-50/80 dark:bg-orange-950/35'
+                    : 'text-slate-500 dark:text-slate-400 active:bg-(--km-surface-muted)'
                 }`}
               >
-                <Icon className="h-4 w-4" />
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 left-1/2 -translate-x-1/2 h-0.5 w-7 rounded-full bg-(--km-primary)"
+                  />
+                )}
+                <Icon className="h-[18px] w-[18px]" />
                 {item.badge !== undefined && item.badge > 0 && (
-                  <span className="absolute top-1.5 right-2 rounded-full bg-amber-500 px-1 text-[9px] font-bold text-white leading-tight">
+                  <span className="absolute top-1 right-2 rounded-full bg-amber-500 px-1 text-[9px] font-bold text-white leading-tight">
                     {item.badge}
                   </span>
                 )}

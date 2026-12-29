@@ -173,7 +173,7 @@ export function InstructorSubjectsDrawer({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <aside className="flex h-full w-full max-w-xl flex-col border-l border-(--km-border) bg-(--km-surface) shadow-2xl">
+      <aside className="flex h-dvh w-full max-w-xl flex-col border-l border-(--km-border) bg-(--km-surface) pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-2xl">
         {/* Header */}
         <div className="border-b border-(--km-border) px-5 py-4">
           <div className="flex items-start justify-between gap-3">

@@ -55,6 +55,16 @@
   font-feature-settings: "zero" 0;
 }
 
+/* Smooth horizontal pill/tab strips on mobile without intrusive scrollbars */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @keyframes workspaceEnter {
   from {
     opacity: 0;
