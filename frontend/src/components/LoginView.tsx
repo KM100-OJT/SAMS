@@ -125,24 +125,24 @@ export function LoginView() {
   };
 
   return (
-    <div className="min-h-dvh flex flex-col justify-center bg-(--km-bg) px-4 py-6 sm:py-8 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] transition-colors">
-      <main className="mx-auto w-full max-w-md">
-        <div className="mb-4 flex items-center justify-end gap-2">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label="Toggle light or dark mode"
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-1.5 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) transition-colors cursor-pointer"
-          >
-            {theme === 'dark' ? (
-              <Sun className="w-3.5 h-3.5 text-amber-400" />
-            ) : (
-              <Moon className="w-3.5 h-3.5 text-(--km-text-muted)" />
-            )}
-            <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
-          </button>
-        </div>
+    <div className="min-h-dvh flex flex-col justify-center bg-(--km-bg) px-4 py-8 transition-colors">
+      <div className="absolute top-4 right-4">
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label="Toggle light or dark mode"
+          className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-(--km-border-strong) bg-(--km-surface) px-3 py-2 text-xs font-semibold text-(--km-text) hover:bg-(--km-surface-muted) transition-colors cursor-pointer"
+        >
+          {theme === 'dark' ? (
+            <Sun className="w-4 h-4 text-amber-400" />
+          ) : (
+            <Moon className="w-4 h-4 text-(--km-text-muted)" />
+          )}
+          <span>{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
+        </button>
+      </div>
 
+      <main className="mx-auto w-full max-w-md">
         <div className="mb-5 text-center">
           <img
             src="/km100-logo.jpg"
@@ -151,7 +151,7 @@ export function LoginView() {
             height={72}
             decoding="async"
             fetchPriority="high"
-            className="mx-auto mb-3 h-18 w-18 rounded-full object-cover ring-2 ring-(--km-border-strong) shadow-sm"
+            className="mx-auto mb-3 h-18 w-18 rounded-full object-cover"
           />
           <h1 className="text-lg sm:text-xl font-bold tracking-tight text-(--km-text)">
             {SYSTEM_TITLE}
@@ -161,7 +161,7 @@ export function LoginView() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-(--km-border-strong) bg-(--km-surface) shadow-lg p-5 sm:p-6">
+        <div className="rounded-xl border border-(--km-border-strong) bg-(--km-surface) shadow-lg p-5 sm:p-6">
           {mode === 'forgot' ? (
             <div className="mb-5">
               <h2 className="text-base font-bold text-(--km-text)">Reset Password</h2>

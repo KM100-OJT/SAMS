@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import {
   BarChart3,
   BookOpen,
-  CheckCircle2,
+  Download,
   LayoutDashboard,
   LogOut,
   Moon,
@@ -11,7 +11,6 @@ import {
   User,
   UserCheck,
   Users,
-  X,
 } from 'lucide-react';
 import { INSTITUTION_NAME } from '../constants/programs';
 import { useAuth } from '../contexts/AuthContext';
@@ -54,6 +53,7 @@ import type {
   UserProfile,
 } from '../types';
 import { computeDashboardKPIs } from '../utils/analytics';
+import { detectIsStandalone } from '../utils/pwaInstall';
 import { getManilaDateString } from '../utils/time';
 import { DashboardView } from './DashboardView';
 import { KpiBar, LiveStatusStrip } from './KpiBar';
@@ -123,27 +123,9 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
   const [loadingData, setLoadingData] = useState(true);
   const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null);
   const [toastError, setToastError] = useState<string | null>(null);
-  const [toastSuccess, setToastSuccess] = useState<string | null>(null);
-  const toastTimerRef = useRef<number | null>(null);
   const [profileOpen, setProfileOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const accountMenuRef = useRef<HTMLDivElement | null>(null);
-
-  const showSuccessToast = useCallback((message: string) => {
-    setToastSuccess(message);
-    if (toastTimerRef.current) {
-      window.clearTimeout(toastTimerRef.current);
-    }
-    toastTimerRef.current = window.setTimeout(() => {
-      setToastSuccess(null);
-    }, 3200);
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-    };
-  }, []);
 
   const userInitials = useMemo(() => {
     const parts = user.full_name.trim().split(/\s+/).filter(Boolean);
@@ -251,12 +233,11 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
     return base;
   }, [isAdmin, pendingInstructorCount]);
 
-  const runAction = async (fn: () => Promise<void>, successMessage?: string) => {
+  const runAction = async (fn: () => Promise<void>) => {
     setToastError(null);
     try {
       await fn();
       await loadData();
-      if (successMessage) showSuccessToast(successMessage);
     } catch (err) {
       setToastError(err instanceof Error ? err.message : 'Operation failed');
     }
@@ -269,45 +250,47 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
       } else {
         await createStudent(payload, user);
       }
-    }, existingId ? 'Student profile updated.' : 'Student registered & QR issued.');
+    });
   };
 
   const handleToggleStudentStatus = async (student: Student) => {
-    const nextStatus = student.status === 'Active' ? 'Inactive' : 'Active';
     await runAction(async () => {
-      await updateStudent(student.id, { status: nextStatus }, user);
-    }, `${student.full_name} marked ${nextStatus}.`);
+      await updateStudent(
+        student.id,
+        { status: student.status === 'Active' ? 'Inactive' : 'Active' },
+        user
+      );
+    });
   };
 
   const handleReissueToken = async (student: Student): Promise<Student> => {
     const updated = await regenerateStudentQrToken(student.id, user);
     await loadData();
-    showSuccessToast(`New QR token issued for ${student.full_name}.`);
     return updated;
   };
 
   const handleDeleteStudent = async (student: Student) => {
     await runAction(async () => {
       await deleteStudentCascade(student.id, user);
-    }, `${student.full_name} removed from directory.`);
+    });
   };
 
   const handleAddBatch = async (batchName: string) => {
     await runAction(async () => {
       await addBatchSection(batchName, user);
-    }, `Added section "${batchName}".`);
+    });
   };
 
   const handleRenameBatch = async (oldName: string, newName: string) => {
     await runAction(async () => {
       await renameBatchSection(oldName, newName, user);
-    }, `Renamed "${oldName}" to "${newName}".`);
+    });
   };
 
   const handleRemoveBatch = async (batchName: string) => {
     await runAction(async () => {
       await removeBatchSection(batchName, user);
-    }, `Removed section "${batchName}".`);
+    });
   };
 
   const handleResetDemo = async () => {
@@ -362,13 +345,13 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
   ) => {
     await runAction(async () => {
       await finalizeOrReopenSession(session, action, user, pendingIds);
-    }, action === 'finalized' ? 'Class session finalized.' : 'Class session reopened.');
+    });
   };
 
   const handleDeleteSession = async (sessionId: string) => {
     await runAction(async () => {
       await deleteClassSession(sessionId, user);
-    }, 'Class session deleted.');
+    });
   };
 
   const handleUpdateInstructor = async (params: {
@@ -379,19 +362,19 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
   }) => {
     await runAction(async () => {
       await updateInstructorProfile(params, user);
-    }, 'Staff account updated.');
+    });
   };
 
   const handleDeleteInstructor = async (instructor: UserProfile) => {
     await runAction(async () => {
       await deleteInstructorAccount(instructor.id, user);
-    }, `${instructor.full_name} account deleted.`);
+    });
   };
 
   const handleDeleteAdmin = async (admin: UserProfile) => {
     await runAction(async () => {
       await deleteAdminAccount(admin.id, user);
-    }, `${admin.full_name} account deleted.`);
+    });
   };
 
   const handleCreateAdmin = async (
@@ -399,14 +382,13 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
   ): Promise<AdminCreationResult> => {
     const res = await createAdminAccountByAdmin(payload, user);
     await loadData();
-    showSuccessToast(`Admin account created for ${payload.fullName}.`);
     return res;
   };
 
   const handleResetStaffPassword = async (targetId: string, newPassword: string) => {
     await runAction(async () => {
       await adminResetStaffPassword(targetId, newPassword, user);
-    }, 'Staff password updated.');
+    });
   };
 
   return (
@@ -434,22 +416,8 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
             </span>
           </button>
 
-          {/* Right Controls: Quick Theme Toggle + Circular Account Avatar & Dropdown */}
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-(--km-border) bg-(--km-surface-muted)/60 hover:bg-(--km-surface-muted) text-(--km-text-muted) hover:text-(--km-text) transition-colors cursor-pointer"
-            >
-              {theme === 'dark' ? (
-                <Sun className="h-4 w-4 text-amber-400" />
-              ) : (
-                <Moon className="h-4 w-4" />
-              )}
-            </button>
-
+          {/* Right Controls: Circular Account Avatar & Dropdown */}
+          <div className="flex items-center shrink-0">
             <div className="relative" ref={accountMenuRef}>
               <button
                 type="button"
@@ -529,6 +497,21 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
                         {theme === 'dark' ? 'Dark' : 'Light'}
                       </span>
                     </button>
+
+                    {!detectIsStandalone() && (
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setAccountMenuOpen(false);
+                          window.dispatchEvent(new Event('km100:open-install-prompt'));
+                        }}
+                        className="w-full flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer text-left"
+                      >
+                        <Download className="h-3.5 w-3.5 text-(--km-primary)" />
+                        <span>Install App</span>
+                      </button>
+                    )}
                   </div>
 
                   <div className="my-1 border-t border-(--km-border)" />
@@ -590,35 +573,6 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
               );
             })}
           </nav>
-
-          {/* Desktop Sidebar Identity Footer */}
-          <div className="mt-4 pt-3 border-t border-(--km-border)">
-            <button
-              type="button"
-              onClick={() => setProfileOpen(true)}
-              className="w-full flex items-center gap-2.5 rounded-lg p-2 text-left hover:bg-(--km-surface-muted) transition-colors cursor-pointer"
-            >
-              <div className="h-8 w-8 rounded-full bg-(--km-primary) text-white text-[11px] font-bold flex items-center justify-center overflow-hidden shrink-0">
-                {user.photo_url ? (
-                  <img
-                    src={user.photo_url}
-                    alt={user.full_name}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  userInitials
-                )}
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold text-(--km-text) truncate">
-                  {user.full_name}
-                </p>
-                <p className="text-[10px] font-medium uppercase tracking-wide text-(--km-text-muted) truncate">
-                  {isAdmin ? 'Admin · Registrar' : 'Class Instructor'}
-                </p>
-              </div>
-            </button>
-          </div>
         </aside>
 
         {/* Workspace Main Pane */}
@@ -659,22 +613,8 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
           {activeTab === 'dashboard' ? <KpiBar kpis={kpis} /> : <LiveStatusStrip kpis={kpis} />}
 
           {loadingData ? (
-            <div aria-busy="true" aria-label="Loading workspace data" className="space-y-4">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                <div className="lg:col-span-2 rounded-xl border border-(--km-border) bg-(--km-surface) p-5 space-y-3">
-                  <div className="h-4 w-40 rounded bg-(--km-surface-muted) animate-pulse" />
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div className="h-24 rounded-lg bg-(--km-surface-muted) animate-pulse" />
-                    <div className="h-24 rounded-lg bg-(--km-surface-muted) animate-pulse" />
-                  </div>
-                </div>
-                <div className="rounded-xl border border-(--km-border) bg-(--km-surface) p-5 space-y-3">
-                  <div className="h-4 w-32 rounded bg-(--km-surface-muted) animate-pulse" />
-                  <div className="h-10 rounded-lg bg-(--km-surface-muted) animate-pulse" />
-                  <div className="h-10 rounded-lg bg-(--km-surface-muted) animate-pulse" />
-                  <div className="h-10 rounded-lg bg-(--km-surface-muted) animate-pulse" />
-                </div>
-              </div>
+            <div className="rounded-lg border border-(--km-border) bg-(--km-surface) p-8 text-center text-xs text-(--km-text-muted)">
+              Loading KM100 workspace…
             </div>
           ) : (
             <Suspense
@@ -814,29 +754,6 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
           })}
         </div>
       </nav>
-
-      {toastSuccess && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-20 md:bottom-5 right-3 sm:right-5 left-3 sm:left-auto z-50 sm:max-w-sm animate-toast-in"
-        >
-          <div className="flex items-center justify-between gap-2.5 rounded-xl border border-emerald-200 dark:border-emerald-900/70 bg-(--km-surface) px-3.5 py-2.5 shadow-lg text-xs font-medium text-(--km-text)">
-            <span className="flex items-center gap-2 min-w-0">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span className="truncate">{toastSuccess}</span>
-            </span>
-            <button
-              type="button"
-              onClick={() => setToastSuccess(null)}
-              aria-label="Dismiss notification"
-              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-(--km-text-muted) hover:bg-(--km-surface-muted) cursor-pointer"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
-      )}
 
       {profileOpen && (
         <ProfileModal
