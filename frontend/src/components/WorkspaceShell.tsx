@@ -3,7 +3,6 @@ import {
   BarChart3,
   BookOpen,
   CheckCircle2,
-  Download,
   LayoutDashboard,
   LogOut,
   Moon,
@@ -55,7 +54,6 @@ import type {
   UserProfile,
 } from '../types';
 import { computeDashboardKPIs } from '../utils/analytics';
-import { detectIsStandalone } from '../utils/pwaInstall';
 import { getManilaDateString } from '../utils/time';
 import { DashboardView } from './DashboardView';
 import { KpiBar, LiveStatusStrip } from './KpiBar';
@@ -531,21 +529,6 @@ export function WorkspaceShell({ user }: WorkspaceShellProps) {
                         {theme === 'dark' ? 'Dark' : 'Light'}
                       </span>
                     </button>
-
-                    {!detectIsStandalone() && (
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          setAccountMenuOpen(false);
-                          window.dispatchEvent(new Event('km100:open-install-prompt'));
-                        }}
-                        className="w-full flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-(--km-text) hover:bg-(--km-surface-muted) cursor-pointer text-left"
-                      >
-                        <Download className="h-3.5 w-3.5 text-(--km-primary)" />
-                        <span>Install App</span>
-                      </button>
-                    )}
                   </div>
 
                   <div className="my-1 border-t border-(--km-border)" />

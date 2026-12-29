@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   CheckCircle2,
   Database,
-  Download,
   Eye,
   EyeOff,
   Lock,
@@ -20,7 +19,6 @@ import { DIPLOMA_PROGRAMS, INSTITUTION_NAME, SYSTEM_TITLE } from '../constants/p
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import type { ProgramCode } from '../types';
-import { detectIsStandalone } from '../utils/pwaInstall';
 
 export function LoginView() {
   const {
@@ -130,16 +128,6 @@ export function LoginView() {
     <div className="min-h-dvh flex flex-col justify-center bg-(--km-bg) px-4 py-6 sm:py-8 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] transition-colors">
       <main className="mx-auto w-full max-w-md">
         <div className="mb-4 flex items-center justify-end gap-2">
-          {!detectIsStandalone() && (
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new Event('km100:open-install-prompt'))}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-orange-200 dark:border-orange-900/60 bg-orange-50/70 dark:bg-orange-950/35 px-3 py-1.5 text-xs font-semibold text-(--km-primary) dark:text-orange-300 hover:bg-orange-100/80 dark:hover:bg-orange-950/60 transition-colors cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Install App</span>
-            </button>
-          )}
           <button
             type="button"
             onClick={toggleTheme}

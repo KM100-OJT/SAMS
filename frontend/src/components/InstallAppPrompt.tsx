@@ -47,11 +47,9 @@ export function InstallAppPrompt() {
     };
   }, []);
 
-  // Re-surface automatically when native prompt becomes available if user hasn't dismissed
+  // Show automatically on link open (mobile or desktop) until installed or dismissed with X
   const shouldDisplay =
-    readyToShow &&
-    !snapshot.isInstalled &&
-    (forceOpen || (!dismissed && (snapshot.canPromptNative || snapshot.isMobile)));
+    readyToShow && !snapshot.isInstalled && (forceOpen || !dismissed);
 
   if (!shouldDisplay) return null;
 
@@ -190,9 +188,20 @@ export function InstallAppPrompt() {
             <div className="space-y-2.5">
               {showManualSteps ? (
                 <div className="rounded-xl border border-(--km-border) bg-(--km-surface-muted)/60 px-3 py-2.5 text-xs text-(--km-text) leading-relaxed">
-                  Tap your browser menu (
-                  <MoreVertical className="inline h-3.5 w-3.5 text-(--km-primary)" />) at the top
-                  right, then tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+                  {snapshot.isMobile ? (
+                    <>
+                      Tap your browser menu (
+                      <MoreVertical className="inline h-3.5 w-3.5 text-(--km-primary)" />) at the top
+                      right, then tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+                    </>
+                  ) : (
+                    <>
+                      Click the <strong>Install icon</strong> in your browser address bar, or open
+                      the browser menu (
+                      <MoreVertical className="inline h-3.5 w-3.5 text-(--km-primary)" />) →{' '}
+                      <strong>Install KM100 Student QR Attendance</strong>.
+                    </>
+                  )}
                 </div>
               ) : null}
               <div className="flex items-center gap-2">
