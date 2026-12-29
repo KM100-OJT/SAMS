@@ -7,6 +7,7 @@ import {
   Download,
   FileSpreadsheet,
   Search,
+  X,
 } from 'lucide-react';
 import { DIPLOMA_PROGRAMS, PROGRAM_MAP } from '../constants/programs';
 import type {
@@ -251,8 +252,18 @@ export function AttendanceLogsView({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search student or subject…"
-              className="w-full sm:w-56 rounded-lg border border-(--km-border-strong) bg-(--km-surface) pl-9 pr-3 py-1.5 text-base sm:text-xs text-(--km-text) placeholder:text-(--km-text-muted) focus:border-(--km-primary)"
+              className="w-full sm:w-56 rounded-lg border border-(--km-border-strong) bg-(--km-surface) pl-9 pr-8 py-1.5 text-base sm:text-xs text-(--km-text) placeholder:text-(--km-text-muted) focus:border-(--km-primary)"
             />
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch('')}
+                aria-label="Clear search"
+                className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-md text-(--km-text-muted) hover:bg-(--km-surface-muted) hover:text-(--km-text) cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
 
           <select

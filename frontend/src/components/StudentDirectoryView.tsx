@@ -11,6 +11,7 @@ import {
   User,
   UserCheck,
   UserX,
+  X,
 } from 'lucide-react';
 import { DIPLOMA_PROGRAMS, PROGRAM_MAP, YEAR_LEVELS } from '../constants/programs';
 import type { StudentPayload } from '../services/dataService';
@@ -70,6 +71,22 @@ export function StudentDirectoryView({
       return true;
     });
   }, [students, search, programFilter, yearFilter, batchFilter, statusFilter]);
+
+  const hasActiveFilters = Boolean(
+    search.trim() ||
+      programFilter !== 'ALL' ||
+      yearFilter !== 'ALL' ||
+      batchFilter !== 'ALL' ||
+      statusFilter !== 'ALL'
+  );
+
+  const clearAllFilters = () => {
+    setSearch('');
+    setProgramFilter('ALL');
+    setYearFilter('ALL');
+    setBatchFilter('ALL');
+    setStatusFilter('ALL');
+  };
 
   const handleConfirmDelete = async () => {
     if (!deleteTarget) return;
@@ -134,8 +151,18 @@ export function StudentDirectoryView({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search name, ID, or token…"
-            className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) pl-9 pr-3 py-2 text-base sm:text-xs text-(--km-text) placeholder-slate-500 dark:placeholder-slate-400 focus:border-(--km-primary)"
+            className="w-full rounded-lg border border-(--km-border-strong) bg-(--km-surface) pl-9 pr-8 py-2 text-base sm:text-xs text-(--km-text) placeholder-slate-500 dark:placeholder-slate-400 focus:border-(--km-primary)"
           />
+          {search && (
+            <button
+              type="button"
+              onClick={() => setSearch('')}
+              aria-label="Clear search"
+              className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-md text-(--km-text-muted) hover:bg-(--km-surface-muted) hover:text-(--km-text) cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
         </div>
 
         <select
@@ -192,13 +219,42 @@ export function StudentDirectoryView({
         </select>
       </div>
 
+      {hasActiveFilters && (
+        <div className="flex items-center justify-between gap-2 text-xs text-(--km-text-muted)">
+          <span>
+            Showing <strong className="font-mono-tabular text-(--km-text)">{filtered.length}</strong> of{' '}
+            <strong className="font-mono-tabular text-(--km-text)">{students.length}</strong> students
+          </span>
+          <button
+            type="button"
+            onClick={clearAllFilters}
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-(--km-primary) hover:bg-orange-50 dark:hover:bg-orange-950/40 cursor-pointer"
+          >
+            <X className="h-3.5 w-3.5" />
+            <span>Clear filters</span>
+          </button>
+        </div>
+      )}
+
       {/* Registrar Table */}
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-(--km-border-strong) bg-(--km-surface) p-8 text-center">
-          <QrCode className="mx-auto h-6 w-6 text-(--km-text-muted)" />
-          <p className="mt-2 text-xs font-semibold text-(--km-text)">
-            No matching students
+        <div className="rounded-xl border border-dashed border-(--km-border-strong) bg-(--km-surface) p-8 text-center space-y-2">
+          <div className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-xl bg-(--km-surface-muted) text-(--km-text-muted)">
+            <QrCode className="h-5 w-5" />
+          </div>
+          <p className="text-xs font-semibold text-(--km-text)">
+            {hasActiveFilters ? 'No students match your filters' : 'No students enrolled yet'}
           </p>
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={clearAllFilters}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-(--km-border-strong) bg-(--km-surface) hover:bg-(--km-surface-muted) px-3.5 py-1.5 text-xs font-semibold text-(--km-text) cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+              <span>Reset Filters</span>
+            </button>
+          )}
         </div>
       ) : (
         <div className="rounded-xl border border-(--km-border) bg-(--km-surface) overflow-hidden">

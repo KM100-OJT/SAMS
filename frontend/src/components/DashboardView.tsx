@@ -1,7 +1,10 @@
 import { useMemo, useState } from 'react';
 import {
   ArrowRight,
+  CalendarClock,
   QrCode,
+  ScanLine,
+  Users,
 } from 'lucide-react';
 import { DIPLOMA_PROGRAMS, PROGRAM_MAP } from '../constants/programs';
 import type { ClassSession, ProgramCode, SessionAttendance, Student, UserProfile } from '../types';
@@ -94,23 +97,41 @@ export function DashboardView({
     <div className="space-y-4">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           <h2 className="text-lg sm:text-xl font-bold tracking-tight text-(--km-text)">
             {user.full_name}
           </h2>
+          <span
+            className={`rounded-md px-2 py-0.5 font-mono-tabular text-[10px] font-bold uppercase tracking-wide ${
+              user.role === 'admin'
+                ? 'bg-orange-50 text-(--km-primary) border border-orange-200 dark:bg-orange-950/40 dark:text-orange-300 dark:border-orange-900/60'
+                : 'bg-(--km-surface-muted) text-(--km-text-muted) border border-(--km-border)'
+            }`}
+          >
+            {user.role}
+          </span>
           <span className="rounded-md border border-(--km-border) bg-(--km-surface) px-2 py-0.5 font-mono-tabular text-[11px] font-medium text-(--km-text-muted)">
             {formatSessionDateLabel(today)}
           </span>
         </div>
 
-        {user.role !== 'admin' && (
+        {user.role !== 'admin' ? (
           <button
             type="button"
             onClick={() => onNavigate('attendance')}
-            className="inline-flex min-h-9.5 items-center gap-2 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-3.5 py-2 text-xs font-semibold text-white cursor-pointer transition-colors shrink-0 self-start sm:self-auto"
+            className="inline-flex min-h-10 sm:min-h-9.5 items-center justify-center gap-2 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) active:scale-[0.985] px-3.5 py-2 text-xs font-semibold text-white cursor-pointer transition-all shrink-0 self-start sm:self-auto"
           >
             <QrCode className="h-4 w-4" aria-hidden="true" />
             <span>Start Session</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => onNavigate('students')}
+            className="inline-flex min-h-10 sm:min-h-9.5 items-center justify-center gap-2 rounded-lg border border-(--km-border-strong) bg-(--km-surface) hover:bg-(--km-surface-muted) active:scale-[0.985] px-3.5 py-2 text-xs font-semibold text-(--km-text) cursor-pointer transition-all shrink-0 self-start sm:self-auto"
+          >
+            <Users className="h-4 w-4 text-(--km-primary)" aria-hidden="true" />
+            <span>Manage Students</span>
           </button>
         )}
       </div>
@@ -169,8 +190,26 @@ export function DashboardView({
           )}
 
           {filteredTodaySessions.length === 0 ? (
-            <div className="p-8 text-center text-xs text-(--km-text-muted)">
-              No sessions today
+            <div className="px-4 py-10 text-center space-y-2">
+              <div className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-xl bg-(--km-surface-muted) text-(--km-text-muted)">
+                <CalendarClock className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <p className="text-xs font-semibold text-(--km-text)">No class sessions today</p>
+              <p className="text-[11px] text-(--km-text-muted) max-w-xs mx-auto">
+                {user.role === 'admin'
+                  ? 'Active instructor sessions for today will appear here automatically.'
+                  : 'Launch a new class session to begin scanning QR badges or recording roll call.'}
+              </p>
+              {user.role !== 'admin' && (
+                <button
+                  type="button"
+                  onClick={() => onNavigate('attendance')}
+                  className="mt-1 inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-(--km-primary) hover:bg-(--km-primary-hover) px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer"
+                >
+                  <QrCode className="h-3.5 w-3.5" />
+                  <span>Open Attendance</span>
+                </button>
+              )}
             </div>
           ) : (
             <div className="p-3.5 sm:p-4 space-y-3">
@@ -278,9 +317,15 @@ export function DashboardView({
           </div>
 
           {recentScans.length === 0 ? (
-            <p className="text-xs text-(--km-text-muted) py-8 text-center">
-              No check-ins yet
-            </p>
+            <div className="px-4 py-10 text-center space-y-2">
+              <div className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-xl bg-(--km-surface-muted) text-(--km-text-muted)">
+                <ScanLine className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <p className="text-xs font-semibold text-(--km-text)">No check-ins yet</p>
+              <p className="text-[11px] text-(--km-text-muted)">
+                QR and NFC student check-ins will stream here live.
+              </p>
+            </div>
           ) : (
             <div className="divide-y divide-(--km-border)">
               {recentScans.map(({ rec, student, session }) => (
@@ -337,20 +382,29 @@ export function DashboardView({
               (s) => s.program_code === prog.code && s.status === 'Active'
             ).length;
             return (
-              <div
+              <button
                 key={prog.code}
-                className="rounded-lg border border-(--km-border) bg-(--km-surface-muted)/60 p-3"
+                type="button"
+                onClick={() => onNavigate(user.role === 'admin' ? 'programs' : 'students')}
+                className="group text-left rounded-lg border border-(--km-border) bg-(--km-surface-muted)/45 hover:bg-(--km-surface) hover:border-(--km-border-strong) p-3 transition-all cursor-pointer"
               >
-                <span className="inline-block rounded border border-(--km-border-strong) bg-(--km-surface) px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-(--km-text)">
-                  {prog.code}
-                </span>
-                <p className="mt-2 text-lg font-bold font-mono-tabular text-(--km-text)">
+                <div className="flex items-center justify-between gap-1.5">
+                  <span className="inline-flex items-center gap-1.5 rounded border border-(--km-border-strong) bg-(--km-surface) px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-(--km-text)">
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full shrink-0"
+                      style={{ backgroundColor: prog.accentColor }}
+                    />
+                    {prog.code}
+                  </span>
+                </div>
+                <p className="mt-2 text-lg font-bold font-mono-tabular text-(--km-text) group-hover:text-(--km-primary) transition-colors">
                   {count}
                 </p>
                 <p className="text-[10px] text-(--km-text-muted) line-clamp-2 leading-tight">
                   {prog.name}
                 </p>
-              </div>
+              </button>
             );
           })}
         </div>
